@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Free time card calculator. Enter clock-in and clock-out times, subtract breaks, apply payroll rounding and overtime, and get decimal hours and gross pay instantly.">
+<meta name="keywords" content="time card calculator, timecard calculator, clock in clock out calculator, work hours calculator, punch clock calculator, hours and pay calculator">
+<meta name="author" content="TimeWorked">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0d0d12">
+<link rel="canonical" href="https://timeworked.net/time-card-calculator.html">
+
+<meta property="og:site_name" content="TimeWorked">
+<meta property="og:title" content="Time Card Calculator — Clock In/Out Hours & Pay | TimeWorked">
+<meta property="og:description" content="Free time card calculator. Enter clock-in and clock-out times, subtract breaks, apply payroll rounding and overtime, and get decimal hours and gross pay instantly.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://timeworked.net/time-card-calculator.html">
+<meta property="og:image" content="https://timeworked.net/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Time Card Calculator — Clock In/Out Hours & Pay | TimeWorked">
+<meta name="twitter:description" content="Free time card calculator. Enter clock-in and clock-out times, subtract breaks, apply payroll rounding and overtime, and get decimal hours and gross pay instantly.">
+<meta name="twitter:image" content="https://timeworked.net/assets/img/og-image.png">
+
+<title>Time Card Calculator — Clock In/Out Hours & Pay | TimeWorked</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"></noscript>
+
+<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/tools.css">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+
+<script>
+/* Apply the saved theme before first paint so the palette never flashes. */
+(function () {
+    try {
+        var saved = JSON.parse(localStorage.getItem('timeworked_theme'));
+        var theme = saved === 'light' || saved === 'dark' ? saved
+            : (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', theme === 'light' ? '#f6f7fb' : '#0d0d12');
+    } catch (e) { /* keep the dark default */ }
+}());
+</script>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZZ5JGWETNK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ZZ5JGWETNK');
+</script>
+</head>
+<body>
+<a class="skip-link" href="#calculator">Skip to the calculator</a>
+
+<header class="header">
+    <div class="header-content">
+        <a href="/" class="logo">
+            <span class="logo-icon" aria-hidden="true">⏱</span>
+            <span>TimeWorked</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Main">
+            <a href="/" class="nav-link">Timesheet</a>
+
+            <details class="menu nav-menu">
+                <summary class="nav-link is-section">Calculators <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+                <div class="menu-panel menu-panel-wide">
+                    <a href="/time-card-calculator.html" aria-current="page">Time card<small>One day, clocked in and out up to three times.</small></a>
+                    <a href="/hours-calculator.html">Hours between times<small>Duration between two clock times, including overnight.</small></a>
+                    <a href="/overtime-calculator.html">Overtime pay<small>Split hours into regular, overtime and double time.</small></a>
+                    <a href="/hourly-to-salary-calculator.html">Hourly ↔ salary<small>Convert an hourly rate to annual pay and back.</small></a>
+                    <a href="/pto-accrual-calculator.html">PTO accrual<small>Turn an accrual rate into days and a year-end balance.</small></a>
+                    <a href="/time-duration-calculator.html">Add & subtract time<small>Add durations together or shift a clock time.</small></a>
+                    <a href="/military-time-converter.html">Military time<small>Convert 12-hour and 24-hour time, with the full chart.</small></a>
+                    <a href="/decimal-hours-chart.html">Minutes → decimal<small>The 0–59 minute payroll conversion chart.</small></a>
+                    <a href="/timesheet-templates.html">Blank templates<small>Weekly, biweekly and monthly sheets to print or export.</small></a>
+                </div>
+            </details>
+
+            <details class="menu nav-menu">
+                <summary class="nav-link">Guides <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+                <div class="menu-panel menu-panel-wide">
+                    <a href="/guides/">All guides<small>Every reference article in one place.</small></a>
+                    <a href="/guides/overtime-laws-by-state.html">Overtime laws by state<small>Federal rules plus the states that add daily or lower thresholds.</small></a>
+                    <a href="/guides/regular-rate-of-pay.html">The regular rate of pay<small>Why overtime is rarely just 1.5× your hourly wage.</small></a>
+                    <a href="/guides/timesheet-rounding-rules.html">Timesheet rounding & the 7-minute rule<small>When rounding punches is lawful and when it is not.</small></a>
+                    <a href="/guides/meal-and-rest-break-laws.html">Meal & rest break laws<small>Which breaks are paid, and which states require them.</small></a>
+                    <a href="/guides/pay-periods-explained.html">Pay periods explained<small>Weekly, biweekly, semi-monthly and the 27-paycheck year.</small></a>
+                    <a href="/guides/work-hours-in-a-year.html">Work hours in a year<small>Where 2,080 comes from, and the months that break it.</small></a>
+                    <a href="/guides/no-tax-on-overtime.html">The overtime tax deduction<small>How the qualified overtime deduction actually works.</small></a>
+                    <a href="/guides/how-to-fill-out-a-timesheet.html">How to fill out a timesheet<small>A correct sheet, step by step, with the common mistakes.</small></a>
+                    <a href="/guides/timesheet-glossary.html">Timesheet & payroll glossary<small>Sixty terms you will meet on a pay stub or timesheet.</small></a>
+                </div>
+            </details>
+        </nav>
+
+        <details class="menu nav-compact">
+            <summary class="btn btn-icon" aria-label="Open menu" title="Menu">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </summary>
+            <div class="menu-panel menu-panel-wide">
+                <p class="menu-heading">Calculators</p>
+                <a href="/">Weekly timesheet<small>A full week with breaks, overtime, saving and export.</small></a>
+                <a href="/time-card-calculator.html" aria-current="page">Time card<small>One day, clocked in and out up to three times.</small></a>
+                <a href="/hours-calculator.html">Hours between times<small>Duration between two clock times, including overnight.</small></a>
+                <a href="/overtime-calculator.html">Overtime pay<small>Split hours into regular, overtime and double time.</small></a>
+                <a href="/hourly-to-salary-calculator.html">Hourly ↔ salary<small>Convert an hourly rate to annual pay and back.</small></a>
+                <a href="/pto-accrual-calculator.html">PTO accrual<small>Turn an accrual rate into days and a year-end balance.</small></a>
+                <a href="/time-duration-calculator.html">Add & subtract time<small>Add durations together or shift a clock time.</small></a>
+                <a href="/military-time-converter.html">Military time<small>Convert 12-hour and 24-hour time, with the full chart.</small></a>
+                <a href="/decimal-hours-chart.html">Minutes → decimal<small>The 0–59 minute payroll conversion chart.</small></a>
+                <a href="/timesheet-templates.html">Blank templates<small>Weekly, biweekly and monthly sheets to print or export.</small></a>
+                <hr>
+                <p class="menu-heading">Guides</p>
+                <a href="/guides/">All guides<small>Every reference article in one place.</small></a>
+                <a href="/guides/overtime-laws-by-state.html">Overtime laws by state<small>Federal rules plus the states that add daily or lower thresholds.</small></a>
+                <a href="/guides/regular-rate-of-pay.html">The regular rate of pay<small>Why overtime is rarely just 1.5× your hourly wage.</small></a>
+                <a href="/guides/timesheet-rounding-rules.html">Timesheet rounding & the 7-minute rule<small>When rounding punches is lawful and when it is not.</small></a>
+                <a href="/guides/meal-and-rest-break-laws.html">Meal & rest break laws<small>Which breaks are paid, and which states require them.</small></a>
+                <a href="/guides/pay-periods-explained.html">Pay periods explained<small>Weekly, biweekly, semi-monthly and the 27-paycheck year.</small></a>
+                <a href="/guides/work-hours-in-a-year.html">Work hours in a year<small>Where 2,080 comes from, and the months that break it.</small></a>
+                <a href="/guides/no-tax-on-overtime.html">The overtime tax deduction<small>How the qualified overtime deduction actually works.</small></a>
+                <a href="/guides/how-to-fill-out-a-timesheet.html">How to fill out a timesheet<small>A correct sheet, step by step, with the common mistakes.</small></a>
+                <a href="/guides/timesheet-glossary.html">Timesheet & payroll glossary<small>Sixty terms you will meet on a pay stub or timesheet.</small></a>
+            </div>
+        </details>
+
+        <div class="header-actions">
+            <button class="btn btn-icon" type="button" data-theme-toggle title="Switch theme">
+                <span data-theme-icon aria-hidden="true">☀️</span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<main class="tool-main" id="calculator">
+    <div class="tool-header">
+        <h1>Time card calculator</h1>
+        <p>Enter your clock-in and clock-out times for one day. Get paid hours, decimal hours, overtime and gross pay — with breaks and payroll rounding handled properly.</p>
+    </div>
+
+    <div class="calc" data-calc="timecard">
+        <div class="calc-body">
+            <div class="calc-section">
+                <h2>Hours worked</h2>
+            <div class="shift-row">
+                <span class="shift-label">Shift 1</span>
+                <div class="field">
+                    <label for="start1">Clock in</label>
+                    <input type="text" class="field-input" id="start1" placeholder="09:00" autocomplete="off" spellcheck="false" data-default="09:00" value="09:00">
+                </div>
+                <div class="field">
+                    <label for="end1">Clock out</label>
+                    <input type="text" class="field-input" id="end1" placeholder="17:00" autocomplete="off" spellcheck="false" data-default="17:00" value="17:00">
+                </div>
+            </div>
+            <div class="shift-row">
+                <span class="shift-label">Shift 2</span>
+                <div class="field">
+                    <label for="start2">Clock in</label>
+                    <input type="text" class="field-input" id="start2" placeholder="--:--" autocomplete="off" spellcheck="false" data-default="" value="">
+                </div>
+                <div class="field">
+                    <label for="end2">Clock out</label>
+                    <input type="text" class="field-input" id="end2" placeholder="--:--" autocomplete="off" spellcheck="false" data-default="" value="">
+                </div>
+            </div>
+            <div class="shift-row">
+                <span class="shift-label">Shift 3</span>
+                <div class="field">
+                    <label for="start3">Clock in</label>
+                    <input type="text" class="field-input" id="start3" placeholder="--:--" autocomplete="off" spellcheck="false" data-default="" value="">
+                </div>
+                <div class="field">
+                    <label for="end3">Clock out</label>
+                    <input type="text" class="field-input" id="end3" placeholder="--:--" autocomplete="off" spellcheck="false" data-default="" value="">
+                </div>
+            </div>
+            </div>
+
+            <div class="calc-section">
+                <h2>Deductions and rounding</h2>
+                <div class="field-grid">
+                    <div class="field">
+                        <label for="breakMinutes">Unpaid break</label>
+                        <input type="number" class="field-input" id="breakMinutes" min="0" step="5" inputmode="numeric" data-default="30" value="30">
+                        <span class="hint">minutes</span>
+                    </div>
+            <div class="field">
+                <label for="roundIncrement">Round each shift to</label>
+                <select id="roundIncrement" data-default="0">
+                    <option value="0">exact minutes</option>
+                    <option value="5">5 minutes</option>
+                    <option value="6">6 minutes (0.1 h)</option>
+                    <option value="10">10 minutes</option>
+                    <option value="15">15 minutes (0.25 h)</option>
+                    <option value="30">30 minutes</option>
+                </select>
+                <span class="hint">Match your employer's payroll rule.</span>
+            </div>
+            <div class="field">
+                <label for="roundMode">Rounding direction</label>
+                <select id="roundMode" data-default="nearest">
+                    <option value="nearest">Nearest</option>
+                    <option value="up">Always up</option>
+                    <option value="down">Always down</option>
+                </select>
+                <span class="hint">&nbsp;</span>
+            </div>
+                </div>
+            </div>
+
+            <div class="calc-section">
+                <h2>Pay</h2>
+                <div class="field-grid">
+            <div class="field">
+                <label for="currency">Currency</label>
+                <select id="currency" data-default="$">
+                            <option value="$">$ USD</option>
+                            <option value="€">€ EUR</option>
+                            <option value="£">£ GBP</option>
+                            <option value="¥">¥ JPY</option>
+                            <option value="₹">₹ INR</option>
+                            <option value="A$">A$ AUD</option>
+                            <option value="C$">C$ CAD</option>
+                            <option value="NZ$">NZ$ NZD</option>
+                            <option value="CHF">CHF</option>
+                            <option value="R">R ZAR</option>
+                            <option value="kr">kr SEK</option>
+                            <option value="₱">₱ PHP</option>
+                </select>
+                <span class="hint">&nbsp;</span>
+            </div>
+                    <div class="field">
+                        <label for="rate">Hourly rate</label>
+                        <input type="number" class="field-input" id="rate" min="0" step="0.01" inputmode="decimal" data-default="25" value="25">
+                        <span class="hint">before tax</span>
+                    </div>
+                    <div class="field">
+                        <label for="otThreshold">Overtime after</label>
+                        <input type="number" class="field-input" id="otThreshold" min="0" step="0.5" inputmode="decimal" data-default="8" value="8">
+                        <span class="hint">hours in the day (0 = off)</span>
+                    </div>
+                    <div class="field">
+                        <label for="otMultiplier">Overtime rate</label>
+                        <input type="number" class="field-input" id="otMultiplier" min="1" step="0.1" inputmode="decimal" data-default="1.5" value="1.5">
+                        <span class="hint">× base rate</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="calc-section">
+                <h2>Breakdown</h2>
+                <table class="breakdown">
+                    <thead>
+                        <tr><th scope="col">Item</th><th scope="col">Duration</th><th scope="col">Hours</th></tr>
+                    </thead>
+                    <tbody data-breakdown></tbody>
+                </table>
+                <p class="hint" id="calcNote" style="margin-top:0.75rem"></p>
+            </div>
+
+            <div class="calc-actions">
+                <button class="btn" type="button" data-reset>Reset</button>
+                <a class="btn btn-primary" href="/">Track a whole week →</a>
+            </div>
+        </div>
+
+        <dl class="result">
+        <div class="result-figure primary">
+            <dt>Paid hours</dt>
+            <dd id="outHours"><span data-value>0.00</span><small data-sub>decimal hours</small></dd>
+        </div>
+        <div class="result-figure">
+            <dt>Hours &amp; minutes</dt>
+            <dd id="outHM"><span data-value>0m</span><small data-sub>hours and minutes</small></dd>
+        </div>
+        <div class="result-figure">
+            <dt>Regular</dt>
+            <dd id="outRegular"><span data-value>0.00</span><small data-sub>all hours</small></dd>
+        </div>
+        <div class="result-figure warn">
+            <dt>Overtime</dt>
+            <dd id="outOvertime"><span data-value>0.00</span><small data-sub>none</small></dd>
+        </div>
+        <div class="result-figure money">
+            <dt>Gross pay</dt>
+            <dd id="outPay"><span data-value>$0.00</span><small data-sub>gross, before tax</small></dd>
+        </div>
+        </dl>
+    </div>
+</main>
+
+<section class="content-section">
+    <h2>What this calculator does</h2>
+    <p>A time card calculator turns clock-in and clock-out times into payable hours for a <strong>single day</strong>. Enter up to three in/out pairs — enough for a split shift with a lunch break punched out and back in — subtract any unpaid break, apply your employer's rounding rule, and you get both decimal hours (what payroll wants) and hours and minutes (what you actually worked).</p>
+    <p>Times can be typed almost any way: <code>9</code>, <code>9:00</code>, <code>900</code>, <code>0900</code>, <code>9am</code>, <code>9 a.m.</code>, <code>17:30</code>, <code>530p</code>. They are tidied to <code>HH:MM</code> when you move to the next field, and anything unrecognisable turns red rather than quietly counting as zero.</p>
+
+    <h2>Reading the numbers</h2>
+    <div class="table-wrap">
+        <table class="data-table">
+            <thead>
+                <tr><th scope="col">Figure</th><th scope="col">What it means</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Paid hours</td><td>Time worked, after rounding and after the unpaid break comes off. This is the number that goes on a timesheet.</td></tr>
+                <tr><td>Hours &amp; minutes</td><td>The same amount written the human way — 7h 30m rather than 7.50.</td></tr>
+                <tr><td>Regular</td><td>Paid hours up to your daily overtime threshold.</td></tr>
+                <tr><td>Overtime</td><td>Paid hours above the threshold, priced at the multiplier you set.</td></tr>
+                <tr><td>Gross pay</td><td>Regular hours × rate, plus overtime hours × rate × multiplier. Before any tax or deduction.</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h2>Overnight and split shifts</h2>
+    <p>If a clock-out time is earlier than its clock-in, the shift is assumed to run past midnight. <code>22:00 → 06:00</code> therefore counts as eight hours, not minus sixteen. The whole shift is credited to the day it started on, which is how most employers record night shifts.</p>
+    <p>For a split shift — say 06:00–10:00 and then 16:00–20:00 — use two of the shift rows. Time between the pairs is simply not counted, so you do not also need a break deduction for the gap.</p>
+
+    <h2>Why rounding matters</h2>
+    <p>Many employers do not pay to the minute. Common rules are rounding each punch to the nearest quarter hour (the "7-minute rule"), or rounding the day's total to the nearest tenth of an hour (6 minutes). Over a year those minutes add up in one direction or the other, which is why the rounding control is here rather than hidden.</p>
+    <div class="callout">
+        <p>In the United States, the FLSA permits rounding only where it is <em>neutral over time</em> — an employer may not consistently round in its own favour. If your paid hours are always lower than your punches suggest, that is worth raising.</p>
+    </div>
+
+    <h2>Doing a whole week</h2>
+    <p>This page deliberately handles one day. For a full week — with saved entries, weekly overtime, CSV export and a printable sheet — use the <a href="/">weekly timesheet calculator</a>. Nothing you type there leaves your browser either.</p>
+
+    <h2>Frequently asked questions</h2>
+
+    <div class="faq-item">
+        <h3>How do I calculate hours worked from clock-in and clock-out times?</h3>
+        <p>Convert both times to minutes past midnight, subtract the start from the end, add 1,440 minutes if the result is negative (an overnight shift), then subtract any unpaid break. Divide by 60 for decimal hours. This calculator does all of that as you type.</p>
+    </div>
+    <div class="faq-item">
+        <h3>How do I convert 7 hours 45 minutes to decimal?</h3>
+        <p>Divide the minutes by 60 and add them to the hours: 45 ÷ 60 = 0.75, so 7h 45m is 7.75 hours. The <a href="/decimal-hours-chart.html">minutes to decimal chart</a> lists every value from 0 to 59.</p>
+    </div>
+    <div class="faq-item">
+        <h3>Does the calculator subtract my lunch break automatically?</h3>
+        <p>It subtracts whatever you enter in the unpaid break field — 30 minutes by default. If you clock out and back in for lunch instead, leave the break at 0 and use two shift rows; the gap between them is already excluded.</p>
+    </div>
+    <div class="faq-item">
+        <h3>Can it handle a shift that ends after midnight?</h3>
+        <p>Yes. When the clock-out is earlier than the clock-in, the shift is treated as crossing midnight, so 22:00 to 06:00 is eight hours.</p>
+    </div>
+    <div class="faq-item">
+        <h3>Is my data saved anywhere?</h3>
+        <p>No. This page keeps nothing — refreshing it clears the fields. Only the <a href="/">weekly timesheet</a> saves entries, and it saves them in your own browser, never on a server.</p>
+    </div>
+    <div class="faq-item">
+        <h3>Is the pay figure my take-home pay?</h3>
+        <p>No, it is gross pay. Income tax, national insurance or FICA, pension or superannuation contributions and any other deductions all come off afterwards.</p>
+    </div>
+
+    <h2>Other calculators</h2>
+    <div class="features-grid">
+        <a class="feature-card" href="/">
+            <div class="feature-icon" aria-hidden="true">⏱</div>
+            <h3>Weekly timesheet calculator</h3>
+            <p>A full week at a time, with breaks, overtime, saving, export and printing.</p>
+        </a>
+        <a class="feature-card" href="/hours-calculator.html">
+            <div class="feature-icon" aria-hidden="true">↔️</div>
+            <h3>Hours between two times</h3>
+            <p>How long is 9:15 to 17:40? Decimal hours, hours and minutes, total minutes.</p>
+        </a>
+        <a class="feature-card" href="/overtime-calculator.html">
+            <div class="feature-icon" aria-hidden="true">💵</div>
+            <h3>Overtime pay calculator</h3>
+            <p>Split hours into regular, overtime and double time and price each band.</p>
+        </a>
+        <a class="feature-card" href="/decimal-hours-chart.html">
+            <div class="feature-icon" aria-hidden="true">🔢</div>
+            <h3>Minutes to decimal chart</h3>
+            <p>The 0–59 minute conversion table payroll expects, plus a live converter.</p>
+        </a>
+        <a class="feature-card" href="/timesheet-templates.html">
+            <div class="feature-icon" aria-hidden="true">📄</div>
+            <h3>Blank timesheet templates</h3>
+            <p>Weekly, biweekly and monthly sheets to print or download as CSV.</p>
+        </a>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="footer-grid">
+        <div class="footer-col">
+            <h2>Calculators</h2>
+            <ul>
+            <li><a href="/">Weekly timesheet</a></li>
+            <li><a href="/time-card-calculator.html">Time card</a></li>
+            <li><a href="/hours-calculator.html">Hours between times</a></li>
+            <li><a href="/overtime-calculator.html">Overtime pay</a></li>
+            <li><a href="/hourly-to-salary-calculator.html">Hourly ↔ salary</a></li>
+            <li><a href="/pto-accrual-calculator.html">PTO accrual</a></li>
+            <li><a href="/time-duration-calculator.html">Add & subtract time</a></li>
+            <li><a href="/military-time-converter.html">Military time</a></li>
+            <li><a href="/decimal-hours-chart.html">Minutes → decimal</a></li>
+            <li><a href="/timesheet-templates.html">Blank templates</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h2>Guides</h2>
+            <ul>
+            <li><a href="/guides/">All guides</a></li>
+            <li><a href="/guides/overtime-laws-by-state.html">Overtime laws by state</a></li>
+            <li><a href="/guides/regular-rate-of-pay.html">The regular rate of pay</a></li>
+            <li><a href="/guides/timesheet-rounding-rules.html">Timesheet rounding & the 7-minute rule</a></li>
+            <li><a href="/guides/meal-and-rest-break-laws.html">Meal & rest break laws</a></li>
+            <li><a href="/guides/pay-periods-explained.html">Pay periods explained</a></li>
+            <li><a href="/guides/work-hours-in-a-year.html">Work hours in a year</a></li>
+            <li><a href="/guides/no-tax-on-overtime.html">The overtime tax deduction</a></li>
+            <li><a href="/guides/how-to-fill-out-a-timesheet.html">How to fill out a timesheet</a></li>
+            <li><a href="/guides/timesheet-glossary.html">Timesheet & payroll glossary</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h2>Site</h2>
+            <ul>
+                <li><a href="/privacy.html">Privacy</a></li>
+                <li><a href="/legal.html">Legal terms</a></li>
+                <li><a href="/contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+    <p class="footer-note">© <span data-year>2026</span> TimeWorked.net — free timesheet and work hours calculators.
+    Everything runs in your browser. Figures and guides are general information, not payroll, tax or legal advice.</p>
+</footer>
+
+<script src="/assets/js/core.js"></script>
+<script src="/assets/js/site.js"></script>
+<script src="/assets/js/calculators.js"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "TimeWorked",
+          "item": "https://timeworked.net/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Time card calculator",
+          "item": "https://timeworked.net/time-card-calculator.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I calculate hours worked from clock-in and clock-out times?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Convert both times to minutes past midnight, subtract the start from the end, add 1,440 minutes if the result is negative (an overnight shift), then subtract any unpaid break. Divide by 60 for decimal hours. This calculator does all of that as you type."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I convert 7 hours 45 minutes to decimal?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Divide the minutes by 60 and add them to the hours: 45 ÷ 60 = 0.75, so 7h 45m is 7.75 hours. The minutes to decimal chart lists every value from 0 to 59."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the calculator subtract my lunch break automatically?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It subtracts whatever you enter in the unpaid break field — 30 minutes by default. If you clock out and back in for lunch instead, leave the break at 0 and use two shift rows; the gap between them is already excluded."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can it handle a shift that ends after midnight?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. When the clock-out is earlier than the clock-in, the shift is treated as crossing midnight, so 22:00 to 06:00 is eight hours."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my data saved anywhere?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. This page keeps nothing — refreshing it clears the fields. Only the weekly timesheet saves entries, and it saves them in your own browser, never on a server."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the pay figure my take-home pay?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No, it is gross pay. Income tax, national insurance or FICA, pension or superannuation contributions and any other deductions all come off afterwards."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>

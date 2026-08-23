@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Free overtime calculator. Split hours into regular, overtime and double time, set your own thresholds and multipliers, and see gross pay for each band instantly.">
+<meta name="keywords" content="overtime calculator, overtime pay calculator, time and a half calculator, double time calculator, ot pay calculator, overtime rate calculator">
+<meta name="author" content="TimeWorked">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0d0d12">
+<link rel="canonical" href="https://timeworked.net/overtime-calculator.html">
+
+<meta property="og:site_name" content="TimeWorked">
+<meta property="og:title" content="Overtime Pay Calculator — Time and a Half | TimeWorked">
+<meta property="og:description" content="Free overtime calculator. Split hours into regular, overtime and double time, set your own thresholds and multipliers, and see gross pay for each band instantly.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://timeworked.net/overtime-calculator.html">
+<meta property="og:image" content="https://timeworked.net/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Overtime Pay Calculator — Time and a Half | TimeWorked">
+<meta name="twitter:description" content="Free overtime calculator. Split hours into regular, overtime and double time, set your own thresholds and multipliers, and see gross pay for each band instantly.">
+<meta name="twitter:image" content="https://timeworked.net/assets/img/og-image.png">
+
+<title>Overtime Pay Calculator — Time and a Half | TimeWorked</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"></noscript>
+
+<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/tools.css">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+
+<script>
+/* Apply the saved theme before first paint so the palette never flashes. */
+(function () {
+    try {
+        var saved = JSON.parse(localStorage.getItem('timeworked_theme'));
+        var theme = saved === 'light' || saved === 'dark' ? saved
+            : (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', theme === 'light' ? '#f6f7fb' : '#0d0d12');
+    } catch (e) { /* keep the dark default */ }
+}());
+</script>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZZ5JGWETNK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ZZ5JGWETNK');
+</script>
+</head>
+<body>
+<a class="skip-link" href="#calculator">Skip to the calculator</a>
+
+<header class="header">
+    <div class="header-content">
+        <a href="/" class="logo">
+            <span class="logo-icon" aria-hidden="true">⏱</span>
+            <span>TimeWorked</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Main">
+            <a href="/" class="nav-link">Timesheet</a>
+
+            <details class="menu nav-menu">
+                <summary class="nav-link is-section">Calculators <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+                <div class="menu-panel menu-panel-wide">
+                    <a href="/time-card-calculator.html">Time card<small>One day, clocked in and out up to three times.</small></a>
+                    <a href="/hours-calculator.html">Hours between times<small>Duration between two clock times, including overnight.</small></a>
+                    <a href="/overtime-calculator.html" aria-current="page">Overtime pay<small>Split hours into regular, overtime and double time.</small></a>
+                    <a href="/hourly-to-salary-calculator.html">Hourly ↔ salary<small>Convert an hourly rate to annual pay and back.</small></a>
+                    <a href="/pto-accrual-calculator.html">PTO accrual<small>Turn an accrual rate into days and a year-end balance.</small></a>
+                    <a href="/time-duration-calculator.html">Add & subtract time<small>Add durations together or shift a clock time.</small></a>
+                    <a href="/military-time-converter.html">Military time<small>Convert 12-hour and 24-hour time, with the full chart.</small></a>
+                    <a href="/decimal-hours-chart.html">Minutes → decimal<small>The 0–59 minute payroll conversion chart.</small></a>
+                    <a href="/timesheet-templates.html">Blank templates<small>Weekly, biweekly and monthly sheets to print or export.</small></a>
+                </div>
+            </details>
+
+            <details class="menu nav-menu">
+                <summary class="nav-link">Guides <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+                <div class="menu-panel menu-panel-wide">
+                    <a href="/guides/">All guides<small>Every reference article in one place.</small></a>
+                    <a href="/guides/overtime-laws-by-state.html">Overtime laws by state<small>Federal rules plus the states that add daily or lower thresholds.</small></a>
+                    <a href="/guides/regular-rate-of-pay.html">The regular rate of pay<small>Why overtime is rarely just 1.5× your hourly wage.</small></a>
+                    <a href="/guides/timesheet-rounding-rules.html">Timesheet rounding & the 7-minute rule<small>When rounding punches is lawful and when it is not.</small></a>
+                    <a href="/guides/meal-and-rest-break-laws.html">Meal & rest break laws<small>Which breaks are paid, and which states require them.</small></a>
+                    <a href="/guides/pay-periods-explained.html">Pay periods explained<small>Weekly, biweekly, semi-monthly and the 27-paycheck year.</small></a>
+                    <a href="/guides/work-hours-in-a-year.html">Work hours in a year<small>Where 2,080 comes from, and the months that break it.</small></a>
+                    <a href="/guides/no-tax-on-overtime.html">The overtime tax deduction<small>How the qualified overtime deduction actually works.</small></a>
+                    <a href="/guides/how-to-fill-out-a-timesheet.html">How to fill out a timesheet<small>A correct sheet, step by step, with the common mistakes.</small></a>
+                    <a href="/guides/timesheet-glossary.html">Timesheet & payroll glossary<small>Sixty terms you will meet on a pay stub or timesheet.</small></a>
+                </div>
+            </details>
+        </nav>
+
+        <details class="menu nav-compact">
+            <summary class="btn btn-icon" aria-label="Open menu" title="Menu">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </summary>
+            <div class="menu-panel menu-panel-wide">
+                <p class="menu-heading">Calculators</p>
+                <a href="/">Weekly timesheet<small>A full week with breaks, overtime, saving and export.</small></a>
+                <a href="/time-card-calculator.html">Time card<small>One day, clocked in and out up to three times.</small></a>
+                <a href="/hours-calculator.html">Hours between times<small>Duration between two clock times, including overnight.</small></a>
+                <a href="/overtime-calculator.html" aria-current="page">Overtime pay<small>Split hours into regular, overtime and double time.</small></a>
+                <a href="/hourly-to-salary-calculator.html">Hourly ↔ salary<small>Convert an hourly rate to annual pay and back.</small></a>
+                <a href="/pto-accrual-calculator.html">PTO accrual<small>Turn an accrual rate into days and a year-end balance.</small></a>
+                <a href="/time-duration-calculator.html">Add & subtract time<small>Add durations together or shift a clock time.</small></a>
+                <a href="/military-time-converter.html">Military time<small>Convert 12-hour and 24-hour time, with the full chart.</small></a>
+                <a href="/decimal-hours-chart.html">Minutes → decimal<small>The 0–59 minute payroll conversion chart.</small></a>
+                <a href="/timesheet-templates.html">Blank templates<small>Weekly, biweekly and monthly sheets to print or export.</small></a>
+                <hr>
+                <p class="menu-heading">Guides</p>
+                <a href="/guides/">All guides<small>Every reference article in one place.</small></a>
+                <a href="/guides/overtime-laws-by-state.html">Overtime laws by state<small>Federal rules plus the states that add daily or lower thresholds.</small></a>
+                <a href="/guides/regular-rate-of-pay.html">The regular rate of pay<small>Why overtime is rarely just 1.5× your hourly wage.</small></a>
+                <a href="/guides/timesheet-rounding-rules.html">Timesheet rounding & the 7-minute rule<small>When rounding punches is lawful and when it is not.</small></a>
+                <a href="/guides/meal-and-rest-break-laws.html">Meal & rest break laws<small>Which breaks are paid, and which states require them.</small></a>
+                <a href="/guides/pay-periods-explained.html">Pay periods explained<small>Weekly, biweekly, semi-monthly and the 27-paycheck year.</small></a>
+                <a href="/guides/work-hours-in-a-year.html">Work hours in a year<small>Where 2,080 comes from, and the months that break it.</small></a>
+                <a href="/guides/no-tax-on-overtime.html">The overtime tax deduction<small>How the qualified overtime deduction actually works.</small></a>
+                <a href="/guides/how-to-fill-out-a-timesheet.html">How to fill out a timesheet<small>A correct sheet, step by step, with the common mistakes.</small></a>
+                <a href="/guides/timesheet-glossary.html">Timesheet & payroll glossary<small>Sixty terms you will meet on a pay stub or timesheet.</small></a>
+            </div>
+        </details>
+
+        <div class="header-actions">
+            <button class="btn btn-icon" type="button" data-theme-toggle title="Switch theme">
+                <span data-theme-icon aria-hidden="true">☀️</span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<main class="tool-main" id="calculator">
+    <div class="tool-header">
+        <h1>Overtime pay calculator</h1>
+        <p>Enter your hours, rate and overtime rules. See exactly how the hours split into regular, time-and-a-half and double time — and what each band is worth.</p>
+    </div>
+
+    <div class="calc" data-calc="overtime">
+        <div class="calc-body">
+            <div class="calc-section">
+                <h2>Hours and rate</h2>
+                <div class="field-grid">
+                    <div class="field">
+                        <label for="totalHours">Total hours worked</label>
+                        <input type="number" class="field-input" id="totalHours" min="0" step="0.25" inputmode="decimal" data-default="46" value="46">
+                        <span class="hint">in the pay period</span>
+                    </div>
+            <div class="field">
+                <label for="currency">Currency</label>
+                <select id="currency" data-default="$">
+                            <option value="$">$ USD</option>
+                            <option value="€">€ EUR</option>
+                            <option value="£">£ GBP</option>
+                            <option value="¥">¥ JPY</option>
+                            <option value="₹">₹ INR</option>
+                            <option value="A$">A$ AUD</option>
+                            <option value="C$">C$ CAD</option>
+                            <option value="NZ$">NZ$ NZD</option>
+                            <option value="CHF">CHF</option>
+                            <option value="R">R ZAR</option>
+                            <option value="kr">kr SEK</option>
+                            <option value="₱">₱ PHP</option>
+                </select>
+                <span class="hint">&nbsp;</span>
+            </div>
+                    <div class="field">
+                        <label for="rate">Base hourly rate</label>
+                        <input type="number" class="field-input" id="rate" min="0" step="0.01" inputmode="decimal" data-default="22" value="22">
+                        <span class="hint">before tax</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="calc-section">
+                <h2>Overtime rules</h2>
+                <div class="field-grid">
+                    <div class="field">
+                        <label for="otAfter">Overtime starts after</label>
+                        <input type="number" class="field-input" id="otAfter" min="0" step="0.5" inputmode="decimal" data-default="40" value="40">
+                        <span class="hint">hours (40 = US federal weekly rule)</span>
+                    </div>
+                    <div class="field">
+                        <label for="otMultiplier">Overtime multiplier</label>
+                        <input type="number" class="field-input" id="otMultiplier" min="1" step="0.1" inputmode="decimal" data-default="1.5" value="1.5">
+                        <span class="hint">1.5 = time and a half</span>
+                    </div>
+                    <div class="field">
+                        <label for="dtAfter">Double time starts after</label>
+                        <input type="number" class="field-input" id="dtAfter" min="0" step="0.5" inputmode="decimal" data-default="0" value="0">
+                        <span class="hint">hours (0 = no double time)</span>
+                    </div>
+                    <div class="field">
+                        <label for="dtMultiplier">Double time multiplier</label>
+                        <input type="number" class="field-input" id="dtMultiplier" min="1" step="0.1" inputmode="decimal" data-default="2" value="2">
+                        <span class="hint">× base rate</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="calc-section">
+                <h2>Breakdown</h2>
+                <table class="breakdown">
+                    <thead>
+                        <tr><th scope="col">Band</th><th scope="col">Hours</th><th scope="col">Rate</th><th scope="col">Pay</th></tr>
+                    </thead>
+                    <tbody data-breakdown></tbody>
+                </table>
+                <p class="hint" id="calcNote" style="margin-top:0.75rem"></p>
+            </div>
+
+            <div class="calc-actions">
+                <button class="btn" type="button" data-reset>Reset</button>
+                <a class="btn btn-primary" href="/">Track the hours first →</a>
+            </div>
+        </div>
+
+        <dl class="result">
+        <div class="result-figure primary">
+            <dt>Regular hours</dt>
+            <dd id="outRegular"><span data-value>0.00</span><small data-sub></small></dd>
+        </div>
+        <div class="result-figure warn">
+            <dt>Overtime hours</dt>
+            <dd id="outOvertime"><span data-value>0.00</span><small data-sub></small></dd>
+        </div>
+        <div class="result-figure">
+            <dt>Double time</dt>
+            <dd id="outDouble"><span data-value>0.00</span><small data-sub></small></dd>
+        </div>
+        <div class="result-figure money">
+            <dt>Gross pay</dt>
+            <dd id="outTotal"><span data-value>$0.00</span><small data-sub>gross, before tax</small></dd>
+        </div>
+        </dl>
+    </div>
+</main>
+
+<section class="content-section">
+    <h2>How overtime pay is calculated</h2>
+    <p>Overtime pay is the base hourly rate multiplied by a premium, applied only to hours above a threshold. The standard formula is:</p>
+    <p class="mono"><strong>Gross pay = (regular hours × rate) + (overtime hours × rate × multiplier)</strong></p>
+    <p>So someone earning $22/hour who works 46 hours in a week with a 40-hour threshold and a 1.5× multiplier is paid 40 × $22 = $880 for regular hours, plus 6 × $22 × 1.5 = $198 of overtime, for $1,078 gross.</p>
+    <p>The single most common mistake is multiplying <em>all</em> hours by the overtime rate. Only the hours above the threshold carry the premium.</p>
+
+    <h2>Time and a half, double time, and the rest</h2>
+    <div class="table-wrap">
+        <table class="data-table">
+            <thead>
+                <tr><th scope="col">Name</th><th scope="col">Multiplier</th><th scope="col">$20/hr becomes</th><th scope="col">Typically applies to</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Regular</td><td>1.0×</td><td>$20.00</td><td>Hours below the threshold</td></tr>
+                <tr><td>Time and a quarter</td><td>1.25×</td><td>$25.00</td><td>Shift premiums in some agreements</td></tr>
+                <tr><td>Time and a half</td><td>1.5×</td><td>$30.00</td><td>The standard overtime rate in most places</td></tr>
+                <tr><td>Double time</td><td>2.0×</td><td>$40.00</td><td>Very long days, holidays, seventh consecutive day</td></tr>
+                <tr><td>Double time and a half</td><td>2.5×</td><td>$50.00</td><td>Public holidays under some awards</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h2>Common thresholds</h2>
+    <p>Set the thresholds to match your own contract or jurisdiction — the defaults are the US federal weekly rule, not a universal one.</p>
+    <div class="table-wrap">
+        <table class="data-table">
+            <thead>
+                <tr><th scope="col">Where</th><th scope="col">Typical rule</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>US federal (FLSA)</td><td>1.5× after 40 hours in a workweek. No daily requirement, and no federal double-time rule.</td></tr>
+                <tr><td>California</td><td>1.5× after 8 hours in a day or 40 in a week; 2× after 12 hours in a day, and after 8 hours on a seventh consecutive workday.</td></tr>
+                <tr><td>Canada (most provinces)</td><td>1.5× after 40 or 44 hours a week, varying by province.</td></tr>
+                <tr><td>United Kingdom</td><td>No statutory overtime premium. Whatever your contract says is what applies, subject to the working-time rules.</td></tr>
+                <tr><td>Australia</td><td>Set by the relevant modern award or agreement — commonly 1.5× for the first two or three hours, then 2×.</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="callout">
+        <p><strong>This is a calculator, not legal advice.</strong> Overtime entitlement depends on your classification (exempt or non-exempt), your award or contract, and local law. If your pay looks wrong, check the rule that actually applies to you before relying on any figure here.</p>
+    </div>
+
+    <h2>Daily versus weekly thresholds</h2>
+    <p>Where both a daily and a weekly rule exist, hours are not counted twice. The usual order is: apply the daily rule first, then test whatever regular hours remain against the weekly threshold. The <a href="/">weekly timesheet calculator</a> does exactly this across a real seven-day grid, which is the easier way to handle it if your days are uneven.</p>
+
+    <h2>Worked example</h2>
+    <p>A warehouse worker in California earns $24/hour and works 10, 10, 13, 8 and 8 hours across five days — 49 hours in total.</p>
+    <ul>
+        <li><strong>Double time:</strong> 1 hour (the 13-hour day, above 12).</li>
+        <li><strong>Daily overtime:</strong> 2 + 2 + 4 = 8 hours (each day above 8, up to 12).</li>
+        <li><strong>Regular:</strong> 49 − 1 − 8 = 40 hours. The weekly 40-hour rule adds nothing further, because those overtime hours have already been taken out.</li>
+        <li><strong>Gross:</strong> (40 × $24) + (8 × $36) + (1 × $48) = $960 + $288 + $48 = <strong>$1,296</strong>.</li>
+    </ul>
+
+    <h2>Frequently asked questions</h2>
+
+    <div class="faq-item">
+        <h3>How do I calculate time and a half?</h3>
+        <p>Multiply the base hourly rate by 1.5, then multiply by the number of overtime hours. At $20/hour, time and a half is $30/hour, so six overtime hours are worth $180.</p>
+    </div>
+    <div class="faq-item">
+        <h3>Is overtime paid on all my hours or only the extra ones?</h3>
+        <p>Only the hours above the threshold. At 46 hours with a 40-hour threshold, 40 hours are paid at the base rate and 6 at the premium rate.</p>
+    </div>
+    <div class="faq-item">
+        <h3>What is the overtime threshold in the US?</h3>
+        <p>Under the federal Fair Labor Standards Act, non-exempt employees get 1.5× their regular rate for hours over 40 in a workweek. There is no federal daily threshold, but several states — California and Alaska among them — add one.</p>
+    </div>
+    <div class="faq-item">
+        <h3>Does the calculator handle double time?</h3>
+        <p>Yes. Set the double-time threshold above the overtime threshold and hours beyond it are priced at the double-time multiplier, with the bands kept separate in the breakdown.</p>
+    </div>
+    <div class="faq-item">
+        <h3>Do bonuses change my overtime rate?</h3>
+        <p>They can. In the US, non-discretionary bonuses and shift differentials must be folded into the &ldquo;regular rate&rdquo; before the 1.5× is applied, so the true overtime rate may be higher than 1.5× the base hourly figure. This calculator uses the base rate you enter.</p>
+    </div>
+    <div class="faq-item">
+        <h3>Is the result take-home pay?</h3>
+        <p>No, it is gross. Tax, social insurance and any other deductions are taken afterwards, and overtime often pushes a pay period into higher withholding even when the annual rate does not change.</p>
+    </div>
+
+    <h2>Other calculators</h2>
+    <div class="features-grid">
+        <a class="feature-card" href="/">
+            <div class="feature-icon" aria-hidden="true">⏱</div>
+            <h3>Weekly timesheet calculator</h3>
+            <p>A full week at a time, with breaks, overtime, saving, export and printing.</p>
+        </a>
+        <a class="feature-card" href="/time-card-calculator.html">
+            <div class="feature-icon" aria-hidden="true">🕘</div>
+            <h3>Time card calculator</h3>
+            <p>One day, punched in and out up to three times, with a break deduction.</p>
+        </a>
+        <a class="feature-card" href="/hours-calculator.html">
+            <div class="feature-icon" aria-hidden="true">↔️</div>
+            <h3>Hours between two times</h3>
+            <p>How long is 9:15 to 17:40? Decimal hours, hours and minutes, total minutes.</p>
+        </a>
+        <a class="feature-card" href="/decimal-hours-chart.html">
+            <div class="feature-icon" aria-hidden="true">🔢</div>
+            <h3>Minutes to decimal chart</h3>
+            <p>The 0–59 minute conversion table payroll expects, plus a live converter.</p>
+        </a>
+        <a class="feature-card" href="/timesheet-templates.html">
+            <div class="feature-icon" aria-hidden="true">📄</div>
+            <h3>Blank timesheet templates</h3>
+            <p>Weekly, biweekly and monthly sheets to print or download as CSV.</p>
+        </a>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="footer-grid">
+        <div class="footer-col">
+            <h2>Calculators</h2>
+            <ul>
+            <li><a href="/">Weekly timesheet</a></li>
+            <li><a href="/time-card-calculator.html">Time card</a></li>
+            <li><a href="/hours-calculator.html">Hours between times</a></li>
+            <li><a href="/overtime-calculator.html">Overtime pay</a></li>
+            <li><a href="/hourly-to-salary-calculator.html">Hourly ↔ salary</a></li>
+            <li><a href="/pto-accrual-calculator.html">PTO accrual</a></li>
+            <li><a href="/time-duration-calculator.html">Add & subtract time</a></li>
+            <li><a href="/military-time-converter.html">Military time</a></li>
+            <li><a href="/decimal-hours-chart.html">Minutes → decimal</a></li>
+            <li><a href="/timesheet-templates.html">Blank templates</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h2>Guides</h2>
+            <ul>
+            <li><a href="/guides/">All guides</a></li>
+            <li><a href="/guides/overtime-laws-by-state.html">Overtime laws by state</a></li>
+            <li><a href="/guides/regular-rate-of-pay.html">The regular rate of pay</a></li>
+            <li><a href="/guides/timesheet-rounding-rules.html">Timesheet rounding & the 7-minute rule</a></li>
+            <li><a href="/guides/meal-and-rest-break-laws.html">Meal & rest break laws</a></li>
+            <li><a href="/guides/pay-periods-explained.html">Pay periods explained</a></li>
+            <li><a href="/guides/work-hours-in-a-year.html">Work hours in a year</a></li>
+            <li><a href="/guides/no-tax-on-overtime.html">The overtime tax deduction</a></li>
+            <li><a href="/guides/how-to-fill-out-a-timesheet.html">How to fill out a timesheet</a></li>
+            <li><a href="/guides/timesheet-glossary.html">Timesheet & payroll glossary</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h2>Site</h2>
+            <ul>
+                <li><a href="/privacy.html">Privacy</a></li>
+                <li><a href="/legal.html">Legal terms</a></li>
+                <li><a href="/contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+    <p class="footer-note">© <span data-year>2026</span> TimeWorked.net — free timesheet and work hours calculators.
+    Everything runs in your browser. Figures and guides are general information, not payroll, tax or legal advice.</p>
+</footer>
+
+<script src="/assets/js/core.js"></script>
+<script src="/assets/js/site.js"></script>
+<script src="/assets/js/calculators.js"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "TimeWorked",
+          "item": "https://timeworked.net/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Overtime calculator",
+          "item": "https://timeworked.net/overtime-calculator.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I calculate time and a half?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Multiply the base hourly rate by 1.5, then multiply by the number of overtime hours. At $20/hour, time and a half is $30/hour, so six overtime hours are worth $180."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is overtime paid on all my hours or only the extra ones?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only the hours above the threshold. At 46 hours with a 40-hour threshold, 40 hours are paid at the base rate and 6 at the premium rate."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the overtime threshold in the US?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Under the federal Fair Labor Standards Act, non-exempt employees get 1.5× their regular rate for hours over 40 in a workweek. There is no federal daily threshold, but several states — California and Alaska among them — add one."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the calculator handle double time?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Set the double-time threshold above the overtime threshold and hours beyond it are priced at the double-time multiplier, with the bands kept separate in the breakdown."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do bonuses change my overtime rate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They can. In the US, non-discretionary bonuses and shift differentials must be folded into the “regular rate” before the 1.5× is applied, so the true overtime rate may be higher than 1.5× the base hourly figure. This calculator uses the base rate you enter."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the result take-home pay?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No, it is gross. Tax, social insurance and any other deductions are taken afterwards, and overtime often pushes a pay period into higher withholding even when the annual rate does not change."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>

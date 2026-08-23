@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Work out how much PTO you accrue per hour, per pay period or per year, and project your balance to any future date — with accrual caps handled.">
+<meta name="keywords" content="pto accrual calculator, vacation accrual calculator, pto calculator, paid time off calculator, vacation hours calculator, pto accrual rate">
+<meta name="author" content="TimeWorked">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0d0d12">
+<link rel="canonical" href="https://timeworked.net/pto-accrual-calculator.html">
+
+<meta property="og:site_name" content="TimeWorked">
+<meta property="og:title" content="PTO Accrual Calculator — Vacation Hours & Balance">
+<meta property="og:description" content="Work out how much PTO you accrue per hour, per pay period or per year, and project your balance to any future date — with accrual caps handled.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://timeworked.net/pto-accrual-calculator.html">
+<meta property="og:image" content="https://timeworked.net/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PTO Accrual Calculator — Vacation Hours & Balance">
+<meta name="twitter:description" content="Work out how much PTO you accrue per hour, per pay period or per year, and project your balance to any future date — with accrual caps handled.">
+<meta name="twitter:image" content="https://timeworked.net/assets/img/og-image.png">
+
+<title>PTO Accrual Calculator — Vacation Hours & Balance</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"></noscript>
+
+<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/tools.css">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+
+<script>
+/* Apply the saved theme before first paint so the palette never flashes. */
+(function () {
+    try {
+        var saved = JSON.parse(localStorage.getItem('timeworked_theme'));
+        var theme = saved === 'light' || saved === 'dark' ? saved
+            : (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', theme === 'light' ? '#f6f7fb' : '#0d0d12');
+    } catch (e) { /* keep the dark default */ }
+}());
+</script>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZZ5JGWETNK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ZZ5JGWETNK');
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="header">
+    <div class="header-content">
+        <a href="/" class="logo">
+            <span class="logo-icon" aria-hidden="true">⏱</span>
+            <span>TimeWorked</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Main">
+            <a href="/" class="nav-link">Timesheet</a>
+
+            <details class="menu nav-menu">
+                <summary class="nav-link is-section">Calculators <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+                <div class="menu-panel menu-panel-wide">
+                    <a href="/time-card-calculator.html">Time card<small>One day, clocked in and out up to three times.</small></a>
+                    <a href="/hours-calculator.html">Hours between times<small>Duration between two clock times, including overnight.</small></a>
+                    <a href="/overtime-calculator.html">Overtime pay<small>Split hours into regular, overtime and double time.</small></a>
+                    <a href="/hourly-to-salary-calculator.html">Hourly ↔ salary<small>Convert an hourly rate to annual pay and back.</small></a>
+                    <a href="/pto-accrual-calculator.html" aria-current="page">PTO accrual<small>Turn an accrual rate into days and a year-end balance.</small></a>
+                    <a href="/time-duration-calculator.html">Add & subtract time<small>Add durations together or shift a clock time.</small></a>
+                    <a href="/military-time-converter.html">Military time<small>Convert 12-hour and 24-hour time, with the full chart.</small></a>
+                    <a href="/decimal-hours-chart.html">Minutes → decimal<small>The 0–59 minute payroll conversion chart.</small></a>
+                    <a href="/timesheet-templates.html">Blank templates<small>Weekly, biweekly and monthly sheets to print or export.</small></a>
+                </div>
+            </details>
+
+            <details class="menu nav-menu">
+                <summary class="nav-link">Guides <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+                <div class="menu-panel menu-panel-wide">
+                    <a href="/guides/">All guides<small>Every reference article in one place.</small></a>
+                    <a href="/guides/overtime-laws-by-state.html">Overtime laws by state<small>Federal rules plus the states that add daily or lower thresholds.</small></a>
+                    <a href="/guides/regular-rate-of-pay.html">The regular rate of pay<small>Why overtime is rarely just 1.5× your hourly wage.</small></a>
+                    <a href="/guides/timesheet-rounding-rules.html">Timesheet rounding & the 7-minute rule<small>When rounding punches is lawful and when it is not.</small></a>
+                    <a href="/guides/meal-and-rest-break-laws.html">Meal & rest break laws<small>Which breaks are paid, and which states require them.</small></a>
+                    <a href="/guides/pay-periods-explained.html">Pay periods explained<small>Weekly, biweekly, semi-monthly and the 27-paycheck year.</small></a>
+                    <a href="/guides/work-hours-in-a-year.html">Work hours in a year<small>Where 2,080 comes from, and the months that break it.</small></a>
+                    <a href="/guides/no-tax-on-overtime.html">The overtime tax deduction<small>How the qualified overtime deduction actually works.</small></a>
+                    <a href="/guides/how-to-fill-out-a-timesheet.html">How to fill out a timesheet<small>A correct sheet, step by step, with the common mistakes.</small></a>
+                    <a href="/guides/timesheet-glossary.html">Timesheet & payroll glossary<small>Sixty terms you will meet on a pay stub or timesheet.</small></a>
+                </div>
+            </details>
+        </nav>
+
+        <details class="menu nav-compact">
+            <summary class="btn btn-icon" aria-label="Open menu" title="Menu">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </summary>
+            <div class="menu-panel menu-panel-wide">
+                <p class="menu-heading">Calculators</p>
+                <a href="/">Weekly timesheet<small>A full week with breaks, overtime, saving and export.</small></a>
+                <a href="/time-card-calculator.html">Time card<small>One day, clocked in and out up to three times.</small></a>
+                <a href="/hours-calculator.html">Hours between times<small>Duration between two clock times, including overnight.</small></a>
+                <a href="/overtime-calculator.html">Overtime pay<small>Split hours into regular, overtime and double time.</small></a>
+                <a href="/hourly-to-salary-calculator.html">Hourly ↔ salary<small>Convert an hourly rate to annual pay and back.</small></a>
+                <a href="/pto-accrual-calculator.html" aria-current="page">PTO accrual<small>Turn an accrual rate into days and a year-end balance.</small></a>
+                <a href="/time-duration-calculator.html">Add & subtract time<small>Add durations together or shift a clock time.</small></a>
+                <a href="/military-time-converter.html">Military time<small>Convert 12-hour and 24-hour time, with the full chart.</small></a>
+                <a href="/decimal-hours-chart.html">Minutes → decimal<small>The 0–59 minute payroll conversion chart.</small></a>
+                <a href="/timesheet-templates.html">Blank templates<small>Weekly, biweekly and monthly sheets to print or export.</small></a>
+                <hr>
+                <p class="menu-heading">Guides</p>
+                <a href="/guides/">All guides<small>Every reference article in one place.</small></a>
+                <a href="/guides/overtime-laws-by-state.html">Overtime laws by state<small>Federal rules plus the states that add daily or lower thresholds.</small></a>
+                <a href="/guides/regular-rate-of-pay.html">The regular rate of pay<small>Why overtime is rarely just 1.5× your hourly wage.</small></a>
+                <a href="/guides/timesheet-rounding-rules.html">Timesheet rounding & the 7-minute rule<small>When rounding punches is lawful and when it is not.</small></a>
+                <a href="/guides/meal-and-rest-break-laws.html">Meal & rest break laws<small>Which breaks are paid, and which states require them.</small></a>
+                <a href="/guides/pay-periods-explained.html">Pay periods explained<small>Weekly, biweekly, semi-monthly and the 27-paycheck year.</small></a>
+                <a href="/guides/work-hours-in-a-year.html">Work hours in a year<small>Where 2,080 comes from, and the months that break it.</small></a>
+                <a href="/guides/no-tax-on-overtime.html">The overtime tax deduction<small>How the qualified overtime deduction actually works.</small></a>
+                <a href="/guides/how-to-fill-out-a-timesheet.html">How to fill out a timesheet<small>A correct sheet, step by step, with the common mistakes.</small></a>
+                <a href="/guides/timesheet-glossary.html">Timesheet & payroll glossary<small>Sixty terms you will meet on a pay stub or timesheet.</small></a>
+            </div>
+        </details>
+
+        <div class="header-actions">
+            <button class="btn btn-icon" type="button" data-theme-toggle title="Switch theme">
+                <span data-theme-icon aria-hidden="true">☀️</span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<main class="tool-main" id="main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="crumb-sep" aria-hidden="true">/</span><span aria-current="page">PTO accrual</span></nav>
+    <div class="tool-header">
+        <h1>PTO accrual calculator</h1>
+        <p>Turn an accrual rate into hours, days and a projected balance. Works with per-hour accrual, fixed amounts per pay period, or an annual allowance — and shows what an accrual cap would cost you.</p>
+    </div>
+
+    <div class="calc" data-calc="pto">
+        <div class="calc-body">
+            <div class="calc-section">
+                <h2>How your PTO builds up</h2>
+                <div class="field-grid">
+                    <div class="field">
+                        <label for="accrualMethod">Accrual method</label>
+                        <select id="accrualMethod" data-default="perHour">
+                            <option value="perHour">Hours earned per hour worked</option>
+                            <option value="perPeriod">Fixed hours per pay period</option>
+                            <option value="annualDays">Annual allowance in days</option>
+                        </select>
+                        <span class="hint">Match whichever your handbook states.</span>
+                    </div>
+                    <div class="field">
+                        <label for="accrualRate">Accrual rate</label>
+                        <input type="number" class="field-input" id="accrualRate" min="0" step="0.0001" inputmode="decimal" data-default="0.0385" value="0.0385">
+                        <span class="hint">0.0385 ≈ 10 days a year</span>
+                    </div>
+                    <div class="field">
+                        <label for="hoursPerWeek">Hours worked per week</label>
+                        <input type="number" class="field-input" id="hoursPerWeek" min="0" step="0.5" inputmode="decimal" data-default="40" value="40">
+                        <span class="hint">used for hourly accrual</span>
+                    </div>
+                    <div class="field">
+                        <label for="hoursPerDay">Hours in a leave day</label>
+                        <input type="number" class="field-input" id="hoursPerDay" min="1" step="0.5" inputmode="decimal" data-default="8" value="8">
+                        <span class="hint">usually 8</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="calc-section">
+                <h2>Your balance</h2>
+                <div class="field-grid">
+                    <div class="field">
+                        <label for="currentBalance">Current balance</label>
+                        <input type="number" class="field-input" id="currentBalance" min="0" step="0.25" inputmode="decimal" data-default="40" value="40">
+                        <span class="hint">hours on your last pay stub</span>
+                    </div>
+                    <div class="field">
+                        <label for="periodsLeft">Pay periods remaining</label>
+                        <input type="number" class="field-input" id="periodsLeft" min="0" step="1" inputmode="numeric" data-default="13" value="13">
+                        <span class="hint">until the date you care about</span>
+                    </div>
+                    <div class="field">
+                        <label for="capHours">Accrual cap</label>
+                        <input type="number" class="field-input" id="capHours" min="0" step="1" inputmode="numeric" data-default="0" value="0">
+                        <span class="hint">hours (0 = no cap)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="calc-section">
+                <h2>Breakdown</h2>
+                <table class="breakdown">
+                    <thead>
+                        <tr><th scope="col">Item</th><th scope="col">Hours</th><th scope="col">Days</th></tr>
+                    </thead>
+                    <tbody data-breakdown></tbody>
+                </table>
+                <p class="hint" id="calcNote" style="margin-top:0.75rem"></p>
+            </div>
+
+            <div class="calc-actions">
+                <button class="btn" type="button" data-reset>Reset</button>
+            </div>
+        </div>
+
+        <dl class="result">
+        <div class="result-figure primary">
+            <dt>Per period</dt>
+            <dd id="outPerPeriod"><span data-value>3.08 h</span><small data-sub>accrued each period</small></dd>
+        </div>
+        <div class="result-figure">
+            <dt>Will accrue</dt>
+            <dd id="outEarned"><span data-value>40.04 h</span><small data-sub>over the periods left</small></dd>
+        </div>
+        <div class="result-figure money">
+            <dt>Projected balance</dt>
+            <dd id="outBalance"><span data-value>80.04 h</span><small data-sub>10.01 days</small></dd>
+        </div>
+        <div class="result-figure">
+            <dt>Per year</dt>
+            <dd id="outAnnual"><span data-value>80.08 h</span><small data-sub>10.0 days a year</small></dd>
+        </div>
+        </dl>
+    </div>
+</main>
+
+<section class="content-section">
+    <h2 id="methods">The three ways employers grant leave</h2>
+    <p>Almost every PTO policy is one of these. Find yours before you trust any balance projection.</p>
+    <ul>
+        <li><strong>Accrual per hour worked.</strong> The most common hourly-employee model, and the fairest for variable schedules — work more hours, earn more leave. A rate of 0.0385 hours of PTO per hour worked gives a full-time employee about 10 days a year.</li>
+        <li><strong>A fixed amount each pay period.</strong> Simple and predictable: 3.08 hours every biweekly period is also about 10 days a year, whether you worked 30 hours or 50.</li>
+        <li><strong>Lump-sum grant, or "front-loading".</strong> The whole year's allowance appears on 1 January or on your work anniversary. No accrual arithmetic — but if you leave mid-year, employers commonly reclaim or pro-rate the unused portion.</li>
+    </ul>
+
+    <h2 id="rates">Common accrual rates</h2>
+    <p>All based on a 2,080-hour full-time year and an 8-hour leave day.</p>
+    <div class="table-wrap">
+        <table class="data-table">
+            <thead>
+                <tr><th scope="col">Days a year</th><th scope="col">Hours a year</th><th scope="col">Per hour worked</th><th scope="col">Per biweekly period</th><th scope="col">Per semi-monthly period</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>5</td><td>40</td><td>0.0192</td><td>1.54 h</td><td>1.67 h</td></tr>
+                <tr><td>10</td><td>80</td><td>0.0385</td><td>3.08 h</td><td>3.33 h</td></tr>
+                <tr><td>12</td><td>96</td><td>0.0462</td><td>3.69 h</td><td>4.00 h</td></tr>
+                <tr><td>15</td><td>120</td><td>0.0577</td><td>4.62 h</td><td>5.00 h</td></tr>
+                <tr><td>20</td><td>160</td><td>0.0769</td><td>6.15 h</td><td>6.67 h</td></tr>
+                <tr><td>25</td><td>200</td><td>0.0962</td><td>7.69 h</td><td>8.33 h</td></tr>
+                <tr><td>30</td><td>240</td><td>0.1154</td><td>9.23 h</td><td>10.00 h</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h2 id="caps">Caps, carryover and "use it or lose it"</h2>
+    <p>Three different limits get confused with one another:</p>
+    <ul>
+        <li>An <strong>accrual cap</strong> stops you earning more once the balance reaches a ceiling. You do not lose what you have — you simply stop adding to it until you take some leave.</li>
+        <li>A <strong>carryover limit</strong> caps how much crosses into the next leave year. Anything above it is forfeited on the reset date.</li>
+        <li>A <strong>use-it-or-lose-it</strong> policy zeroes the balance at year end. Several states — California among them — treat accrued vacation as earned wages that cannot be forfeited, which makes outright use-it-or-lose-it unlawful there; accrual caps are generally still allowed.</li>
+    </ul>
+    <div class="callout">
+        <p>There is <strong>no federal requirement</strong> in the United States to provide paid vacation at all. Whether unused leave must be paid out when you leave a job is a matter of state law and your employer's own policy, and the answer varies considerably. Check your state labour department and your handbook.</p>
+    </div>
+
+    <h2 id="sick">PTO, vacation and sick leave</h2>
+    <p>Many employers now merge everything into a single PTO bank. Others keep vacation and sick leave separate, which matters because a growing number of states and cities mandate paid <em>sick</em> leave specifically — often accrued at one hour per 30 or 40 hours worked — with its own carryover rules. If your handbook lists two balances, run this calculator twice rather than adding the rates together.</p>
+
+    <h2 id="faq">Frequently asked questions</h2>
+
+    <div class="faq-item">
+        <h3>How much PTO is 0.0385 per hour?</h3>
+        <p>About 10 days a year for a full-time employee: 0.0385 × 2,080 hours = 80 hours, which is ten 8-hour days.</p>
+    </div>
+    <div class="faq-item">
+        <h3>How do I calculate my PTO accrual rate?</h3>
+        <p>Divide the annual allowance in hours by the hours you work in a year. Fifteen days is 120 hours; 120 ÷ 2,080 = 0.0577 hours of PTO per hour worked.</p>
+    </div>
+    <div class="faq-item">
+        <h3>How many hours of PTO is two weeks?</h3>
+        <p>80 hours for a full-time employee on a 40-hour week — 10 working days at 8 hours each.</p>
+    </div>
+    <div class="faq-item">
+        <h3>What happens when I hit my accrual cap?</h3>
+        <p>You keep the balance but stop earning more until you take leave and drop below the cap. The hours you would have earned in the meantime are simply never credited, which is why hitting a cap quietly costs money.</p>
+    </div>
+    <div class="faq-item">
+        <h3>Is my employer required to give me paid time off?</h3>
+        <p>Not under US federal law — there is no federal paid vacation entitlement. Some states and cities do mandate paid sick leave, and many countries outside the US have statutory minimums. Your contract or handbook is the controlling document.</p>
+    </div>
+    <div class="faq-item">
+        <h3>Do I get paid for unused PTO when I leave?</h3>
+        <p>It depends on your state and your employer's policy. Some states treat accrued vacation as earned wages that must be paid out on separation; others leave it entirely to the employer.</p>
+    </div>
+
+    <h2>Related tools and guides</h2>
+    <div class="features-grid">
+        <a class="feature-card" href="/">
+            <h3>Weekly timesheet</h3>
+            <p>A full week with breaks, overtime, saving and export.</p>
+        </a>
+        <a class="feature-card" href="/hourly-to-salary-calculator.html">
+            <h3>Hourly ↔ salary</h3>
+            <p>Convert an hourly rate to annual pay and back.</p>
+        </a>
+        <a class="feature-card" href="/guides/pay-periods-explained.html">
+            <h3>Pay periods explained</h3>
+            <p>Weekly, biweekly, semi-monthly and the 27-paycheck year.</p>
+        </a>
+        <a class="feature-card" href="/guides/work-hours-in-a-year.html">
+            <h3>Work hours in a year</h3>
+            <p>Where 2,080 comes from, and the months that break it.</p>
+        </a>
+        <a class="feature-card" href="/guides/timesheet-glossary.html">
+            <h3>Timesheet & payroll glossary</h3>
+            <p>Sixty terms you will meet on a pay stub or timesheet.</p>
+        </a>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="footer-grid">
+        <div class="footer-col">
+            <h2>Calculators</h2>
+            <ul>
+            <li><a href="/">Weekly timesheet</a></li>
+            <li><a href="/time-card-calculator.html">Time card</a></li>
+            <li><a href="/hours-calculator.html">Hours between times</a></li>
+            <li><a href="/overtime-calculator.html">Overtime pay</a></li>
+            <li><a href="/hourly-to-salary-calculator.html">Hourly ↔ salary</a></li>
+            <li><a href="/pto-accrual-calculator.html">PTO accrual</a></li>
+            <li><a href="/time-duration-calculator.html">Add & subtract time</a></li>
+            <li><a href="/military-time-converter.html">Military time</a></li>
+            <li><a href="/decimal-hours-chart.html">Minutes → decimal</a></li>
+            <li><a href="/timesheet-templates.html">Blank templates</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h2>Guides</h2>
+            <ul>
+            <li><a href="/guides/">All guides</a></li>
+            <li><a href="/guides/overtime-laws-by-state.html">Overtime laws by state</a></li>
+            <li><a href="/guides/regular-rate-of-pay.html">The regular rate of pay</a></li>
+            <li><a href="/guides/timesheet-rounding-rules.html">Timesheet rounding & the 7-minute rule</a></li>
+            <li><a href="/guides/meal-and-rest-break-laws.html">Meal & rest break laws</a></li>
+            <li><a href="/guides/pay-periods-explained.html">Pay periods explained</a></li>
+            <li><a href="/guides/work-hours-in-a-year.html">Work hours in a year</a></li>
+            <li><a href="/guides/no-tax-on-overtime.html">The overtime tax deduction</a></li>
+            <li><a href="/guides/how-to-fill-out-a-timesheet.html">How to fill out a timesheet</a></li>
+            <li><a href="/guides/timesheet-glossary.html">Timesheet & payroll glossary</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h2>Site</h2>
+            <ul>
+                <li><a href="/privacy.html">Privacy</a></li>
+                <li><a href="/legal.html">Legal terms</a></li>
+                <li><a href="/contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+    <p class="footer-note">© <span data-year>2026</span> TimeWorked.net — free timesheet and work hours calculators.
+    Everything runs in your browser. Figures and guides are general information, not payroll, tax or legal advice.</p>
+</footer>
+
+<script src="/assets/js/core.js"></script>
+<script src="/assets/js/site.js"></script>
+<script src="/assets/js/calculators.js"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "TimeWorked",
+          "item": "https://timeworked.net/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "PTO accrual",
+          "item": "https://timeworked.net/pto-accrual-calculator.html"
+        }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "name": "PTO Accrual Calculator",
+      "url": "https://timeworked.net/pto-accrual-calculator.html",
+      "description": "Calculate paid time off accrual per hour worked, per pay period or per year, and project a future leave balance including accrual caps.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any browser",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much PTO is 0.0385 per hour?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "About 10 days a year for a full-time employee: 0.0385 × 2,080 hours = 80 hours, which is ten 8-hour days."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I calculate my PTO accrual rate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Divide the annual allowance in hours by the hours you work in a year. Fifteen days is 120 hours; 120 ÷ 2,080 = 0.0577 hours of PTO per hour worked."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many hours of PTO is two weeks?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "80 hours for a full-time employee on a 40-hour week — 10 working days at 8 hours each."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens when I hit my accrual cap?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You keep the balance but stop earning more until you take leave and drop below the cap. The hours you would have earned in the meantime are simply never credited, which is why hitting a cap quietly costs money."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my employer required to give me paid time off?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not under US federal law — there is no federal paid vacation entitlement. Some states and cities do mandate paid sick leave, and many countries outside the US have statutory minimums. Your contract or handbook is the controlling document."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I get paid for unused PTO when I leave?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on your state and your employer's policy. Some states treat accrued vacation as earned wages that must be paid out on separation; others leave it entirely to the employer."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>

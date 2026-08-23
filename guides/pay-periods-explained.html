@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="The difference between biweekly and semi-monthly pay, why overtime is calculated per workweek not per pay period, three-paycheck months and the 27 pay period year.">
+<meta name="keywords" content="pay periods explained, biweekly vs semi-monthly, how many pay periods in a year, 27 pay period year, three paycheck months, pay period calendar">
+<meta name="author" content="TimeWorked">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0d0d12">
+<link rel="canonical" href="https://timeworked.net/guides/pay-periods-explained.html">
+
+<meta property="og:site_name" content="TimeWorked">
+<meta property="og:title" content="Pay Periods Explained — Weekly, Biweekly & Semi-Monthly">
+<meta property="og:description" content="The difference between biweekly and semi-monthly pay, why overtime is calculated per workweek not per pay period, three-paycheck months and the 27 pay period year.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://timeworked.net/guides/pay-periods-explained.html">
+<meta property="og:image" content="https://timeworked.net/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pay Periods Explained — Weekly, Biweekly & Semi-Monthly">
+<meta name="twitter:description" content="The difference between biweekly and semi-monthly pay, why overtime is calculated per workweek not per pay period, three-paycheck months and the 27 pay period year.">
+<meta name="twitter:image" content="https://timeworked.net/assets/img/og-image.png">
+
+<title>Pay Periods Explained — Weekly, Biweekly & Semi-Monthly</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"></noscript>
+
+<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/tools.css">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+
+<script>
+/* Apply the saved theme before first paint so the palette never flashes. */
+(function () {
+    try {
+        var saved = JSON.parse(localStorage.getItem('timeworked_theme'));
+        var theme = saved === 'light' || saved === 'dark' ? saved
+            : (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', theme === 'light' ? '#f6f7fb' : '#0d0d12');
+    } catch (e) { /* keep the dark default */ }
+}());
+</script>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZZ5JGWETNK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ZZ5JGWETNK');
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="header">
+    <div class="header-content">
+        <a href="/" class="logo">
+            <span class="logo-icon" aria-hidden="true">⏱</span>
+            <span>TimeWorked</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Main">
+            <a href="/" class="nav-link">Timesheet</a>
+
+            <details class="menu nav-menu">
+                <summary class="nav-link">Calculators <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+                <div class="menu-panel menu-panel-wide">
+                    <a href="/time-card-calculator.html">Time card<small>One day, clocked in and out up to three times.</small></a>
+                    <a href="/hours-calculator.html">Hours between times<small>Duration between two clock times, including overnight.</small></a>
+                    <a href="/overtime-calculator.html">Overtime pay<small>Split hours into regular, overtime and double time.</small></a>
+                    <a href="/hourly-to-salary-calculator.html">Hourly ↔ salary<small>Convert an hourly rate to annual pay and back.</small></a>
+                    <a href="/pto-accrual-calculator.html">PTO accrual<small>Turn an accrual rate into days and a year-end balance.</small></a>
+                    <a href="/time-duration-calculator.html">Add & subtract time<small>Add durations together or shift a clock time.</small></a>
+                    <a href="/military-time-converter.html">Military time<small>Convert 12-hour and 24-hour time, with the full chart.</small></a>
+                    <a href="/decimal-hours-chart.html">Minutes → decimal<small>The 0–59 minute payroll conversion chart.</small></a>
+                    <a href="/timesheet-templates.html">Blank templates<small>Weekly, biweekly and monthly sheets to print or export.</small></a>
+                </div>
+            </details>
+
+            <details class="menu nav-menu">
+                <summary class="nav-link is-section">Guides <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+                <div class="menu-panel menu-panel-wide">
+                    <a href="/guides/">All guides<small>Every reference article in one place.</small></a>
+                    <a href="/guides/overtime-laws-by-state.html">Overtime laws by state<small>Federal rules plus the states that add daily or lower thresholds.</small></a>
+                    <a href="/guides/regular-rate-of-pay.html">The regular rate of pay<small>Why overtime is rarely just 1.5× your hourly wage.</small></a>
+                    <a href="/guides/timesheet-rounding-rules.html">Timesheet rounding & the 7-minute rule<small>When rounding punches is lawful and when it is not.</small></a>
+                    <a href="/guides/meal-and-rest-break-laws.html">Meal & rest break laws<small>Which breaks are paid, and which states require them.</small></a>
+                    <a href="/guides/pay-periods-explained.html" aria-current="page">Pay periods explained<small>Weekly, biweekly, semi-monthly and the 27-paycheck year.</small></a>
+                    <a href="/guides/work-hours-in-a-year.html">Work hours in a year<small>Where 2,080 comes from, and the months that break it.</small></a>
+                    <a href="/guides/no-tax-on-overtime.html">The overtime tax deduction<small>How the qualified overtime deduction actually works.</small></a>
+                    <a href="/guides/how-to-fill-out-a-timesheet.html">How to fill out a timesheet<small>A correct sheet, step by step, with the common mistakes.</small></a>
+                    <a href="/guides/timesheet-glossary.html">Timesheet & payroll glossary<small>Sixty terms you will meet on a pay stub or timesheet.</small></a>
+                </div>
+            </details>
+        </nav>
+
+        <details class="menu nav-compact">
+            <summary class="btn btn-icon" aria-label="Open menu" title="Menu">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </summary>
+            <div class="menu-panel menu-panel-wide">
+                <p class="menu-heading">Calculators</p>
+                <a href="/">Weekly timesheet<small>A full week with breaks, overtime, saving and export.</small></a>
+                <a href="/time-card-calculator.html">Time card<small>One day, clocked in and out up to three times.</small></a>
+                <a href="/hours-calculator.html">Hours between times<small>Duration between two clock times, including overnight.</small></a>
+                <a href="/overtime-calculator.html">Overtime pay<small>Split hours into regular, overtime and double time.</small></a>
+                <a href="/hourly-to-salary-calculator.html">Hourly ↔ salary<small>Convert an hourly rate to annual pay and back.</small></a>
+                <a href="/pto-accrual-calculator.html">PTO accrual<small>Turn an accrual rate into days and a year-end balance.</small></a>
+                <a href="/time-duration-calculator.html">Add & subtract time<small>Add durations together or shift a clock time.</small></a>
+                <a href="/military-time-converter.html">Military time<small>Convert 12-hour and 24-hour time, with the full chart.</small></a>
+                <a href="/decimal-hours-chart.html">Minutes → decimal<small>The 0–59 minute payroll conversion chart.</small></a>
+                <a href="/timesheet-templates.html">Blank templates<small>Weekly, biweekly and monthly sheets to print or export.</small></a>
+                <hr>
+                <p class="menu-heading">Guides</p>
+                <a href="/guides/">All guides<small>Every reference article in one place.</small></a>
+                <a href="/guides/overtime-laws-by-state.html">Overtime laws by state<small>Federal rules plus the states that add daily or lower thresholds.</small></a>
+                <a href="/guides/regular-rate-of-pay.html">The regular rate of pay<small>Why overtime is rarely just 1.5× your hourly wage.</small></a>
+                <a href="/guides/timesheet-rounding-rules.html">Timesheet rounding & the 7-minute rule<small>When rounding punches is lawful and when it is not.</small></a>
+                <a href="/guides/meal-and-rest-break-laws.html">Meal & rest break laws<small>Which breaks are paid, and which states require them.</small></a>
+                <a href="/guides/pay-periods-explained.html" aria-current="page">Pay periods explained<small>Weekly, biweekly, semi-monthly and the 27-paycheck year.</small></a>
+                <a href="/guides/work-hours-in-a-year.html">Work hours in a year<small>Where 2,080 comes from, and the months that break it.</small></a>
+                <a href="/guides/no-tax-on-overtime.html">The overtime tax deduction<small>How the qualified overtime deduction actually works.</small></a>
+                <a href="/guides/how-to-fill-out-a-timesheet.html">How to fill out a timesheet<small>A correct sheet, step by step, with the common mistakes.</small></a>
+                <a href="/guides/timesheet-glossary.html">Timesheet & payroll glossary<small>Sixty terms you will meet on a pay stub or timesheet.</small></a>
+            </div>
+        </details>
+
+        <div class="header-actions">
+            <button class="btn btn-icon" type="button" data-theme-toggle title="Switch theme">
+                <span data-theme-icon aria-hidden="true">☀️</span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<main class="guide" id="main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="crumb-sep" aria-hidden="true">/</span><a href="/guides/">Guides</a><span class="crumb-sep" aria-hidden="true">/</span><span aria-current="page">Pay periods</span></nav>
+    <h1>Pay periods explained</h1>
+    <p class="lede">Biweekly and semi-monthly sound interchangeable and are not. The difference changes the size of every cheque you get — and how your overtime is worked out.</p>
+    <p class="guide-meta">Last reviewed August 2026 · TimeWorked · General information, not legal or tax advice</p>
+</main>
+
+<section class="content-section">
+    <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ol>
+            <li><a href="#four">The four schedules</a></li>
+            <li><a href="#biweekly-vs-semi">Biweekly vs semi-monthly</a></li>
+            <li><a href="#workweek">The workweek is not the pay period</a></li>
+            <li><a href="#twentyseven">The 27-paycheck year</a></li>
+            <li><a href="#lag">Pay dates and lag time</a></li>
+            <li><a href="#which">Choosing a schedule</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#sources">Sources</a></li>
+        </ol>
+    </nav>
+
+    <h2 id="four">The four schedules</h2>
+    <div class="table-wrap">
+        <table class="data-table">
+            <thead>
+                <tr><th scope="col">Schedule</th><th scope="col">Paydays a year</th><th scope="col">Period covered</th><th scope="col">Payday falls on</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><strong>Weekly</strong></td><td>52</td><td>7 days</td><td>The same weekday every week</td></tr>
+                <tr><td><strong>Biweekly</strong></td><td>26</td><td>14 days</td><td>The same weekday, every other week</td></tr>
+                <tr><td><strong>Semi-monthly</strong></td><td>24</td><td>Half a month</td><td>Fixed dates, e.g. the 15th and the last day</td></tr>
+                <tr><td><strong>Monthly</strong></td><td>12</td><td>1 calendar month</td><td>A fixed date each month</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h2 id="biweekly-vs-semi">Biweekly versus semi-monthly</h2>
+    <p>These two get confused constantly, and the difference matters more than it looks.</p>
+    <ul>
+        <li><strong>Biweekly</strong> is every 14 days. The payday is always the same weekday — every second Friday, say — but the <em>date</em> drifts through the month. There are 26 cheques a year, each covering exactly two workweeks.</li>
+        <li><strong>Semi-monthly</strong> is twice a calendar month on fixed dates. The date is always the same but the weekday drifts, and the number of days covered varies from 13 to 16. There are 24 cheques a year.</li>
+    </ul>
+    <p>Because 26 &gt; 24, a biweekly cheque is <strong>smaller</strong> than a semi-monthly one at the same salary. On $52,000 a year, biweekly pays $2,000.00 and semi-monthly pays $2,166.67. The annual total is identical.</p>
+    <p>Biweekly also produces the famous "three-paycheck months": two months in most years contain three biweekly paydays. It feels like a bonus, but it is simply the 26-payday cycle catching up with the 12-month calendar.</p>
+
+    <div class="callout">
+        <p><strong>For hourly employees, biweekly is usually the better fit.</strong> A biweekly period always contains exactly two complete workweeks, so overtime lines up cleanly. A semi-monthly period slices through the middle of workweeks, and because overtime must still be computed per workweek — not per pay period — payroll has to split hours across cheques. That is a common source of miscalculated overtime.</p>
+    </div>
+
+    <h2 id="workweek">The workweek is not the pay period</h2>
+    <p>A <strong>workweek</strong> is a fixed, recurring period of 168 consecutive hours. Your employer chooses when it starts, and it does not have to be Monday or align with the pay period at all. Overtime is calculated inside each workweek, on its own.</p>
+    <p>This is why the answer to "did I work overtime?" never depends on your pay schedule. If your workweek runs Sunday to Saturday and you worked 45 hours in it, you are owed 5 hours of premium — whether that week sits neatly inside one cheque or is split across two.</p>
+    <p>Find out which workweek your employer uses before you try to reconcile a pay stub. It is often in the handbook; if not, ask. Setting the same start day in the <a href="/">timesheet calculator</a> makes your totals line up with theirs.</p>
+
+    <h2 id="twentyseven">The 27-paycheck year</h2>
+    <p>Because 26 biweekly periods cover 364 days and a year is 365 or 366, biweekly paydays creep forward by a day or two annually. Roughly every 11 years the drift accumulates enough that a calendar year contains <strong>27</strong> biweekly paydays instead of 26. Weekly payrolls hit the same problem with a 53rd payday.</p>
+    <p>For hourly employees this is a non-event — you are paid for hours worked, so an extra payday just means an extra period of hours. For salaried employees it is a real decision for the employer: divide the annual salary by 27 (each cheque shrinks), keep the normal amount (the year costs about 3.8% more), or adjust the following year. Whichever they choose, it should be communicated in advance.</p>
+
+    <h2 id="lag">Pay dates and lag time</h2>
+    <p>Nobody is paid the instant a period closes. The gap between the end of a pay period and the payday is the <strong>lag</strong> or arrears period, typically 3 to 10 days, and it exists so payroll can collect, approve and process timesheets.</p>
+    <p>Two consequences worth knowing:</p>
+    <ul>
+        <li><strong>Your first cheque in a new job is often late or partial</strong>, because you started mid-period and the lag applies on top.</li>
+        <li><strong>Your final cheque</strong> follows the same lag — though many states set a deadline for final wages, sometimes immediately on involuntary termination.</li>
+    </ul>
+    <p>State law also sets minimum pay frequencies. Many states require at least semi-monthly payment, some require weekly for manual workers, and monthly-only payroll is restricted or prohibited in several places.</p>
+
+    <h2 id="which">Choosing a schedule</h2>
+    <div class="table-wrap">
+        <table class="data-table">
+            <thead>
+                <tr><th scope="col">Schedule</th><th scope="col">Best for</th><th scope="col">Watch out for</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Weekly</td><td>Hourly and variable-hour staff; industries with high turnover</td><td>52 payroll runs a year — the highest processing cost</td></tr>
+                <tr><td>Biweekly</td><td>Most hourly workforces; clean overtime alignment</td><td>Three-payday months and the occasional 27th period</td></tr>
+                <tr><td>Semi-monthly</td><td>Salaried staff; matches monthly accounting</td><td>Overtime split across cheques; paydays land on weekends</td></tr>
+                <tr><td>Monthly</td><td>Executives, some international payrolls</td><td>Restricted or prohibited for many employees by state law</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <p>Use the <a href="/hourly-to-salary-calculator.html">hourly to salary calculator</a> to see the same annual figure divided across all four schedules.</p>
+
+    <h2 id="faq">Frequently asked questions</h2>
+
+    <div class="faq-item">
+        <h3>What is the difference between biweekly and semi-monthly pay?</h3>
+        <p>Biweekly is every 14 days, giving 26 paydays a year on a fixed weekday. Semi-monthly is twice a calendar month on fixed dates, giving 24 paydays. Semi-monthly cheques are larger; the annual total is the same.</p>
+    </div>
+    <div class="faq-item">
+        <h3>How many pay periods are there in a year?</h3>
+        <p>52 weekly, 26 biweekly, 24 semi-monthly or 12 monthly. Roughly once a decade a calendar year contains a 27th biweekly or 53rd weekly payday because of calendar drift.</p>
+    </div>
+    <div class="faq-item">
+        <h3>Why did I get three paychecks this month?</h3>
+        <p>You are paid biweekly. Twenty-six paydays do not divide evenly into twelve months, so two months in most years contain three of them. It is not extra money — the annual total is unchanged.</p>
+    </div>
+    <div class="faq-item">
+        <h3>Is overtime calculated per pay period or per week?</h3>
+        <p>Per workweek, always. A workweek is a fixed 168-hour period chosen by your employer. Even on a semi-monthly schedule that splits a week across two cheques, the overtime must still be worked out on the full workweek.</p>
+    </div>
+    <div class="faq-item">
+        <h3>What is a 27 pay period year?</h3>
+        <p>A calendar year that happens to contain 27 biweekly paydays instead of 26, because 26 periods cover only 364 days. Employers either divide the annual salary by 27, absorb the extra cost, or adjust the following year.</p>
+    </div>
+    <div class="faq-item">
+        <h3>Why is my first paycheck at a new job smaller?</h3>
+        <p>You started part-way through a pay period, and payroll runs in arrears — there is normally a lag of several days between a period closing and the payday, so the first cheque covers only the days you actually worked.</p>
+    </div>
+
+    <h2 id="sources">Sources</h2>
+    <ul class="sources">
+        <li><a href="https://www.dol.gov/agencies/whd/state/payday" rel="nofollow noopener" target="_blank">DOL — Pay Periods and Pay Days</a></li>
+        <li><a href="https://www.dol.gov/agencies/whd/fact-sheets/23-flsa-overtime-pay" rel="nofollow noopener" target="_blank">DOL Fact Sheet #23 — Overtime Pay Requirements</a></li>
+    </ul>
+
+    <h2>Keep reading</h2>
+    <div class="features-grid">
+        <a class="feature-card" href="/hourly-to-salary-calculator.html">
+            <h3>Hourly ↔ salary</h3>
+            <p>Convert an hourly rate to annual pay and back.</p>
+        </a>
+        <a class="feature-card" href="/guides/overtime-laws-by-state.html">
+            <h3>Overtime laws by state</h3>
+            <p>Federal rules plus the states that add daily or lower thresholds.</p>
+        </a>
+        <a class="feature-card" href="/pto-accrual-calculator.html">
+            <h3>PTO accrual</h3>
+            <p>Turn an accrual rate into days and a year-end balance.</p>
+        </a>
+        <a class="feature-card" href="/guides/work-hours-in-a-year.html">
+            <h3>Work hours in a year</h3>
+            <p>Where 2,080 comes from, and the months that break it.</p>
+        </a>
+        <a class="feature-card" href="/">
+            <h3>Weekly timesheet</h3>
+            <p>A full week with breaks, overtime, saving and export.</p>
+        </a>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="footer-grid">
+        <div class="footer-col">
+            <h2>Calculators</h2>
+            <ul>
+            <li><a href="/">Weekly timesheet</a></li>
+            <li><a href="/time-card-calculator.html">Time card</a></li>
+            <li><a href="/hours-calculator.html">Hours between times</a></li>
+            <li><a href="/overtime-calculator.html">Overtime pay</a></li>
+            <li><a href="/hourly-to-salary-calculator.html">Hourly ↔ salary</a></li>
+            <li><a href="/pto-accrual-calculator.html">PTO accrual</a></li>
+            <li><a href="/time-duration-calculator.html">Add & subtract time</a></li>
+            <li><a href="/military-time-converter.html">Military time</a></li>
+            <li><a href="/decimal-hours-chart.html">Minutes → decimal</a></li>
+            <li><a href="/timesheet-templates.html">Blank templates</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h2>Guides</h2>
+            <ul>
+            <li><a href="/guides/">All guides</a></li>
+            <li><a href="/guides/overtime-laws-by-state.html">Overtime laws by state</a></li>
+            <li><a href="/guides/regular-rate-of-pay.html">The regular rate of pay</a></li>
+            <li><a href="/guides/timesheet-rounding-rules.html">Timesheet rounding & the 7-minute rule</a></li>
+            <li><a href="/guides/meal-and-rest-break-laws.html">Meal & rest break laws</a></li>
+            <li><a href="/guides/pay-periods-explained.html">Pay periods explained</a></li>
+            <li><a href="/guides/work-hours-in-a-year.html">Work hours in a year</a></li>
+            <li><a href="/guides/no-tax-on-overtime.html">The overtime tax deduction</a></li>
+            <li><a href="/guides/how-to-fill-out-a-timesheet.html">How to fill out a timesheet</a></li>
+            <li><a href="/guides/timesheet-glossary.html">Timesheet & payroll glossary</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h2>Site</h2>
+            <ul>
+                <li><a href="/privacy.html">Privacy</a></li>
+                <li><a href="/legal.html">Legal terms</a></li>
+                <li><a href="/contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+    <p class="footer-note">© <span data-year>2026</span> TimeWorked.net — free timesheet and work hours calculators.
+    Everything runs in your browser. Figures and guides are general information, not payroll, tax or legal advice.</p>
+</footer>
+
+<script src="/assets/js/core.js"></script>
+<script src="/assets/js/site.js"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "TimeWorked",
+          "item": "https://timeworked.net/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://timeworked.net/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Pay periods",
+          "item": "https://timeworked.net/guides/pay-periods-explained.html"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "Pay periods explained",
+      "description": "The difference between biweekly and semi-monthly pay, why overtime is calculated per workweek not per pay period, three-paycheck months and the 27 pay period year.",
+      "url": "https://timeworked.net/guides/pay-periods-explained.html",
+      "author": {
+        "@type": "Organization",
+        "name": "TimeWorked",
+        "url": "https://timeworked.net/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "TimeWorked",
+        "url": "https://timeworked.net/"
+      },
+      "inLanguage": "en",
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the difference between biweekly and semi-monthly pay?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Biweekly is every 14 days, giving 26 paydays a year on a fixed weekday. Semi-monthly is twice a calendar month on fixed dates, giving 24 paydays. Semi-monthly cheques are larger; the annual total is the same."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many pay periods are there in a year?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "52 weekly, 26 biweekly, 24 semi-monthly or 12 monthly. Roughly once a decade a calendar year contains a 27th biweekly or 53rd weekly payday because of calendar drift."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why did I get three paychecks this month?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You are paid biweekly. Twenty-six paydays do not divide evenly into twelve months, so two months in most years contain three of them. It is not extra money — the annual total is unchanged."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is overtime calculated per pay period or per week?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Per workweek, always. A workweek is a fixed 168-hour period chosen by your employer. Even on a semi-monthly schedule that splits a week across two cheques, the overtime must still be worked out on the full workweek."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a 27 pay period year?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A calendar year that happens to contain 27 biweekly paydays instead of 26, because 26 periods cover only 364 days. Employers either divide the annual salary by 27, absorb the extra cost, or adjust the following year."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is my first paycheck at a new job smaller?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You started part-way through a pay period, and payroll runs in arrears — there is normally a lag of several days between a period closing and the payday, so the first cheque covers only the days you actually worked."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="How to complete a timesheet correctly: what to record, breaks and split shifts, decimal hours, and the mistakes that quietly cost you pay.">
+<meta name="keywords" content="how to fill out a timesheet, timesheet example, how to complete a time card, timesheet mistakes, filling in a timesheet, timesheet instructions">
+<meta name="author" content="TimeWorked">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0d0d12">
+<link rel="canonical" href="https://timeworked.net/guides/how-to-fill-out-a-timesheet.html">
+
+<meta property="og:site_name" content="TimeWorked">
+<meta property="og:title" content="How to Fill Out a Timesheet — Step by Step">
+<meta property="og:description" content="How to complete a timesheet correctly: what to record, breaks and split shifts, decimal hours, and the mistakes that quietly cost you pay.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://timeworked.net/guides/how-to-fill-out-a-timesheet.html">
+<meta property="og:image" content="https://timeworked.net/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Fill Out a Timesheet — Step by Step">
+<meta name="twitter:description" content="How to complete a timesheet correctly: what to record, breaks and split shifts, decimal hours, and the mistakes that quietly cost you pay.">
+<meta name="twitter:image" content="https://timeworked.net/assets/img/og-image.png">
+
+<title>How to Fill Out a Timesheet — Step by Step</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"></noscript>
+
+<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/tools.css">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+
+<script>
+/* Apply the saved theme before first paint so the palette never flashes. */
+(function () {
+    try {
+        var saved = JSON.parse(localStorage.getItem('timeworked_theme'));
+        var theme = saved === 'light' || saved === 'dark' ? saved
+            : (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', theme === 'light' ? '#f6f7fb' : '#0d0d12');
+    } catch (e) { /* keep the dark default */ }
+}());
+</script>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZZ5JGWETNK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ZZ5JGWETNK');
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="header">
+    <div class="header-content">
+        <a href="/" class="logo">
+            <span class="logo-icon" aria-hidden="true">⏱</span>
+            <span>TimeWorked</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Main">
+            <a href="/" class="nav-link">Timesheet</a>
+
+            <details class="menu nav-menu">
+                <summary class="nav-link">Calculators <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+                <div class="menu-panel menu-panel-wide">
+                    <a href="/time-card-calculator.html">Time card<small>One day, clocked in and out up to three times.</small></a>
+                    <a href="/hours-calculator.html">Hours between times<small>Duration between two clock times, including overnight.</small></a>
+                    <a href="/overtime-calculator.html">Overtime pay<small>Split hours into regular, overtime and double time.</small></a>
+                    <a href="/hourly-to-salary-calculator.html">Hourly ↔ salary<small>Convert an hourly rate to annual pay and back.</small></a>
+                    <a href="/pto-accrual-calculator.html">PTO accrual<small>Turn an accrual rate into days and a year-end balance.</small></a>
+                    <a href="/time-duration-calculator.html">Add & subtract time<small>Add durations together or shift a clock time.</small></a>
+                    <a href="/military-time-converter.html">Military time<small>Convert 12-hour and 24-hour time, with the full chart.</small></a>
+                    <a href="/decimal-hours-chart.html">Minutes → decimal<small>The 0–59 minute payroll conversion chart.</small></a>
+                    <a href="/timesheet-templates.html">Blank templates<small>Weekly, biweekly and monthly sheets to print or export.</small></a>
+                </div>
+            </details>
+
+            <details class="menu nav-menu">
+                <summary class="nav-link is-section">Guides <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+                <div class="menu-panel menu-panel-wide">
+                    <a href="/guides/">All guides<small>Every reference article in one place.</small></a>
+                    <a href="/guides/overtime-laws-by-state.html">Overtime laws by state<small>Federal rules plus the states that add daily or lower thresholds.</small></a>
+                    <a href="/guides/regular-rate-of-pay.html">The regular rate of pay<small>Why overtime is rarely just 1.5× your hourly wage.</small></a>
+                    <a href="/guides/timesheet-rounding-rules.html">Timesheet rounding & the 7-minute rule<small>When rounding punches is lawful and when it is not.</small></a>
+                    <a href="/guides/meal-and-rest-break-laws.html">Meal & rest break laws<small>Which breaks are paid, and which states require them.</small></a>
+                    <a href="/guides/pay-periods-explained.html">Pay periods explained<small>Weekly, biweekly, semi-monthly and the 27-paycheck year.</small></a>
+                    <a href="/guides/work-hours-in-a-year.html">Work hours in a year<small>Where 2,080 comes from, and the months that break it.</small></a>
+                    <a href="/guides/no-tax-on-overtime.html">The overtime tax deduction<small>How the qualified overtime deduction actually works.</small></a>
+                    <a href="/guides/how-to-fill-out-a-timesheet.html" aria-current="page">How to fill out a timesheet<small>A correct sheet, step by step, with the common mistakes.</small></a>
+                    <a href="/guides/timesheet-glossary.html">Timesheet & payroll glossary<small>Sixty terms you will meet on a pay stub or timesheet.</small></a>
+                </div>
+            </details>
+        </nav>
+
+        <details class="menu nav-compact">
+            <summary class="btn btn-icon" aria-label="Open menu" title="Menu">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </summary>
+            <div class="menu-panel menu-panel-wide">
+                <p class="menu-heading">Calculators</p>
+                <a href="/">Weekly timesheet<small>A full week with breaks, overtime, saving and export.</small></a>
+                <a href="/time-card-calculator.html">Time card<small>One day, clocked in and out up to three times.</small></a>
+                <a href="/hours-calculator.html">Hours between times<small>Duration between two clock times, including overnight.</small></a>
+                <a href="/overtime-calculator.html">Overtime pay<small>Split hours into regular, overtime and double time.</small></a>
+                <a href="/hourly-to-salary-calculator.html">Hourly ↔ salary<small>Convert an hourly rate to annual pay and back.</small></a>
+                <a href="/pto-accrual-calculator.html">PTO accrual<small>Turn an accrual rate into days and a year-end balance.</small></a>
+                <a href="/time-duration-calculator.html">Add & subtract time<small>Add durations together or shift a clock time.</small></a>
+                <a href="/military-time-converter.html">Military time<small>Convert 12-hour and 24-hour time, with the full chart.</small></a>
+                <a href="/decimal-hours-chart.html">Minutes → decimal<small>The 0–59 minute payroll conversion chart.</small></a>
+                <a href="/timesheet-templates.html">Blank templates<small>Weekly, biweekly and monthly sheets to print or export.</small></a>
+                <hr>
+                <p class="menu-heading">Guides</p>
+                <a href="/guides/">All guides<small>Every reference article in one place.</small></a>
+                <a href="/guides/overtime-laws-by-state.html">Overtime laws by state<small>Federal rules plus the states that add daily or lower thresholds.</small></a>
+                <a href="/guides/regular-rate-of-pay.html">The regular rate of pay<small>Why overtime is rarely just 1.5× your hourly wage.</small></a>
+                <a href="/guides/timesheet-rounding-rules.html">Timesheet rounding & the 7-minute rule<small>When rounding punches is lawful and when it is not.</small></a>
+                <a href="/guides/meal-and-rest-break-laws.html">Meal & rest break laws<small>Which breaks are paid, and which states require them.</small></a>
+                <a href="/guides/pay-periods-explained.html">Pay periods explained<small>Weekly, biweekly, semi-monthly and the 27-paycheck year.</small></a>
+                <a href="/guides/work-hours-in-a-year.html">Work hours in a year<small>Where 2,080 comes from, and the months that break it.</small></a>
+                <a href="/guides/no-tax-on-overtime.html">The overtime tax deduction<small>How the qualified overtime deduction actually works.</small></a>
+                <a href="/guides/how-to-fill-out-a-timesheet.html" aria-current="page">How to fill out a timesheet<small>A correct sheet, step by step, with the common mistakes.</small></a>
+                <a href="/guides/timesheet-glossary.html">Timesheet & payroll glossary<small>Sixty terms you will meet on a pay stub or timesheet.</small></a>
+            </div>
+        </details>
+
+        <div class="header-actions">
+            <button class="btn btn-icon" type="button" data-theme-toggle title="Switch theme">
+                <span data-theme-icon aria-hidden="true">☀️</span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<main class="guide" id="main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="crumb-sep" aria-hidden="true">/</span><a href="/guides/">Guides</a><span class="crumb-sep" aria-hidden="true">/</span><span aria-current="page">How to fill out a timesheet</span></nav>
+    <h1>How to fill out a timesheet</h1>
+    <p class="lede">A timesheet is a record that may be read months later by someone who was not there. These are the habits that make it hold up.</p>
+    <p class="guide-meta">Last reviewed August 2026 · TimeWorked · General information, not legal or tax advice</p>
+</main>
+
+<section class="content-section">
+    <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ol>
+            <li><a href="#before">Before you start</a></li>
+            <li><a href="#steps">Step by step</a></li>
+            <li><a href="#example">A filled-in week</a></li>
+            <li><a href="#mistakes">The mistakes that cost money</a></li>
+            <li><a href="#records">How long to keep it</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#sources">Sources</a></li>
+        </ol>
+    </nav>
+
+    <h2 id="before">Before you start</h2>
+    <p>Three things determine whether your sheet will reconcile with payroll, and all three are worth confirming once rather than guessing every week:</p>
+    <ul>
+        <li><strong>When does your workweek start?</strong> Not your pay period — the fixed 168-hour week your employer uses for overtime. It is often Sunday or Monday, but it does not have to be.</li>
+        <li><strong>What rounding rule applies?</strong> Exact minutes, nearest 5, nearest 6 or nearest quarter hour. This is the single biggest source of "my numbers don't match" — see <a href="/guides/timesheet-rounding-rules.html">timesheet rounding</a>.</li>
+        <li><strong>Which breaks are unpaid?</strong> Short rest breaks are normally paid and stay in your hours; meal periods of 30 minutes or more are normally unpaid and come out.</li>
+    </ul>
+
+    <h2 id="steps">Filling it in, step by step</h2>
+    <ol>
+        <li><strong>Write the date, not just the day.</strong> "Tuesday" is ambiguous three weeks later when someone queries the sheet.</li>
+        <li><strong>Record actual start and end times, not totals.</strong> A bare "8 hours" cannot be checked against anything. Times can be audited; totals are just an assertion.</li>
+        <li><strong>Use one format and stick to it.</strong> 24-hour time removes the AM/PM ambiguity entirely — see the <a href="/military-time-converter.html">military time converter</a> if your employer uses it.</li>
+        <li><strong>Log each shift separately.</strong> If you clock out for lunch and back in, that is two shifts, not one shift with a break. Recording it as both double-counts the deduction.</li>
+        <li><strong>Put unpaid break minutes in their own column.</strong> Never quietly shorten your hours to account for a break — the deduction should be visible and challengeable.</li>
+        <li><strong>Fill it in daily.</strong> Reconstructing a week on Friday afternoon is where errors and disputes come from, and a contemporaneous record carries far more weight than a later recollection.</li>
+        <li><strong>Use the notes column.</strong> Project codes, client names, the reason a day was short, "worked through lunch — called back at 12:20". This is the field that resolves arguments.</li>
+        <li><strong>Total in decimal hours.</strong> 7 hours 45 minutes is 7.75, not 7.45 — see the <a href="/decimal-hours-chart.html">minutes to decimal chart</a>.</li>
+        <li><strong>Check the total before you submit.</strong> Does the weekly figure look right against the days? Is any day above your overtime threshold?</li>
+        <li><strong>Keep your own copy.</strong> Export or photograph it. If a sheet goes missing, the copy you kept is the record.</li>
+    </ol>
+
+    <h2 id="example">A filled-in week</h2>
+    <p>What a correct sheet looks like. Note that Wednesday is recorded as two shifts rather than one shift with a break, and that Thursday's overtime is visible rather than smoothed away.</p>
+    <div class="table-wrap">
+        <table class="data-table">
+            <thead>
+                <tr><th scope="col">Date</th><th scope="col">Day</th><th scope="col">In</th><th scope="col">Out</th><th scope="col">In</th><th scope="col">Out</th><th scope="col">Break</th><th scope="col">Hours</th><th scope="col">Notes</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Mar 3</td><td>Mon</td><td>08:00</td><td>16:30</td><td>—</td><td>—</td><td>30</td><td>8.00</td><td>Line 2</td></tr>
+                <tr><td>Mar 4</td><td>Tue</td><td>08:00</td><td>16:30</td><td>—</td><td>—</td><td>30</td><td>8.00</td><td>Line 2</td></tr>
+                <tr><td>Mar 5</td><td>Wed</td><td>08:00</td><td>12:00</td><td>12:45</td><td>16:45</td><td>0</td><td>8.00</td><td>Punched out for lunch</td></tr>
+                <tr><td>Mar 6</td><td>Thu</td><td>08:00</td><td>18:30</td><td>—</td><td>—</td><td>30</td><td>10.00</td><td>Cover for J. Reid</td></tr>
+                <tr><td>Mar 7</td><td>Fri</td><td>08:00</td><td>12:00</td><td>—</td><td>—</td><td>0</td><td>4.00</td><td>Half day — approved</td></tr>
+                <tr><td>Mar 8</td><td>Sat</td><td>—</td><td>—</td><td>—</td><td>—</td><td>0</td><td>0.00</td><td></td></tr>
+                <tr><td>Mar 9</td><td>Sun</td><td>—</td><td>—</td><td>—</td><td>—</td><td>0</td><td>0.00</td><td></td></tr>
+                <tr><td colspan="7"><strong>Week total</strong></td><td><strong>38.00</strong></td><td>2.00 h daily OT (Thu)</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <p>The week is 38 hours, below the 40-hour weekly threshold — but Thursday still generated 2 hours of daily overtime in a state that has a daily rule. That is exactly the case a weekly total alone would hide.</p>
+
+    <h2 id="mistakes">The mistakes that cost money</h2>
+    <div class="table-wrap">
+        <table class="data-table">
+            <thead>
+                <tr><th scope="col">Mistake</th><th scope="col">Why it costs you</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Writing 7.45 for 7 hours 45 minutes</td><td>Understates by 18 minutes every time. The correct decimal is 7.75.</td></tr>
+                <tr><td>Deducting a break you also punched out for</td><td>Double-counts the deduction, losing 30 minutes a day.</td></tr>
+                <tr><td>Rounding your own hours down "to be safe"</td><td>You are not required to. Record what you worked.</td></tr>
+                <tr><td>Recording totals instead of times</td><td>Nothing can be verified later, and disputes default against the vague record.</td></tr>
+                <tr><td>Leaving off pre-shift or post-shift work</td><td>Setup, handover and closing down are usually compensable time.</td></tr>
+                <tr><td>Filling the week in from memory on Friday</td><td>Contemporaneous records carry weight; reconstructions do not.</td></tr>
+                <tr><td>Not keeping a copy</td><td>If the sheet is lost or altered, you have nothing.</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h2 id="records">How long to keep it</h2>
+    <p>Employers covered by the FLSA must retain time records for non-exempt employees for at least <strong>two years</strong>, and payroll records for three. Keeping your own copy for the same period costs nothing and is the only thing that helps if pay is ever disputed after the fact.</p>
+    <p>The <a href="/">TimeWorked timesheet</a> keeps entries in your browser and exports a CSV or JSON backup; the <a href="/timesheet-templates.html">blank templates</a> print a sheet with signature lines if your employer wants paper.</p>
+
+    <h2 id="faq">Frequently asked questions</h2>
+
+    <div class="faq-item">
+        <h3>How do I fill out a weekly timesheet correctly?</h3>
+        <p>Record the date and the actual clock-in and clock-out times for each shift, put unpaid break minutes in their own column, total in decimal hours, add notes explaining anything unusual, and fill it in daily rather than from memory at the end of the week.</p>
+    </div>
+    <div class="faq-item">
+        <h3>Should I write my hours in decimal or hours and minutes?</h3>
+        <p>Payroll normally wants decimal hours, so 7 hours 45 minutes is entered as 7.75. Writing 7.45 is the single most common timesheet error and understates the time by 18 minutes.</p>
+    </div>
+    <div class="faq-item">
+        <h3>Do I record my lunch break as a break or as two shifts?</h3>
+        <p>If you clock out and back in, record two shifts and leave the break field at zero — the gap is already excluded. Use the break field only when you stay clocked in through an unpaid break.</p>
+    </div>
+    <div class="faq-item">
+        <h3>Should I round my own hours?</h3>
+        <p>No. Record what you actually worked. Rounding is your employer's policy to apply, and rounding yourself down means giving away time nobody asked you to give.</p>
+    </div>
+    <div class="faq-item">
+        <h3>What should I put in the notes column?</h3>
+        <p>Anything that explains the numbers: project or client codes, why a day was short or long, whose shift you covered, and any break you were called out of. This is the field that settles queries months later.</p>
+    </div>
+    <div class="faq-item">
+        <h3>How long should I keep my timesheets?</h3>
+        <p>At least two years. That matches the FLSA record-retention requirement for employers, and it covers the period in which most wage disputes arise.</p>
+    </div>
+
+    <h2 id="sources">Sources</h2>
+    <ul class="sources">
+        <li><a href="https://www.dol.gov/agencies/whd/fact-sheets/21-flsa-recordkeeping" rel="nofollow noopener" target="_blank">DOL Fact Sheet #21 — Recordkeeping Requirements under the FLSA</a></li>
+        <li><a href="https://www.dol.gov/agencies/whd/flsa/hours-worked" rel="nofollow noopener" target="_blank">DOL — Hours Worked</a></li>
+    </ul>
+
+    <h2>Keep reading</h2>
+    <div class="features-grid">
+        <a class="feature-card" href="/">
+            <h3>Weekly timesheet</h3>
+            <p>A full week with breaks, overtime, saving and export.</p>
+        </a>
+        <a class="feature-card" href="/timesheet-templates.html">
+            <h3>Blank templates</h3>
+            <p>Weekly, biweekly and monthly sheets to print or export.</p>
+        </a>
+        <a class="feature-card" href="/decimal-hours-chart.html">
+            <h3>Minutes → decimal</h3>
+            <p>The 0–59 minute payroll conversion chart.</p>
+        </a>
+        <a class="feature-card" href="/guides/meal-and-rest-break-laws.html">
+            <h3>Meal & rest break laws</h3>
+            <p>Which breaks are paid, and which states require them.</p>
+        </a>
+        <a class="feature-card" href="/guides/timesheet-rounding-rules.html">
+            <h3>Timesheet rounding & the 7-minute rule</h3>
+            <p>When rounding punches is lawful and when it is not.</p>
+        </a>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="footer-grid">
+        <div class="footer-col">
+            <h2>Calculators</h2>
+            <ul>
+            <li><a href="/">Weekly timesheet</a></li>
+            <li><a href="/time-card-calculator.html">Time card</a></li>
+            <li><a href="/hours-calculator.html">Hours between times</a></li>
+            <li><a href="/overtime-calculator.html">Overtime pay</a></li>
+            <li><a href="/hourly-to-salary-calculator.html">Hourly ↔ salary</a></li>
+            <li><a href="/pto-accrual-calculator.html">PTO accrual</a></li>
+            <li><a href="/time-duration-calculator.html">Add & subtract time</a></li>
+            <li><a href="/military-time-converter.html">Military time</a></li>
+            <li><a href="/decimal-hours-chart.html">Minutes → decimal</a></li>
+            <li><a href="/timesheet-templates.html">Blank templates</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h2>Guides</h2>
+            <ul>
+            <li><a href="/guides/">All guides</a></li>
+            <li><a href="/guides/overtime-laws-by-state.html">Overtime laws by state</a></li>
+            <li><a href="/guides/regular-rate-of-pay.html">The regular rate of pay</a></li>
+            <li><a href="/guides/timesheet-rounding-rules.html">Timesheet rounding & the 7-minute rule</a></li>
+            <li><a href="/guides/meal-and-rest-break-laws.html">Meal & rest break laws</a></li>
+            <li><a href="/guides/pay-periods-explained.html">Pay periods explained</a></li>
+            <li><a href="/guides/work-hours-in-a-year.html">Work hours in a year</a></li>
+            <li><a href="/guides/no-tax-on-overtime.html">The overtime tax deduction</a></li>
+            <li><a href="/guides/how-to-fill-out-a-timesheet.html">How to fill out a timesheet</a></li>
+            <li><a href="/guides/timesheet-glossary.html">Timesheet & payroll glossary</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h2>Site</h2>
+            <ul>
+                <li><a href="/privacy.html">Privacy</a></li>
+                <li><a href="/legal.html">Legal terms</a></li>
+                <li><a href="/contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+    <p class="footer-note">© <span data-year>2026</span> TimeWorked.net — free timesheet and work hours calculators.
+    Everything runs in your browser. Figures and guides are general information, not payroll, tax or legal advice.</p>
+</footer>
+
+<script src="/assets/js/core.js"></script>
+<script src="/assets/js/site.js"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "TimeWorked",
+          "item": "https://timeworked.net/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://timeworked.net/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How to fill out a timesheet",
+          "item": "https://timeworked.net/guides/how-to-fill-out-a-timesheet.html"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "How to fill out a timesheet",
+      "description": "How to complete a timesheet correctly: what to record, how to handle breaks and split shifts, decimal hours, a filled-in example week, and the mistakes that cost pay.",
+      "url": "https://timeworked.net/guides/how-to-fill-out-a-timesheet.html",
+      "author": {
+        "@type": "Organization",
+        "name": "TimeWorked",
+        "url": "https://timeworked.net/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "TimeWorked",
+        "url": "https://timeworked.net/"
+      },
+      "inLanguage": "en",
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fill out a weekly timesheet correctly?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Record the date and the actual clock-in and clock-out times for each shift, put unpaid break minutes in their own column, total in decimal hours, add notes explaining anything unusual, and fill it in daily rather than from memory at the end of the week."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I write my hours in decimal or hours and minutes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Payroll normally wants decimal hours, so 7 hours 45 minutes is entered as 7.75. Writing 7.45 is the single most common timesheet error and understates the time by 18 minutes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I record my lunch break as a break or as two shifts?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "If you clock out and back in, record two shifts and leave the break field at zero — the gap is already excluded. Use the break field only when you stay clocked in through an unpaid break."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I round my own hours?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Record what you actually worked. Rounding is your employer's policy to apply, and rounding yourself down means giving away time nobody asked you to give."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What should I put in the notes column?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Anything that explains the numbers: project or client codes, why a day was short or long, whose shift you covered, and any break you were called out of. This is the field that settles queries months later."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long should I keep my timesheets?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At least two years. That matches the FLSA record-retention requirement for employers, and it covers the period in which most wage disputes arise."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>

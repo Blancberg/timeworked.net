@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Nothing here needs crawling
+Disallow: /assets/js/
+Disallow: /sw.js
+
+Sitemap: https://timeworked.net/sitemap.xml

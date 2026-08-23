@@ -1,0 +1,59 @@
+# TimeWorked
+
+> Free browser-based timesheet and work-hours calculators, plus reference guides on how
+> work hours turn into pay. Everything runs client-side: entries are stored in the
+> visitor's own browser and never sent to a server.
+
+TimeWorked is a static site with no accounts, no backend and no paywall. Each calculator is
+a single page that computes as you type. Each guide cites primary sources (mostly US
+Department of Labor and IRS material) and carries a last-reviewed date.
+
+## Calculators
+
+- [Weekly timesheet](https://timeworked.net/): A full week with breaks, overtime, saving and export.
+- [Time card](https://timeworked.net/time-card-calculator.html): One day, clocked in and out up to three times.
+- [Hours between times](https://timeworked.net/hours-calculator.html): Duration between two clock times, including overnight.
+- [Overtime pay](https://timeworked.net/overtime-calculator.html): Split hours into regular, overtime and double time.
+- [Hourly ↔ salary](https://timeworked.net/hourly-to-salary-calculator.html): Convert an hourly rate to annual pay and back.
+- [PTO accrual](https://timeworked.net/pto-accrual-calculator.html): Turn an accrual rate into days and a year-end balance.
+- [Add & subtract time](https://timeworked.net/time-duration-calculator.html): Add durations together or shift a clock time.
+- [Military time](https://timeworked.net/military-time-converter.html): Convert 12-hour and 24-hour time, with the full chart.
+- [Minutes → decimal](https://timeworked.net/decimal-hours-chart.html): The 0–59 minute payroll conversion chart.
+- [Blank templates](https://timeworked.net/timesheet-templates.html): Weekly, biweekly and monthly sheets to print or export.
+
+## Guides
+
+- [Overtime laws by state](https://timeworked.net/guides/overtime-laws-by-state.html): Federal rules plus the states that add daily or lower thresholds.
+- [The regular rate of pay](https://timeworked.net/guides/regular-rate-of-pay.html): Why overtime is rarely just 1.5× your hourly wage.
+- [Timesheet rounding & the 7-minute rule](https://timeworked.net/guides/timesheet-rounding-rules.html): When rounding punches is lawful and when it is not.
+- [Meal & rest break laws](https://timeworked.net/guides/meal-and-rest-break-laws.html): Which breaks are paid, and which states require them.
+- [Pay periods explained](https://timeworked.net/guides/pay-periods-explained.html): Weekly, biweekly, semi-monthly and the 27-paycheck year.
+- [Work hours in a year](https://timeworked.net/guides/work-hours-in-a-year.html): Where 2,080 comes from, and the months that break it.
+- [The overtime tax deduction](https://timeworked.net/guides/no-tax-on-overtime.html): How the qualified overtime deduction actually works.
+- [How to fill out a timesheet](https://timeworked.net/guides/how-to-fill-out-a-timesheet.html): A correct sheet, step by step, with the common mistakes.
+- [Timesheet & payroll glossary](https://timeworked.net/guides/timesheet-glossary.html): Sixty terms you will meet on a pay stub or timesheet.
+
+Index of all guides: https://timeworked.net/guides/
+
+## How the timesheet calculations work
+
+- Each in/out pair is converted to minutes; if the end is earlier than the start, 1440
+  minutes are added, so an overnight shift is credited to the day it started on.
+- Rounding, where enabled, is applied per shift before the unpaid break is deducted.
+- Daily overtime is applied first; the remaining regular hours are then tested against the
+  weekly threshold, so an hour is never paid at the overtime rate twice.
+- Gross pay = regular hours x rate + overtime hours x rate x multiplier. It is pay before
+  tax and does not model shift differentials or statutory holiday premiums.
+
+## Editorial position
+
+- Figures are estimates and the guides are general information, not payroll, tax or legal advice.
+- Where the law is unsettled (for example timesheet rounding in California), the guides say so
+  rather than asserting an answer.
+- US federal rules are the baseline; state variations are called out where they exist.
+
+## Site
+
+- [Privacy policy](https://timeworked.net/privacy.html)
+- [Legal terms](https://timeworked.net/legal.html)
+- [Contact](https://timeworked.net/contact.html)

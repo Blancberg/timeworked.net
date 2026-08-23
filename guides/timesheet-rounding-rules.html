@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="How timesheet rounding works, when the 7-minute rule is lawful under 29 CFR 785.48, and how to check whether rounding is costing you pay.">
+<meta name="keywords" content="7 minute rule, timesheet rounding, time clock rounding, payroll rounding rules, quarter hour rounding, 29 CFR 785.48, rounding time cards">
+<meta name="author" content="TimeWorked">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0d0d12">
+<link rel="canonical" href="https://timeworked.net/guides/timesheet-rounding-rules.html">
+
+<meta property="og:site_name" content="TimeWorked">
+<meta property="og:title" content="Timesheet Rounding & the 7-Minute Rule Explained">
+<meta property="og:description" content="How timesheet rounding works, when the 7-minute rule is lawful under 29 CFR 785.48, and how to check whether rounding is costing you pay.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://timeworked.net/guides/timesheet-rounding-rules.html">
+<meta property="og:image" content="https://timeworked.net/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Timesheet Rounding & the 7-Minute Rule Explained">
+<meta name="twitter:description" content="How timesheet rounding works, when the 7-minute rule is lawful under 29 CFR 785.48, and how to check whether rounding is costing you pay.">
+<meta name="twitter:image" content="https://timeworked.net/assets/img/og-image.png">
+
+<title>Timesheet Rounding & the 7-Minute Rule Explained</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"></noscript>
+
+<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/tools.css">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+
+<script>
+/* Apply the saved theme before first paint so the palette never flashes. */
+(function () {
+    try {
+        var saved = JSON.parse(localStorage.getItem('timeworked_theme'));
+        var theme = saved === 'light' || saved === 'dark' ? saved
+            : (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', theme === 'light' ? '#f6f7fb' : '#0d0d12');
+    } catch (e) { /* keep the dark default */ }
+}());
+</script>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZZ5JGWETNK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ZZ5JGWETNK');
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="header">
+    <div class="header-content">
+        <a href="/" class="logo">
+            <span class="logo-icon" aria-hidden="true">⏱</span>
+            <span>TimeWorked</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Main">
+            <a href="/" class="nav-link">Timesheet</a>
+
+            <details class="menu nav-menu">
+                <summary class="nav-link">Calculators <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+                <div class="menu-panel menu-panel-wide">
+                    <a href="/time-card-calculator.html">Time card<small>One day, clocked in and out up to three times.</small></a>
+                    <a href="/hours-calculator.html">Hours between times<small>Duration between two clock times, including overnight.</small></a>
+                    <a href="/overtime-calculator.html">Overtime pay<small>Split hours into regular, overtime and double time.</small></a>
+                    <a href="/hourly-to-salary-calculator.html">Hourly ↔ salary<small>Convert an hourly rate to annual pay and back.</small></a>
+                    <a href="/pto-accrual-calculator.html">PTO accrual<small>Turn an accrual rate into days and a year-end balance.</small></a>
+                    <a href="/time-duration-calculator.html">Add & subtract time<small>Add durations together or shift a clock time.</small></a>
+                    <a href="/military-time-converter.html">Military time<small>Convert 12-hour and 24-hour time, with the full chart.</small></a>
+                    <a href="/decimal-hours-chart.html">Minutes → decimal<small>The 0–59 minute payroll conversion chart.</small></a>
+                    <a href="/timesheet-templates.html">Blank templates<small>Weekly, biweekly and monthly sheets to print or export.</small></a>
+                </div>
+            </details>
+
+            <details class="menu nav-menu">
+                <summary class="nav-link is-section">Guides <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+                <div class="menu-panel menu-panel-wide">
+                    <a href="/guides/">All guides<small>Every reference article in one place.</small></a>
+                    <a href="/guides/overtime-laws-by-state.html">Overtime laws by state<small>Federal rules plus the states that add daily or lower thresholds.</small></a>
+                    <a href="/guides/regular-rate-of-pay.html">The regular rate of pay<small>Why overtime is rarely just 1.5× your hourly wage.</small></a>
+                    <a href="/guides/timesheet-rounding-rules.html" aria-current="page">Timesheet rounding & the 7-minute rule<small>When rounding punches is lawful and when it is not.</small></a>
+                    <a href="/guides/meal-and-rest-break-laws.html">Meal & rest break laws<small>Which breaks are paid, and which states require them.</small></a>
+                    <a href="/guides/pay-periods-explained.html">Pay periods explained<small>Weekly, biweekly, semi-monthly and the 27-paycheck year.</small></a>
+                    <a href="/guides/work-hours-in-a-year.html">Work hours in a year<small>Where 2,080 comes from, and the months that break it.</small></a>
+                    <a href="/guides/no-tax-on-overtime.html">The overtime tax deduction<small>How the qualified overtime deduction actually works.</small></a>
+                    <a href="/guides/how-to-fill-out-a-timesheet.html">How to fill out a timesheet<small>A correct sheet, step by step, with the common mistakes.</small></a>
+                    <a href="/guides/timesheet-glossary.html">Timesheet & payroll glossary<small>Sixty terms you will meet on a pay stub or timesheet.</small></a>
+                </div>
+            </details>
+        </nav>
+
+        <details class="menu nav-compact">
+            <summary class="btn btn-icon" aria-label="Open menu" title="Menu">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </summary>
+            <div class="menu-panel menu-panel-wide">
+                <p class="menu-heading">Calculators</p>
+                <a href="/">Weekly timesheet<small>A full week with breaks, overtime, saving and export.</small></a>
+                <a href="/time-card-calculator.html">Time card<small>One day, clocked in and out up to three times.</small></a>
+                <a href="/hours-calculator.html">Hours between times<small>Duration between two clock times, including overnight.</small></a>
+                <a href="/overtime-calculator.html">Overtime pay<small>Split hours into regular, overtime and double time.</small></a>
+                <a href="/hourly-to-salary-calculator.html">Hourly ↔ salary<small>Convert an hourly rate to annual pay and back.</small></a>
+                <a href="/pto-accrual-calculator.html">PTO accrual<small>Turn an accrual rate into days and a year-end balance.</small></a>
+                <a href="/time-duration-calculator.html">Add & subtract time<small>Add durations together or shift a clock time.</small></a>
+                <a href="/military-time-converter.html">Military time<small>Convert 12-hour and 24-hour time, with the full chart.</small></a>
+                <a href="/decimal-hours-chart.html">Minutes → decimal<small>The 0–59 minute payroll conversion chart.</small></a>
+                <a href="/timesheet-templates.html">Blank templates<small>Weekly, biweekly and monthly sheets to print or export.</small></a>
+                <hr>
+                <p class="menu-heading">Guides</p>
+                <a href="/guides/">All guides<small>Every reference article in one place.</small></a>
+                <a href="/guides/overtime-laws-by-state.html">Overtime laws by state<small>Federal rules plus the states that add daily or lower thresholds.</small></a>
+                <a href="/guides/regular-rate-of-pay.html">The regular rate of pay<small>Why overtime is rarely just 1.5× your hourly wage.</small></a>
+                <a href="/guides/timesheet-rounding-rules.html" aria-current="page">Timesheet rounding & the 7-minute rule<small>When rounding punches is lawful and when it is not.</small></a>
+                <a href="/guides/meal-and-rest-break-laws.html">Meal & rest break laws<small>Which breaks are paid, and which states require them.</small></a>
+                <a href="/guides/pay-periods-explained.html">Pay periods explained<small>Weekly, biweekly, semi-monthly and the 27-paycheck year.</small></a>
+                <a href="/guides/work-hours-in-a-year.html">Work hours in a year<small>Where 2,080 comes from, and the months that break it.</small></a>
+                <a href="/guides/no-tax-on-overtime.html">The overtime tax deduction<small>How the qualified overtime deduction actually works.</small></a>
+                <a href="/guides/how-to-fill-out-a-timesheet.html">How to fill out a timesheet<small>A correct sheet, step by step, with the common mistakes.</small></a>
+                <a href="/guides/timesheet-glossary.html">Timesheet & payroll glossary<small>Sixty terms you will meet on a pay stub or timesheet.</small></a>
+            </div>
+        </details>
+
+        <div class="header-actions">
+            <button class="btn btn-icon" type="button" data-theme-toggle title="Switch theme">
+                <span data-theme-icon aria-hidden="true">☀️</span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<main class="guide" id="main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="crumb-sep" aria-hidden="true">/</span><a href="/guides/">Guides</a><span class="crumb-sep" aria-hidden="true">/</span><span aria-current="page">Timesheet rounding</span></nav>
+    <h1>Timesheet rounding and the 7-minute rule</h1>
+    <p class="lede">Rounding punch times is legal — but only if it is genuinely neutral. Here is the rule, the tables, and how to tell whether yours is costing you money.</p>
+    <p class="guide-meta">Last reviewed August 2026 · TimeWorked · General information, not legal or tax advice</p>
+</main>
+
+<section class="content-section">
+    <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ol>
+            <li><a href="#what">What rounding is</a></li>
+            <li><a href="#seven">The 7-minute rule</a></li>
+            <li><a href="#increments">The three common increments</a></li>
+            <li><a href="#unlawful">When it stops being lawful</a></li>
+            <li><a href="#check">Is rounding costing you?</a></li>
+            <li><a href="#employers">If you set the policy</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#sources">Sources</a></li>
+        </ol>
+    </nav>
+
+    <div class="callout">
+        <p><strong>General information, not legal advice.</strong> Rounding is an active area of litigation and state rules diverge from the federal position. Check current law for your state before relying on any of this.</p>
+    </div>
+
+    <h2 id="what">What rounding is</h2>
+    <p>Rounding means paying you for a tidied-up version of your punches rather than the exact minute. A shift clocked at 8:57 to 17:04 might be paid as 9:00 to 17:00. It exists because payroll systems and paper timesheets were historically built around quarter hours, and it has survived into systems that no longer need it.</p>
+    <p>Federal law permits it. <strong>29 CFR § 785.48(b)</strong> allows an employer to round to the nearest 5 minutes, tenth of an hour (6 minutes) or quarter hour (15 minutes) — <em>provided</em> the practice "will not result, over a period of time, in failure to compensate the employees properly for all the time they have actually worked."</p>
+    <p>That proviso is the whole rule. Rounding has to be <strong>neutral</strong>: it must cut both ways and roughly balance out. A policy that only ever rounds against the employee is unlawful even if each individual adjustment is small.</p>
+
+    <h2 id="seven">The 7-minute rule</h2>
+    <p>With quarter-hour rounding, the midpoint of each 15-minute block is 7½ minutes, which produces the familiar table:</p>
+
+    <div class="table-wrap">
+        <table class="data-table">
+            <thead>
+                <tr><th scope="col">Minutes past</th><th scope="col">Result</th><th scope="col">Minutes past</th><th scope="col">Result</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>0 min</td><td>rounds down (unpaid) → :00</td><td>8 min</td><td>rounds up (paid) → :15</td></tr>
+                <tr><td>1 min</td><td>rounds down (unpaid) → :00</td><td>9 min</td><td>rounds up (paid) → :15</td></tr>
+                <tr><td>2 min</td><td>rounds down (unpaid) → :00</td><td>10 min</td><td>rounds up (paid) → :15</td></tr>
+                <tr><td>3 min</td><td>rounds down (unpaid) → :00</td><td>11 min</td><td>rounds up (paid) → :15</td></tr>
+                <tr><td>4 min</td><td>rounds down (unpaid) → :00</td><td>12 min</td><td>rounds up (paid) → :15</td></tr>
+                <tr><td>5 min</td><td>rounds down (unpaid) → :00</td><td>13 min</td><td>rounds up (paid) → :15</td></tr>
+                <tr><td>6 min</td><td>rounds down (unpaid) → :00</td><td>14 min</td><td>rounds up (paid) → :15</td></tr>
+                <tr><td>7 min</td><td>rounds down (unpaid) → :00</td><td></td><td></td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <p>Measured from the quarter-hour markers, 1 to 7 minutes past a marker rounds back to it, and 8 to 14 minutes past rounds forward to the next one. Clock in at 8:52 and you are paid from 8:45; clock in at 8:53 and you are paid from 9:00.</p>
+    <div class="callout">
+        <p>The rule is often misquoted as "you can be up to 7 minutes late without losing pay." That is backwards. Being 7 minutes late means your time rounds <em>down</em> to the previous quarter, so those minutes are unpaid — but you are also not docked a full quarter hour. The employee benefit runs the other way: arriving 8 minutes early gets you paid from the earlier quarter.</p>
+    </div>
+
+    <h2 id="increments">The three common increments</h2>
+    <div class="table-wrap">
+        <table class="data-table">
+            <thead>
+                <tr><th scope="col">Increment</th><th scope="col">Break point</th><th scope="col">Max swing per punch</th><th scope="col">Typical user</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>5 minutes</td><td>2½ minutes</td><td>±2.5 min</td><td>Retail, hospitality</td></tr>
+                <tr><td>6 minutes (0.1 h)</td><td>3 minutes</td><td>±3 min</td><td>Professional services, legal billing</td></tr>
+                <tr><td>15 minutes (0.25 h)</td><td>7½ minutes</td><td>±7.5 min</td><td>Manufacturing, traditional payroll</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <p>With two punches a day and quarter-hour rounding, a worst-case day swings 15 minutes. Across 250 working days that is more than 62 hours — which is why neutrality matters so much more than the size of any single adjustment.</p>
+
+    <h2 id="unlawful">When rounding stops being lawful</h2>
+    <ul>
+        <li><strong>It is one-directional.</strong> Rounding clock-ins forward and clock-outs backward, always. This is sometimes automated in a way nobody intended, and it is the clearest violation.</li>
+        <li><strong>It is neutral on paper but not in practice.</strong> If employees habitually arrive early and leave on the dot, a facially neutral policy can still systematically underpay. Courts look at the actual outcome, not the policy text.</li>
+        <li><strong>It is combined with work before or after the punch.</strong> Rounding cannot be used to absorb genuine pre-shift or post-shift work such as booting systems, donning equipment or closing a till.</li>
+        <li><strong>State law says no.</strong> This is the live issue. California courts have moved sharply against rounding where an employer's system already captures exact minutes — the Court of Appeal in <em>Camp v. Home Depot</em> (2022) held that where exact time is captured, the employer must pay for all time worked, and the California Supreme Court took up the question. Washington and Oregon have moved in a similar direction.</li>
+    </ul>
+    <p>The practical trend is clear: as timekeeping systems record to the second, the historical justification for rounding — administrative convenience — disappears, and with it the legal cover.</p>
+
+    <h2 id="check">Working out whether rounding is costing you</h2>
+    <ol>
+        <li>Write down your actual punch times for a full pay period, to the minute.</li>
+        <li>Enter them in the <a href="/">timesheet calculator</a> with rounding set to <em>exact minutes</em> and note the total.</li>
+        <li>Change the rounding setting to match your employer's rule and compare.</li>
+        <li>Repeat across several pay periods. A single period proves nothing — neutrality is judged over time.</li>
+        <li>If the exact figure is consistently higher, you have something concrete to raise, and the numbers to raise it with.</li>
+    </ol>
+    <p>The <a href="/time-card-calculator.html">time card calculator</a> does the same for a single day if you only want to check one shift.</p>
+
+    <h2 id="employers">If you set the policy</h2>
+    <ul>
+        <li>Round in both directions from a true midpoint, and never round only the punches that favour you.</li>
+        <li>Audit the outcome, not the policy — compare exact against rounded totals across a real population each year.</li>
+        <li>Never round the total of a day or week. Rounding applies to punches or intervals; rounding a weekly total is much harder to defend.</li>
+        <li>If your system captures exact minutes and you operate in California, Washington or Oregon, the safest position is to stop rounding.</li>
+        <li>Keep the underlying exact records regardless. You will need them if the policy is ever questioned.</li>
+    </ul>
+
+    <h2 id="faq">Frequently asked questions</h2>
+
+    <div class="faq-item">
+        <h3>Is the 7-minute rule legal?</h3>
+        <p>Yes under federal law. 29 CFR 785.48(b) permits rounding to the nearest quarter hour provided it is neutral and does not, over time, fail to compensate employees for all time worked. Some states now restrict it further.</p>
+    </div>
+    <div class="faq-item">
+        <h3>Can my employer round my time down every day?</h3>
+        <p>No. Rounding must work in both directions. A policy that consistently rounds against the employee fails the neutrality requirement even if each adjustment is only a few minutes.</p>
+    </div>
+    <div class="faq-item">
+        <h3>How much time can rounding cost me?</h3>
+        <p>With quarter-hour rounding the worst case is 7½ minutes per punch, so 15 minutes a day. Over a working year that is more than 62 hours — but a lawful, neutral policy should return roughly as much as it takes.</p>
+    </div>
+    <div class="faq-item">
+        <h3>What is rounding to the nearest tenth of an hour?</h3>
+        <p>Rounding to 6-minute blocks, so every result lands on 0.1 of an hour. The break point is 3 minutes: 1–3 minutes round down, 4–6 round up.</p>
+    </div>
+    <div class="faq-item">
+        <h3>Is rounding still allowed in California?</h3>
+        <p>It is under increasing pressure. The Court of Appeal in Camp v. Home Depot held that where an employer's system captures the exact minutes worked, the employer must pay for all of that time; the California Supreme Court granted review. Many California employers have stopped rounding as a result.</p>
+    </div>
+    <div class="faq-item">
+        <h3>Can an employer round the weekly total instead of each punch?</h3>
+        <p>That is far harder to defend. The regulation contemplates rounding of clock-in and clock-out times, not of accumulated totals, and rounding a weekly figure tends to produce larger one-sided adjustments.</p>
+    </div>
+    <div class="faq-item">
+        <h3>Does rounding apply to unpaid breaks?</h3>
+        <p>Rounding cannot be used to extend an unpaid break beyond its actual length, and time spent working through a break is payable regardless of what the punches say.</p>
+    </div>
+
+    <h2 id="sources">Sources</h2>
+    <ul class="sources">
+        <li><a href="https://www.ecfr.gov/current/title-29/subtitle-B/chapter-V/subchapter-B/part-785/subpart-D/section-785.48" rel="nofollow noopener" target="_blank">eCFR — 29 CFR 785.48, Use of time clocks</a></li>
+        <li><a href="https://www.dol.gov/agencies/whd/flsa/hours-worked" rel="nofollow noopener" target="_blank">DOL — Hours Worked</a></li>
+        <li><a href="https://law.justia.com/cases/california/court-of-appeal/2022/h049033.html" rel="nofollow noopener" target="_blank">Camp v. Home Depot U.S.A., Inc. (Cal. Ct. App. 2022)</a></li>
+    </ul>
+
+    <h2>Keep reading</h2>
+    <div class="features-grid">
+        <a class="feature-card" href="/">
+            <h3>Weekly timesheet</h3>
+            <p>A full week with breaks, overtime, saving and export.</p>
+        </a>
+        <a class="feature-card" href="/time-card-calculator.html">
+            <h3>Time card</h3>
+            <p>One day, clocked in and out up to three times.</p>
+        </a>
+        <a class="feature-card" href="/guides/regular-rate-of-pay.html">
+            <h3>The regular rate of pay</h3>
+            <p>Why overtime is rarely just 1.5× your hourly wage.</p>
+        </a>
+        <a class="feature-card" href="/guides/overtime-laws-by-state.html">
+            <h3>Overtime laws by state</h3>
+            <p>Federal rules plus the states that add daily or lower thresholds.</p>
+        </a>
+        <a class="feature-card" href="/decimal-hours-chart.html">
+            <h3>Minutes → decimal</h3>
+            <p>The 0–59 minute payroll conversion chart.</p>
+        </a>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="footer-grid">
+        <div class="footer-col">
+            <h2>Calculators</h2>
+            <ul>
+            <li><a href="/">Weekly timesheet</a></li>
+            <li><a href="/time-card-calculator.html">Time card</a></li>
+            <li><a href="/hours-calculator.html">Hours between times</a></li>
+            <li><a href="/overtime-calculator.html">Overtime pay</a></li>
+            <li><a href="/hourly-to-salary-calculator.html">Hourly ↔ salary</a></li>
+            <li><a href="/pto-accrual-calculator.html">PTO accrual</a></li>
+            <li><a href="/time-duration-calculator.html">Add & subtract time</a></li>
+            <li><a href="/military-time-converter.html">Military time</a></li>
+            <li><a href="/decimal-hours-chart.html">Minutes → decimal</a></li>
+            <li><a href="/timesheet-templates.html">Blank templates</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h2>Guides</h2>
+            <ul>
+            <li><a href="/guides/">All guides</a></li>
+            <li><a href="/guides/overtime-laws-by-state.html">Overtime laws by state</a></li>
+            <li><a href="/guides/regular-rate-of-pay.html">The regular rate of pay</a></li>
+            <li><a href="/guides/timesheet-rounding-rules.html">Timesheet rounding & the 7-minute rule</a></li>
+            <li><a href="/guides/meal-and-rest-break-laws.html">Meal & rest break laws</a></li>
+            <li><a href="/guides/pay-periods-explained.html">Pay periods explained</a></li>
+            <li><a href="/guides/work-hours-in-a-year.html">Work hours in a year</a></li>
+            <li><a href="/guides/no-tax-on-overtime.html">The overtime tax deduction</a></li>
+            <li><a href="/guides/how-to-fill-out-a-timesheet.html">How to fill out a timesheet</a></li>
+            <li><a href="/guides/timesheet-glossary.html">Timesheet & payroll glossary</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h2>Site</h2>
+            <ul>
+                <li><a href="/privacy.html">Privacy</a></li>
+                <li><a href="/legal.html">Legal terms</a></li>
+                <li><a href="/contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+    <p class="footer-note">© <span data-year>2026</span> TimeWorked.net — free timesheet and work hours calculators.
+    Everything runs in your browser. Figures and guides are general information, not payroll, tax or legal advice.</p>
+</footer>
+
+<script src="/assets/js/core.js"></script>
+<script src="/assets/js/site.js"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "TimeWorked",
+          "item": "https://timeworked.net/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://timeworked.net/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Timesheet rounding",
+          "item": "https://timeworked.net/guides/timesheet-rounding-rules.html"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "Timesheet rounding and the 7-minute rule",
+      "description": "How timesheet rounding works, when the 7-minute rule is lawful under 29 CFR 785.48, the 5/6/15-minute increments, and how to check whether rounding is costing you pay.",
+      "url": "https://timeworked.net/guides/timesheet-rounding-rules.html",
+      "author": {
+        "@type": "Organization",
+        "name": "TimeWorked",
+        "url": "https://timeworked.net/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "TimeWorked",
+        "url": "https://timeworked.net/"
+      },
+      "inLanguage": "en",
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is the 7-minute rule legal?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes under federal law. 29 CFR 785.48(b) permits rounding to the nearest quarter hour provided it is neutral and does not, over time, fail to compensate employees for all time worked. Some states now restrict it further."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can my employer round my time down every day?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Rounding must work in both directions. A policy that consistently rounds against the employee fails the neutrality requirement even if each adjustment is only a few minutes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much time can rounding cost me?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "With quarter-hour rounding the worst case is 7½ minutes per punch, so 15 minutes a day. Over a working year that is more than 62 hours — but a lawful, neutral policy should return roughly as much as it takes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is rounding to the nearest tenth of an hour?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Rounding to 6-minute blocks, so every result lands on 0.1 of an hour. The break point is 3 minutes: 1–3 minutes round down, 4–6 round up."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is rounding still allowed in California?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is under increasing pressure. The Court of Appeal in Camp v. Home Depot held that where an employer's system captures the exact minutes worked, the employer must pay for all of that time; the California Supreme Court granted review. Many California employers have stopped rounding as a result."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can an employer round the weekly total instead of each punch?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "That is far harder to defend. The regulation contemplates rounding of clock-in and clock-out times, not of accumulated totals, and rounding a weekly figure tends to produce larger one-sided adjustments."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does rounding apply to unpaid breaks?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Rounding cannot be used to extend an unpaid break beyond its actual length, and time spent working through a break is payable regardless of what the punches say."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>

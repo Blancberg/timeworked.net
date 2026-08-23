@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Overtime is 1.5x the regular rate, not your hourly wage. What counts toward it, what is excluded, and a worked example with a bonus.">
+<meta name="keywords" content="regular rate of pay, how is overtime calculated, overtime bonus calculation, FLSA regular rate, weighted average overtime, shift differential overtime">
+<meta name="author" content="TimeWorked">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0d0d12">
+<link rel="canonical" href="https://timeworked.net/guides/regular-rate-of-pay.html">
+
+<meta property="og:site_name" content="TimeWorked">
+<meta property="og:title" content="Regular Rate of Pay — How Overtime Is Really Calculated">
+<meta property="og:description" content="Overtime is 1.5x the regular rate, not your hourly wage. What counts toward it, what is excluded, and a worked example with a bonus.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://timeworked.net/guides/regular-rate-of-pay.html">
+<meta property="og:image" content="https://timeworked.net/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Regular Rate of Pay — How Overtime Is Really Calculated">
+<meta name="twitter:description" content="Overtime is 1.5x the regular rate, not your hourly wage. What counts toward it, what is excluded, and a worked example with a bonus.">
+<meta name="twitter:image" content="https://timeworked.net/assets/img/og-image.png">
+
+<title>Regular Rate of Pay — How Overtime Is Really Calculated</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"></noscript>
+
+<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/tools.css">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+
+<script>
+/* Apply the saved theme before first paint so the palette never flashes. */
+(function () {
+    try {
+        var saved = JSON.parse(localStorage.getItem('timeworked_theme'));
+        var theme = saved === 'light' || saved === 'dark' ? saved
+            : (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', theme === 'light' ? '#f6f7fb' : '#0d0d12');
+    } catch (e) { /* keep the dark default */ }
+}());
+</script>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZZ5JGWETNK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ZZ5JGWETNK');
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="header">
+    <div class="header-content">
+        <a href="/" class="logo">
+            <span class="logo-icon" aria-hidden="true">⏱</span>
+            <span>TimeWorked</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Main">
+            <a href="/" class="nav-link">Timesheet</a>
+
+            <details class="menu nav-menu">
+                <summary class="nav-link">Calculators <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+                <div class="menu-panel menu-panel-wide">
+                    <a href="/time-card-calculator.html">Time card<small>One day, clocked in and out up to three times.</small></a>
+                    <a href="/hours-calculator.html">Hours between times<small>Duration between two clock times, including overnight.</small></a>
+                    <a href="/overtime-calculator.html">Overtime pay<small>Split hours into regular, overtime and double time.</small></a>
+                    <a href="/hourly-to-salary-calculator.html">Hourly ↔ salary<small>Convert an hourly rate to annual pay and back.</small></a>
+                    <a href="/pto-accrual-calculator.html">PTO accrual<small>Turn an accrual rate into days and a year-end balance.</small></a>
+                    <a href="/time-duration-calculator.html">Add & subtract time<small>Add durations together or shift a clock time.</small></a>
+                    <a href="/military-time-converter.html">Military time<small>Convert 12-hour and 24-hour time, with the full chart.</small></a>
+                    <a href="/decimal-hours-chart.html">Minutes → decimal<small>The 0–59 minute payroll conversion chart.</small></a>
+                    <a href="/timesheet-templates.html">Blank templates<small>Weekly, biweekly and monthly sheets to print or export.</small></a>
+                </div>
+            </details>
+
+            <details class="menu nav-menu">
+                <summary class="nav-link is-section">Guides <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+                <div class="menu-panel menu-panel-wide">
+                    <a href="/guides/">All guides<small>Every reference article in one place.</small></a>
+                    <a href="/guides/overtime-laws-by-state.html">Overtime laws by state<small>Federal rules plus the states that add daily or lower thresholds.</small></a>
+                    <a href="/guides/regular-rate-of-pay.html" aria-current="page">The regular rate of pay<small>Why overtime is rarely just 1.5× your hourly wage.</small></a>
+                    <a href="/guides/timesheet-rounding-rules.html">Timesheet rounding & the 7-minute rule<small>When rounding punches is lawful and when it is not.</small></a>
+                    <a href="/guides/meal-and-rest-break-laws.html">Meal & rest break laws<small>Which breaks are paid, and which states require them.</small></a>
+                    <a href="/guides/pay-periods-explained.html">Pay periods explained<small>Weekly, biweekly, semi-monthly and the 27-paycheck year.</small></a>
+                    <a href="/guides/work-hours-in-a-year.html">Work hours in a year<small>Where 2,080 comes from, and the months that break it.</small></a>
+                    <a href="/guides/no-tax-on-overtime.html">The overtime tax deduction<small>How the qualified overtime deduction actually works.</small></a>
+                    <a href="/guides/how-to-fill-out-a-timesheet.html">How to fill out a timesheet<small>A correct sheet, step by step, with the common mistakes.</small></a>
+                    <a href="/guides/timesheet-glossary.html">Timesheet & payroll glossary<small>Sixty terms you will meet on a pay stub or timesheet.</small></a>
+                </div>
+            </details>
+        </nav>
+
+        <details class="menu nav-compact">
+            <summary class="btn btn-icon" aria-label="Open menu" title="Menu">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </summary>
+            <div class="menu-panel menu-panel-wide">
+                <p class="menu-heading">Calculators</p>
+                <a href="/">Weekly timesheet<small>A full week with breaks, overtime, saving and export.</small></a>
+                <a href="/time-card-calculator.html">Time card<small>One day, clocked in and out up to three times.</small></a>
+                <a href="/hours-calculator.html">Hours between times<small>Duration between two clock times, including overnight.</small></a>
+                <a href="/overtime-calculator.html">Overtime pay<small>Split hours into regular, overtime and double time.</small></a>
+                <a href="/hourly-to-salary-calculator.html">Hourly ↔ salary<small>Convert an hourly rate to annual pay and back.</small></a>
+                <a href="/pto-accrual-calculator.html">PTO accrual<small>Turn an accrual rate into days and a year-end balance.</small></a>
+                <a href="/time-duration-calculator.html">Add & subtract time<small>Add durations together or shift a clock time.</small></a>
+                <a href="/military-time-converter.html">Military time<small>Convert 12-hour and 24-hour time, with the full chart.</small></a>
+                <a href="/decimal-hours-chart.html">Minutes → decimal<small>The 0–59 minute payroll conversion chart.</small></a>
+                <a href="/timesheet-templates.html">Blank templates<small>Weekly, biweekly and monthly sheets to print or export.</small></a>
+                <hr>
+                <p class="menu-heading">Guides</p>
+                <a href="/guides/">All guides<small>Every reference article in one place.</small></a>
+                <a href="/guides/overtime-laws-by-state.html">Overtime laws by state<small>Federal rules plus the states that add daily or lower thresholds.</small></a>
+                <a href="/guides/regular-rate-of-pay.html" aria-current="page">The regular rate of pay<small>Why overtime is rarely just 1.5× your hourly wage.</small></a>
+                <a href="/guides/timesheet-rounding-rules.html">Timesheet rounding & the 7-minute rule<small>When rounding punches is lawful and when it is not.</small></a>
+                <a href="/guides/meal-and-rest-break-laws.html">Meal & rest break laws<small>Which breaks are paid, and which states require them.</small></a>
+                <a href="/guides/pay-periods-explained.html">Pay periods explained<small>Weekly, biweekly, semi-monthly and the 27-paycheck year.</small></a>
+                <a href="/guides/work-hours-in-a-year.html">Work hours in a year<small>Where 2,080 comes from, and the months that break it.</small></a>
+                <a href="/guides/no-tax-on-overtime.html">The overtime tax deduction<small>How the qualified overtime deduction actually works.</small></a>
+                <a href="/guides/how-to-fill-out-a-timesheet.html">How to fill out a timesheet<small>A correct sheet, step by step, with the common mistakes.</small></a>
+                <a href="/guides/timesheet-glossary.html">Timesheet & payroll glossary<small>Sixty terms you will meet on a pay stub or timesheet.</small></a>
+            </div>
+        </details>
+
+        <div class="header-actions">
+            <button class="btn btn-icon" type="button" data-theme-toggle title="Switch theme">
+                <span data-theme-icon aria-hidden="true">☀️</span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<main class="guide" id="main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="crumb-sep" aria-hidden="true">/</span><a href="/guides/">Guides</a><span class="crumb-sep" aria-hidden="true">/</span><span aria-current="page">Regular rate of pay</span></nav>
+    <h1>The regular rate of pay</h1>
+    <p class="lede">Overtime is one and a half times your regular rate — and your regular rate is usually higher than your hourly wage. Here is what belongs in it.</p>
+    <p class="guide-meta">Last reviewed August 2026 · TimeWorked · General information, not legal or tax advice</p>
+</main>
+
+<section class="content-section">
+    <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ol>
+            <li><a href="#what">The number overtime is based on</a></li>
+            <li><a href="#included">What goes in</a></li>
+            <li><a href="#excluded">What stays out</a></li>
+            <li><a href="#worked">A worked example</a></li>
+            <li><a href="#retro">Bonuses paid later</a></li>
+            <li><a href="#multiple">More than one hourly rate</a></li>
+            <li><a href="#checking">Checking your own</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#sources">Sources</a></li>
+        </ol>
+    </nav>
+
+    <div class="callout">
+        <p><strong>General information, not legal advice.</strong> The regular rate rules have many industry-specific carve-outs. If real money turns on the answer, check the DOL fact sheets below or take advice.</p>
+    </div>
+
+    <h2 id="what">The number your overtime is actually based on</h2>
+    <p>Overtime is not one and a half times your <em>hourly wage</em>. It is one and a half times your <strong>regular rate</strong>, and the two are only the same when your hourly wage is the only thing you were paid that week.</p>
+    <p class="mono"><strong>regular rate = total includable pay for the workweek ÷ total hours worked in the workweek</strong></p>
+    <p>It is computed <strong>per workweek</strong>, not per year or per pay period, and it can be different in every single week. That is the part that surprises people: a bonus paid once can change the regular rate for the week it was earned in, and therefore change the overtime owed for that week.</p>
+
+    <h2 id="included">What goes in</h2>
+    <p>Broadly, anything that is compensation for work performed and is not specifically excluded:</p>
+    <ul>
+        <li><strong>Hourly wages</strong> at every rate you worked, if you have more than one.</li>
+        <li><strong>Non-discretionary bonuses</strong> — anything promised in advance or paid to a formula. Production bonuses, attendance bonuses, safety bonuses, quality bonuses, retention bonuses and most sign-on bonuses all count.</li>
+        <li><strong>Shift differentials</strong> — the extra for nights, weekends or an undesirable shift.</li>
+        <li><strong>Commissions</strong>, whether paid weekly or reconciled later.</li>
+        <li><strong>Piece-rate earnings</strong> and on-call pay for time that counts as hours worked.</li>
+        <li><strong>The cash value of goods or facilities</strong> furnished as part of wages, such as lodging in some circumstances.</li>
+    </ul>
+
+    <h2 id="excluded">What stays out</h2>
+    <ul>
+        <li><strong>Truly discretionary bonuses</strong> — the amount and the fact of payment both decided at the employer's sole discretion, near the end of the period, with nothing promised in advance. This category is much narrower than employers assume; calling a bonus discretionary does not make it so.</li>
+        <li><strong>Gifts</strong> on holidays or special occasions, where the amount does not depend on hours, production or efficiency.</li>
+        <li><strong>Paid time not worked</strong> — vacation, holiday and sick pay, and reimbursement for genuine expenses.</li>
+        <li><strong>Premium pay already paid</strong> at time-and-a-half or more for overtime, weekend or holiday work — otherwise the premium would inflate the rate used to compute the premium.</li>
+        <li><strong>Employer contributions</strong> to bona fide benefit plans, and most stock options meeting statutory conditions.</li>
+    </ul>
+
+    <h2 id="worked">A worked example</h2>
+    <p>An employee earns $18.00 an hour and works 46 hours in a week. They also worked 20 of those hours on the night shift at a $1.50 differential, and earned a $150 production bonus for that week.</p>
+    <div class="table-wrap">
+        <table class="data-table">
+            <thead>
+                <tr><th scope="col">Step</th><th scope="col">Working</th><th scope="col">Amount</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Straight-time wages</td><td>46 h × $18.00</td><td>$828.00</td></tr>
+                <tr><td>Shift differential</td><td>20 h × $1.50</td><td>$30.00</td></tr>
+                <tr><td>Production bonus</td><td>—</td><td>$150.00</td></tr>
+                <tr><td><strong>Total includable pay</strong></td><td>—</td><td><strong>$1,008.00</strong></td></tr>
+                <tr><td><strong>Regular rate</strong></td><td>$1,008.00 ÷ 46 h</td><td><strong>$21.91</strong></td></tr>
+                <tr><td>Overtime premium owed</td><td>6 h × ½ × $21.91</td><td>$65.73</td></tr>
+                <tr><td><strong>Total due</strong></td><td>$1,008.00 + $65.73</td><td><strong>$1,073.73</strong></td></tr>
+            </tbody>
+        </table>
+    </div>
+    <p>Compare that with the naive calculation — 40 × $18 + 6 × $27 = $882 — and the gap is $191.73 for a single week. Almost all of it comes from the bonus and differential that were left out of the rate.</p>
+    <div class="callout">
+        <p>Notice the premium is computed as <strong>half</strong> the regular rate, not one and a half. That is because the straight-time portion of those six hours is already inside the $1,008 total. Paying 1.5 × $21.91 on top would over-pay. This "half-time premium" method is the standard way to handle weeks that include bonuses.</p>
+    </div>
+
+    <h2 id="retro">Bonuses paid later</h2>
+    <p>A quarterly or annual non-discretionary bonus still belongs to the weeks it was earned in. The employer has to apportion it back across those weeks and pay an additional overtime premium on each week that contained overtime hours. This retroactive true-up is one of the most commonly missed obligations in payroll, and it is a frequent source of back-pay claims.</p>
+
+    <h2 id="multiple">More than one hourly rate</h2>
+    <p>If you work at two rates in the same week — say $16 as a server and $20 as a shift lead — the default method is a weighted average: total earnings divided by total hours. Some arrangements allow the rate in effect when the overtime hour was actually worked to be used instead, but only under specific conditions agreed in advance.</p>
+
+    <h2 id="checking">Checking your own</h2>
+    <ol>
+        <li>Add every includable dollar you were paid for one workweek.</li>
+        <li>Divide by every hour you actually worked that week — the <a href="/">timesheet calculator</a> gives you the hours figure.</li>
+        <li>That is your regular rate. Compare it with the rate on your pay stub.</li>
+        <li>If the stub rate is lower and you received a bonus or differential that week, that is the likely reason.</li>
+    </ol>
+
+    <h2 id="faq">Frequently asked questions</h2>
+
+    <div class="faq-item">
+        <h3>Is the regular rate the same as my hourly wage?</h3>
+        <p>Only if your hourly wage was the whole of your pay that week. Non-discretionary bonuses, shift differentials and commissions all raise the regular rate above the base wage.</p>
+    </div>
+    <div class="faq-item">
+        <h3>Do bonuses affect overtime pay?</h3>
+        <p>Non-discretionary bonuses do. They are added to the week's earnings before the regular rate is calculated, which raises the overtime premium. Truly discretionary bonuses and genuine gifts are excluded.</p>
+    </div>
+    <div class="faq-item">
+        <h3>Why is the overtime premium calculated at half the rate?</h3>
+        <p>Because when the regular rate is derived from total weekly earnings, the straight-time portion of the overtime hours is already included in that total. Only the extra half is still owed.</p>
+    </div>
+    <div class="faq-item">
+        <h3>What if I work at two different hourly rates?</h3>
+        <p>The default is a weighted average — total earnings for the week divided by total hours worked. An alternative method based on the rate in effect during the overtime hours is available only under specific conditions agreed in advance.</p>
+    </div>
+    <div class="faq-item">
+        <h3>Does vacation pay count toward the regular rate?</h3>
+        <p>No. Pay for time not worked — vacation, holiday and sick pay — is excluded, and those hours are not hours worked for overtime purposes either.</p>
+    </div>
+    <div class="faq-item">
+        <h3>My quarterly bonus arrived after the overtime weeks. Does it still count?</h3>
+        <p>Yes. A non-discretionary bonus must be apportioned back to the weeks it was earned in, and additional overtime premium paid on any of those weeks that contained overtime hours.</p>
+    </div>
+
+    <h2 id="sources">Sources</h2>
+    <ul class="sources">
+        <li><a href="https://www.dol.gov/agencies/whd/fact-sheets/56a-regular-rate" rel="nofollow noopener" target="_blank">DOL Fact Sheet #56A — Overview of the Regular Rate of Pay</a></li>
+        <li><a href="https://www.dol.gov/agencies/whd/fact-sheets/56c-bonuses" rel="nofollow noopener" target="_blank">DOL Fact Sheet #56C — Bonuses under the FLSA</a></li>
+        <li><a href="https://www.dol.gov/agencies/whd/fact-sheets/23-flsa-overtime-pay" rel="nofollow noopener" target="_blank">DOL Fact Sheet #23 — Overtime Pay Requirements</a></li>
+    </ul>
+
+    <h2>Keep reading</h2>
+    <div class="features-grid">
+        <a class="feature-card" href="/overtime-calculator.html">
+            <h3>Overtime pay</h3>
+            <p>Split hours into regular, overtime and double time.</p>
+        </a>
+        <a class="feature-card" href="/guides/overtime-laws-by-state.html">
+            <h3>Overtime laws by state</h3>
+            <p>Federal rules plus the states that add daily or lower thresholds.</p>
+        </a>
+        <a class="feature-card" href="/guides/no-tax-on-overtime.html">
+            <h3>The overtime tax deduction</h3>
+            <p>How the qualified overtime deduction actually works.</p>
+        </a>
+        <a class="feature-card" href="/">
+            <h3>Weekly timesheet</h3>
+            <p>A full week with breaks, overtime, saving and export.</p>
+        </a>
+        <a class="feature-card" href="/guides/timesheet-glossary.html">
+            <h3>Timesheet & payroll glossary</h3>
+            <p>Sixty terms you will meet on a pay stub or timesheet.</p>
+        </a>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="footer-grid">
+        <div class="footer-col">
+            <h2>Calculators</h2>
+            <ul>
+            <li><a href="/">Weekly timesheet</a></li>
+            <li><a href="/time-card-calculator.html">Time card</a></li>
+            <li><a href="/hours-calculator.html">Hours between times</a></li>
+            <li><a href="/overtime-calculator.html">Overtime pay</a></li>
+            <li><a href="/hourly-to-salary-calculator.html">Hourly ↔ salary</a></li>
+            <li><a href="/pto-accrual-calculator.html">PTO accrual</a></li>
+            <li><a href="/time-duration-calculator.html">Add & subtract time</a></li>
+            <li><a href="/military-time-converter.html">Military time</a></li>
+            <li><a href="/decimal-hours-chart.html">Minutes → decimal</a></li>
+            <li><a href="/timesheet-templates.html">Blank templates</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h2>Guides</h2>
+            <ul>
+            <li><a href="/guides/">All guides</a></li>
+            <li><a href="/guides/overtime-laws-by-state.html">Overtime laws by state</a></li>
+            <li><a href="/guides/regular-rate-of-pay.html">The regular rate of pay</a></li>
+            <li><a href="/guides/timesheet-rounding-rules.html">Timesheet rounding & the 7-minute rule</a></li>
+            <li><a href="/guides/meal-and-rest-break-laws.html">Meal & rest break laws</a></li>
+            <li><a href="/guides/pay-periods-explained.html">Pay periods explained</a></li>
+            <li><a href="/guides/work-hours-in-a-year.html">Work hours in a year</a></li>
+            <li><a href="/guides/no-tax-on-overtime.html">The overtime tax deduction</a></li>
+            <li><a href="/guides/how-to-fill-out-a-timesheet.html">How to fill out a timesheet</a></li>
+            <li><a href="/guides/timesheet-glossary.html">Timesheet & payroll glossary</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h2>Site</h2>
+            <ul>
+                <li><a href="/privacy.html">Privacy</a></li>
+                <li><a href="/legal.html">Legal terms</a></li>
+                <li><a href="/contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+    <p class="footer-note">© <span data-year>2026</span> TimeWorked.net — free timesheet and work hours calculators.
+    Everything runs in your browser. Figures and guides are general information, not payroll, tax or legal advice.</p>
+</footer>
+
+<script src="/assets/js/core.js"></script>
+<script src="/assets/js/site.js"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "TimeWorked",
+          "item": "https://timeworked.net/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://timeworked.net/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Regular rate of pay",
+          "item": "https://timeworked.net/guides/regular-rate-of-pay.html"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "The regular rate of pay",
+      "description": "Overtime is 1.5× the regular rate, not your hourly wage. What counts toward the regular rate, what is excluded, and a worked example with a bonus and shift differential.",
+      "url": "https://timeworked.net/guides/regular-rate-of-pay.html",
+      "author": {
+        "@type": "Organization",
+        "name": "TimeWorked",
+        "url": "https://timeworked.net/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "TimeWorked",
+        "url": "https://timeworked.net/"
+      },
+      "inLanguage": "en",
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is the regular rate the same as my hourly wage?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only if your hourly wage was the whole of your pay that week. Non-discretionary bonuses, shift differentials and commissions all raise the regular rate above the base wage."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do bonuses affect overtime pay?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non-discretionary bonuses do. They are added to the week's earnings before the regular rate is calculated, which raises the overtime premium. Truly discretionary bonuses and genuine gifts are excluded."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is the overtime premium calculated at half the rate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because when the regular rate is derived from total weekly earnings, the straight-time portion of the overtime hours is already included in that total. Only the extra half is still owed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if I work at two different hourly rates?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The default is a weighted average — total earnings for the week divided by total hours worked. An alternative method based on the rate in effect during the overtime hours is available only under specific conditions agreed in advance."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does vacation pay count toward the regular rate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Pay for time not worked — vacation, holiday and sick pay — is excluded, and those hours are not hours worked for overtime purposes either."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "My quarterly bonus arrived after the overtime weeks. Does it still count?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. A non-discretionary bonus must be apportioned back to the weeks it was earned in, and additional overtime premium paid on any of those weeks that contained overtime hours."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>

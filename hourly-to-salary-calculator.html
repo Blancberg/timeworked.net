@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Convert an hourly wage to annual, monthly and weekly salary — or a salary back to an hourly rate. Handles part-time hours and unpaid weeks off.">
+<meta name="keywords" content="hourly to salary calculator, salary to hourly, hourly wage to annual salary, convert hourly to yearly, annual salary calculator, pay rate converter">
+<meta name="author" content="TimeWorked">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0d0d12">
+<link rel="canonical" href="https://timeworked.net/hourly-to-salary-calculator.html">
+
+<meta property="og:site_name" content="TimeWorked">
+<meta property="og:title" content="Hourly to Salary Calculator — Convert Wage to Annual Pay">
+<meta property="og:description" content="Convert an hourly wage to annual, monthly and weekly salary — or a salary back to an hourly rate. Handles part-time hours and unpaid weeks off.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://timeworked.net/hourly-to-salary-calculator.html">
+<meta property="og:image" content="https://timeworked.net/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hourly to Salary Calculator — Convert Wage to Annual Pay">
+<meta name="twitter:description" content="Convert an hourly wage to annual, monthly and weekly salary — or a salary back to an hourly rate. Handles part-time hours and unpaid weeks off.">
+<meta name="twitter:image" content="https://timeworked.net/assets/img/og-image.png">
+
+<title>Hourly to Salary Calculator — Convert Wage to Annual Pay</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"></noscript>
+
+<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/tools.css">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+
+<script>
+/* Apply the saved theme before first paint so the palette never flashes. */
+(function () {
+    try {
+        var saved = JSON.parse(localStorage.getItem('timeworked_theme'));
+        var theme = saved === 'light' || saved === 'dark' ? saved
+            : (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', theme === 'light' ? '#f6f7fb' : '#0d0d12');
+    } catch (e) { /* keep the dark default */ }
+}());
+</script>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZZ5JGWETNK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ZZ5JGWETNK');
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="header">
+    <div class="header-content">
+        <a href="/" class="logo">
+            <span class="logo-icon" aria-hidden="true">⏱</span>
+            <span>TimeWorked</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Main">
+            <a href="/" class="nav-link">Timesheet</a>
+
+            <details class="menu nav-menu">
+                <summary class="nav-link is-section">Calculators <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+                <div class="menu-panel menu-panel-wide">
+                    <a href="/time-card-calculator.html">Time card<small>One day, clocked in and out up to three times.</small></a>
+                    <a href="/hours-calculator.html">Hours between times<small>Duration between two clock times, including overnight.</small></a>
+                    <a href="/overtime-calculator.html">Overtime pay<small>Split hours into regular, overtime and double time.</small></a>
+                    <a href="/hourly-to-salary-calculator.html" aria-current="page">Hourly ↔ salary<small>Convert an hourly rate to annual pay and back.</small></a>
+                    <a href="/pto-accrual-calculator.html">PTO accrual<small>Turn an accrual rate into days and a year-end balance.</small></a>
+                    <a href="/time-duration-calculator.html">Add & subtract time<small>Add durations together or shift a clock time.</small></a>
+                    <a href="/military-time-converter.html">Military time<small>Convert 12-hour and 24-hour time, with the full chart.</small></a>
+                    <a href="/decimal-hours-chart.html">Minutes → decimal<small>The 0–59 minute payroll conversion chart.</small></a>
+                    <a href="/timesheet-templates.html">Blank templates<small>Weekly, biweekly and monthly sheets to print or export.</small></a>
+                </div>
+            </details>
+
+            <details class="menu nav-menu">
+                <summary class="nav-link">Guides <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+                <div class="menu-panel menu-panel-wide">
+                    <a href="/guides/">All guides<small>Every reference article in one place.</small></a>
+                    <a href="/guides/overtime-laws-by-state.html">Overtime laws by state<small>Federal rules plus the states that add daily or lower thresholds.</small></a>
+                    <a href="/guides/regular-rate-of-pay.html">The regular rate of pay<small>Why overtime is rarely just 1.5× your hourly wage.</small></a>
+                    <a href="/guides/timesheet-rounding-rules.html">Timesheet rounding & the 7-minute rule<small>When rounding punches is lawful and when it is not.</small></a>
+                    <a href="/guides/meal-and-rest-break-laws.html">Meal & rest break laws<small>Which breaks are paid, and which states require them.</small></a>
+                    <a href="/guides/pay-periods-explained.html">Pay periods explained<small>Weekly, biweekly, semi-monthly and the 27-paycheck year.</small></a>
+                    <a href="/guides/work-hours-in-a-year.html">Work hours in a year<small>Where 2,080 comes from, and the months that break it.</small></a>
+                    <a href="/guides/no-tax-on-overtime.html">The overtime tax deduction<small>How the qualified overtime deduction actually works.</small></a>
+                    <a href="/guides/how-to-fill-out-a-timesheet.html">How to fill out a timesheet<small>A correct sheet, step by step, with the common mistakes.</small></a>
+                    <a href="/guides/timesheet-glossary.html">Timesheet & payroll glossary<small>Sixty terms you will meet on a pay stub or timesheet.</small></a>
+                </div>
+            </details>
+        </nav>
+
+        <details class="menu nav-compact">
+            <summary class="btn btn-icon" aria-label="Open menu" title="Menu">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </summary>
+            <div class="menu-panel menu-panel-wide">
+                <p class="menu-heading">Calculators</p>
+                <a href="/">Weekly timesheet<small>A full week with breaks, overtime, saving and export.</small></a>
+                <a href="/time-card-calculator.html">Time card<small>One day, clocked in and out up to three times.</small></a>
+                <a href="/hours-calculator.html">Hours between times<small>Duration between two clock times, including overnight.</small></a>
+                <a href="/overtime-calculator.html">Overtime pay<small>Split hours into regular, overtime and double time.</small></a>
+                <a href="/hourly-to-salary-calculator.html" aria-current="page">Hourly ↔ salary<small>Convert an hourly rate to annual pay and back.</small></a>
+                <a href="/pto-accrual-calculator.html">PTO accrual<small>Turn an accrual rate into days and a year-end balance.</small></a>
+                <a href="/time-duration-calculator.html">Add & subtract time<small>Add durations together or shift a clock time.</small></a>
+                <a href="/military-time-converter.html">Military time<small>Convert 12-hour and 24-hour time, with the full chart.</small></a>
+                <a href="/decimal-hours-chart.html">Minutes → decimal<small>The 0–59 minute payroll conversion chart.</small></a>
+                <a href="/timesheet-templates.html">Blank templates<small>Weekly, biweekly and monthly sheets to print or export.</small></a>
+                <hr>
+                <p class="menu-heading">Guides</p>
+                <a href="/guides/">All guides<small>Every reference article in one place.</small></a>
+                <a href="/guides/overtime-laws-by-state.html">Overtime laws by state<small>Federal rules plus the states that add daily or lower thresholds.</small></a>
+                <a href="/guides/regular-rate-of-pay.html">The regular rate of pay<small>Why overtime is rarely just 1.5× your hourly wage.</small></a>
+                <a href="/guides/timesheet-rounding-rules.html">Timesheet rounding & the 7-minute rule<small>When rounding punches is lawful and when it is not.</small></a>
+                <a href="/guides/meal-and-rest-break-laws.html">Meal & rest break laws<small>Which breaks are paid, and which states require them.</small></a>
+                <a href="/guides/pay-periods-explained.html">Pay periods explained<small>Weekly, biweekly, semi-monthly and the 27-paycheck year.</small></a>
+                <a href="/guides/work-hours-in-a-year.html">Work hours in a year<small>Where 2,080 comes from, and the months that break it.</small></a>
+                <a href="/guides/no-tax-on-overtime.html">The overtime tax deduction<small>How the qualified overtime deduction actually works.</small></a>
+                <a href="/guides/how-to-fill-out-a-timesheet.html">How to fill out a timesheet<small>A correct sheet, step by step, with the common mistakes.</small></a>
+                <a href="/guides/timesheet-glossary.html">Timesheet & payroll glossary<small>Sixty terms you will meet on a pay stub or timesheet.</small></a>
+            </div>
+        </details>
+
+        <div class="header-actions">
+            <button class="btn btn-icon" type="button" data-theme-toggle title="Switch theme">
+                <span data-theme-icon aria-hidden="true">☀️</span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<main class="tool-main" id="main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="crumb-sep" aria-hidden="true">/</span><span aria-current="page">Hourly to salary</span></nav>
+    <div class="tool-header">
+        <h1>Hourly to salary calculator</h1>
+        <p>Type an hourly rate to get the annual equivalent, or type a salary to get the hourly rate. Part-time hours and unpaid weeks off are handled properly.</p>
+    </div>
+
+    <div class="calc" data-calc="salary">
+        <div class="calc-body">
+            <div class="calc-section">
+                <h2>Edit either box</h2>
+                <div class="field-grid">
+            <div class="field">
+                <label for="currency">Currency</label>
+                <select id="currency" data-default="$">
+                            <option value="$">$ USD</option>
+                            <option value="€">€ EUR</option>
+                            <option value="£">£ GBP</option>
+                            <option value="¥">¥ JPY</option>
+                            <option value="₹">₹ INR</option>
+                            <option value="A$">A$ AUD</option>
+                            <option value="C$">C$ CAD</option>
+                            <option value="NZ$">NZ$ NZD</option>
+                            <option value="CHF">CHF</option>
+                            <option value="R">R ZAR</option>
+                            <option value="kr">kr SEK</option>
+                            <option value="₱">₱ PHP</option>
+                </select>
+                <span class="hint">&nbsp;</span>
+            </div>
+                    <div class="field">
+                        <label for="hourlyRate">Hourly rate</label>
+                        <input type="number" class="field-input" id="hourlyRate" min="0" step="0.01" inputmode="decimal" data-default="25" value="25">
+                        <span class="hint">what you earn per hour</span>
+                    </div>
+                    <div class="field">
+                        <label for="annualSalary">Annual salary</label>
+                        <input type="number" class="field-input" id="annualSalary" min="0" step="100" inputmode="decimal" data-default="52000" value="52000">
+                        <span class="hint">gross, before tax</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="calc-section">
+                <h2>Working year</h2>
+                <div class="field-grid">
+                    <div class="field">
+                        <label for="hoursPerWeek">Hours per week</label>
+                        <input type="number" class="field-input" id="hoursPerWeek" min="0" step="0.5" inputmode="decimal" data-default="40" value="40">
+                        <span class="hint">40 is a standard full week</span>
+                    </div>
+                    <div class="field">
+                        <label for="weeksPerYear">Weeks per year</label>
+                        <input type="number" class="field-input" id="weeksPerYear" min="1" max="53" step="1" inputmode="numeric" data-default="52" value="52">
+                        <span class="hint">52 for a full year</span>
+                    </div>
+                    <div class="field">
+                        <label for="unpaidWeeks">Unpaid weeks off</label>
+                        <input type="number" class="field-input" id="unpaidWeeks" min="0" max="52" step="1" inputmode="numeric" data-default="0" value="0">
+                        <span class="hint">0 if your leave is paid</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="calc-section">
+                <h2>Pay by cheque frequency</h2>
+                <table class="breakdown">
+                    <thead>
+                        <tr><th scope="col">Frequency</th><th scope="col">Cheques a year</th><th scope="col">Gross per cheque</th></tr>
+                    </thead>
+                    <tbody data-breakdown></tbody>
+                </table>
+                <p class="hint" id="calcNote" style="margin-top:0.75rem"></p>
+            </div>
+
+            <div class="calc-actions">
+                <button class="btn" type="button" data-reset>Reset</button>
+                <a class="btn btn-primary" href="/">Track the hours you actually work →</a>
+            </div>
+        </div>
+
+        <dl class="result">
+        <div class="result-figure primary">
+            <dt>Hourly</dt>
+            <dd id="outHourly"><span data-value>$25.00</span><small data-sub>per hour</small></dd>
+        </div>
+        <div class="result-figure money">
+            <dt>Annual</dt>
+            <dd id="outAnnual"><span data-value>$52,000.00</span><small data-sub>per year, gross</small></dd>
+        </div>
+        <div class="result-figure">
+            <dt>Monthly</dt>
+            <dd id="outMonthly"><span data-value>$4,333.33</span><small data-sub>per month</small></dd>
+        </div>
+        <div class="result-figure">
+            <dt>Weekly</dt>
+            <dd id="outWeekly"><span data-value>$1,000.00</span><small data-sub>per week</small></dd>
+        </div>
+        </dl>
+    </div>
+</main>
+
+<section class="content-section">
+    <h2 id="how">The conversion, in one line</h2>
+    <p class="mono"><strong>annual = hourly × hours per week × paid weeks</strong> &nbsp;·&nbsp; <strong>hourly = annual ÷ (hours per week × paid weeks)</strong></p>
+    <p>At 40 hours a week for all 52 weeks that is 2,080 hours, which is why the quick mental shortcut works so well: <strong>double your hourly rate and add three zeros</strong>. $25/hour ≈ $50,000 a year. The real figure is $52,000, so the shortcut runs about 4% light — close enough for a first pass, not close enough for a negotiation.</p>
+
+    <div class="table-wrap">
+        <table class="data-table">
+            <thead>
+                <tr><th scope="col">Hourly</th><th scope="col">Weekly (40 h)</th><th scope="col">Monthly</th><th scope="col">Annual (2,080 h)</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>$15.00</td><td>$600</td><td>$2,600</td><td>$31,200</td></tr>
+                <tr><td>$18.00</td><td>$720</td><td>$3,120</td><td>$37,440</td></tr>
+                <tr><td>$20.00</td><td>$800</td><td>$3,467</td><td>$41,600</td></tr>
+                <tr><td>$25.00</td><td>$1,000</td><td>$4,333</td><td>$52,000</td></tr>
+                <tr><td>$30.00</td><td>$1,200</td><td>$5,200</td><td>$62,400</td></tr>
+                <tr><td>$40.00</td><td>$1,600</td><td>$6,933</td><td>$83,200</td></tr>
+                <tr><td>$50.00</td><td>$2,000</td><td>$8,667</td><td>$104,000</td></tr>
+                <tr><td>$75.00</td><td>$3,000</td><td>$13,000</td><td>$156,000</td></tr>
+                <tr><td>$100.00</td><td>$4,000</td><td>$17,333</td><td>$208,000</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h2 id="unpaid">Unpaid time changes the answer</h2>
+    <p>The 2,080-hour figure assumes you are paid for all 52 weeks. A contractor who takes three unpaid weeks works 49 × 40 = 1,960 hours, so the same $52,000 target needs $26.53 an hour rather than $25.00 — a 6% difference that is easy to miss when quoting a rate.</p>
+    <p>This cuts the other way too. A salaried employee who is genuinely working 50-hour weeks is earning $52,000 ÷ 2,600 = $20.00 an hour, not the $25.00 the offer letter implied. Putting the hours in the <a href="/">weekly timesheet</a> for a month is the fastest way to find out which number is real.</p>
+
+    <h2 id="beyond-salary">What the headline number leaves out</h2>
+    <p>Comparing an hourly role with a salaried one on rate alone is usually the wrong comparison. The things that move the total are:</p>
+    <ul>
+        <li><strong>Overtime eligibility.</strong> Hourly staff are typically non-exempt and must be paid a premium beyond 40 hours. Salaried staff who meet an exemption are not — the extra hours are free to the employer. See <a href="/guides/overtime-laws-by-state.html">overtime laws by state</a>.</li>
+        <li><strong>Paid leave.</strong> Two weeks of paid holiday is worth about 4% of salary; ten paid public holidays is another 4%. An hourly role without them needs a visibly higher rate to match.</li>
+        <li><strong>Employer payroll taxes.</strong> Contractors normally carry both halves of Social Security and Medicare, roughly 7.65% more than an employee pays on the same income.</li>
+        <li><strong>Insurance and retirement.</strong> Often the largest single gap, and the one least visible in an hourly figure.</li>
+    </ul>
+    <div class="callout">
+        <p>A common rule of thumb for independent contractors is to charge <strong>25–35% above</strong> the equivalent employee hourly rate to cover self-employment tax, unpaid leave and benefits. It is a starting point for a quote, not a substitute for working out your own costs.</p>
+    </div>
+
+    <h2 id="cheques">Why your monthly pay is not annual ÷ 12</h2>
+    <p>It is, if you are paid monthly. If you are paid <strong>biweekly</strong> you get 26 cheques a year, so each is annual ÷ 26 — which is smaller than half a month's pay. Two months a year contain three biweekly paydays, which is where the sense of an occasional "extra" cheque comes from. <a href="/guides/pay-periods-explained.html">Pay periods explained</a> covers the difference between biweekly and semi-monthly, and the years that contain 27 pay periods.</p>
+
+    <h2 id="faq">Frequently asked questions</h2>
+
+    <div class="faq-item">
+        <h3>What is $25 an hour annually?</h3>
+        <p>$52,000 a year, working 40 hours a week for 52 weeks (2,080 hours). If three of those weeks are unpaid it falls to $49,000.</p>
+    </div>
+    <div class="faq-item">
+        <h3>How do I convert my salary to an hourly rate?</h3>
+        <p>Divide the annual salary by the hours you are actually paid for in a year. At 40 hours a week for 52 weeks that is 2,080, so $60,000 ÷ 2,080 = $28.85 an hour.</p>
+    </div>
+    <div class="faq-item">
+        <h3>Is 2,080 hours always the right number?</h3>
+        <p>It is the standard assumption, but it ignores unpaid leave and it assumes exactly 52 weeks. A year has 52 weeks and 1 or 2 days, so some years contain 261 or 262 weekdays rather than 260. See <a href="/guides/work-hours-in-a-year.html">work hours in a year</a>.</p>
+    </div>
+    <div class="faq-item">
+        <h3>What hourly rate do I need to earn $100,000?</h3>
+        <p>About $48.08 an hour at 2,080 hours a year. As a contractor with three unpaid weeks it rises to roughly $51.02.</p>
+    </div>
+    <div class="faq-item">
+        <h3>Does this account for tax?</h3>
+        <p>No. Every figure here is gross — before income tax, payroll taxes, pension or superannuation contributions, insurance premiums and any other deduction.</p>
+    </div>
+    <div class="faq-item">
+        <h3>Should a contractor charge the same hourly rate as an employee?</h3>
+        <p>Usually not. Contractors typically carry self-employment taxes, unpaid time off, insurance and their own equipment, which is why quotes often sit 25–35% above the equivalent employee rate.</p>
+    </div>
+
+    <h2>Related tools and guides</h2>
+    <div class="features-grid">
+        <a class="feature-card" href="/">
+            <h3>Weekly timesheet</h3>
+            <p>A full week with breaks, overtime, saving and export.</p>
+        </a>
+        <a class="feature-card" href="/overtime-calculator.html">
+            <h3>Overtime pay</h3>
+            <p>Split hours into regular, overtime and double time.</p>
+        </a>
+        <a class="feature-card" href="/guides/pay-periods-explained.html">
+            <h3>Pay periods explained</h3>
+            <p>Weekly, biweekly, semi-monthly and the 27-paycheck year.</p>
+        </a>
+        <a class="feature-card" href="/guides/work-hours-in-a-year.html">
+            <h3>Work hours in a year</h3>
+            <p>Where 2,080 comes from, and the months that break it.</p>
+        </a>
+        <a class="feature-card" href="/pto-accrual-calculator.html">
+            <h3>PTO accrual</h3>
+            <p>Turn an accrual rate into days and a year-end balance.</p>
+        </a>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="footer-grid">
+        <div class="footer-col">
+            <h2>Calculators</h2>
+            <ul>
+            <li><a href="/">Weekly timesheet</a></li>
+            <li><a href="/time-card-calculator.html">Time card</a></li>
+            <li><a href="/hours-calculator.html">Hours between times</a></li>
+            <li><a href="/overtime-calculator.html">Overtime pay</a></li>
+            <li><a href="/hourly-to-salary-calculator.html">Hourly ↔ salary</a></li>
+            <li><a href="/pto-accrual-calculator.html">PTO accrual</a></li>
+            <li><a href="/time-duration-calculator.html">Add & subtract time</a></li>
+            <li><a href="/military-time-converter.html">Military time</a></li>
+            <li><a href="/decimal-hours-chart.html">Minutes → decimal</a></li>
+            <li><a href="/timesheet-templates.html">Blank templates</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h2>Guides</h2>
+            <ul>
+            <li><a href="/guides/">All guides</a></li>
+            <li><a href="/guides/overtime-laws-by-state.html">Overtime laws by state</a></li>
+            <li><a href="/guides/regular-rate-of-pay.html">The regular rate of pay</a></li>
+            <li><a href="/guides/timesheet-rounding-rules.html">Timesheet rounding & the 7-minute rule</a></li>
+            <li><a href="/guides/meal-and-rest-break-laws.html">Meal & rest break laws</a></li>
+            <li><a href="/guides/pay-periods-explained.html">Pay periods explained</a></li>
+            <li><a href="/guides/work-hours-in-a-year.html">Work hours in a year</a></li>
+            <li><a href="/guides/no-tax-on-overtime.html">The overtime tax deduction</a></li>
+            <li><a href="/guides/how-to-fill-out-a-timesheet.html">How to fill out a timesheet</a></li>
+            <li><a href="/guides/timesheet-glossary.html">Timesheet & payroll glossary</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h2>Site</h2>
+            <ul>
+                <li><a href="/privacy.html">Privacy</a></li>
+                <li><a href="/legal.html">Legal terms</a></li>
+                <li><a href="/contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+    <p class="footer-note">© <span data-year>2026</span> TimeWorked.net — free timesheet and work hours calculators.
+    Everything runs in your browser. Figures and guides are general information, not payroll, tax or legal advice.</p>
+</footer>
+
+<script src="/assets/js/core.js"></script>
+<script src="/assets/js/site.js"></script>
+<script src="/assets/js/calculators.js"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "TimeWorked",
+          "item": "https://timeworked.net/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Hourly to salary",
+          "item": "https://timeworked.net/hourly-to-salary-calculator.html"
+        }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "name": "Hourly to Salary Calculator",
+      "url": "https://timeworked.net/hourly-to-salary-calculator.html",
+      "description": "Convert between an hourly wage and annual, monthly, weekly, biweekly and semi-monthly pay, allowing for part-time hours and unpaid weeks.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any browser",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is $25 an hour annually?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "$52,000 a year, working 40 hours a week for 52 weeks (2,080 hours). If three of those weeks are unpaid it falls to $49,000."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I convert my salary to an hourly rate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Divide the annual salary by the hours you are actually paid for in a year. At 40 hours a week for 52 weeks that is 2,080, so $60,000 ÷ 2,080 = $28.85 an hour."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is 2,080 hours always the right number?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is the standard assumption, but it ignores unpaid leave and it assumes exactly 52 weeks. A year has 52 weeks and 1 or 2 days, so some years contain 261 or 262 weekdays rather than 260. See work hours in a year."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What hourly rate do I need to earn $100,000?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "About $48.08 an hour at 2,080 hours a year. As a contractor with three unpaid weeks it rises to roughly $51.02."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this account for tax?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Every figure here is gross — before income tax, payroll taxes, pension or superannuation contributions, insurance premiums and any other deduction."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should a contractor charge the same hourly rate as an employee?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually not. Contractors typically carry self-employment taxes, unpaid time off, insurance and their own equipment, which is why quotes often sit 25–35% above the equivalent employee rate."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Convert military time to standard 12-hour time and back, instantly. Includes the full military time chart, how to say each hour, and the midnight and noon rules.">
+<meta name="keywords" content="military time converter, military time chart, 24 hour clock converter, military time to standard time, 1400 military time, army time chart">
+<meta name="author" content="TimeWorked">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0d0d12">
+<link rel="canonical" href="https://timeworked.net/military-time-converter.html">
+
+<meta property="og:site_name" content="TimeWorked">
+<meta property="og:title" content="Military Time Converter & Chart — 24-Hour Clock">
+<meta property="og:description" content="Convert military time to standard 12-hour time and back, instantly. Includes the full military time chart, how to say each hour, and the midnight and noon rules.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://timeworked.net/military-time-converter.html">
+<meta property="og:image" content="https://timeworked.net/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Military Time Converter & Chart — 24-Hour Clock">
+<meta name="twitter:description" content="Convert military time to standard 12-hour time and back, instantly. Includes the full military time chart, how to say each hour, and the midnight and noon rules.">
+<meta name="twitter:image" content="https://timeworked.net/assets/img/og-image.png">
+
+<title>Military Time Converter & Chart — 24-Hour Clock</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"></noscript>
+
+<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/tools.css">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+
+<script>
+/* Apply the saved theme before first paint so the palette never flashes. */
+(function () {
+    try {
+        var saved = JSON.parse(localStorage.getItem('timeworked_theme'));
+        var theme = saved === 'light' || saved === 'dark' ? saved
+            : (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', theme === 'light' ? '#f6f7fb' : '#0d0d12');
+    } catch (e) { /* keep the dark default */ }
+}());
+</script>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZZ5JGWETNK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ZZ5JGWETNK');
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="header">
+    <div class="header-content">
+        <a href="/" class="logo">
+            <span class="logo-icon" aria-hidden="true">⏱</span>
+            <span>TimeWorked</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Main">
+            <a href="/" class="nav-link">Timesheet</a>
+
+            <details class="menu nav-menu">
+                <summary class="nav-link is-section">Calculators <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+                <div class="menu-panel menu-panel-wide">
+                    <a href="/time-card-calculator.html">Time card<small>One day, clocked in and out up to three times.</small></a>
+                    <a href="/hours-calculator.html">Hours between times<small>Duration between two clock times, including overnight.</small></a>
+                    <a href="/overtime-calculator.html">Overtime pay<small>Split hours into regular, overtime and double time.</small></a>
+                    <a href="/hourly-to-salary-calculator.html">Hourly ↔ salary<small>Convert an hourly rate to annual pay and back.</small></a>
+                    <a href="/pto-accrual-calculator.html">PTO accrual<small>Turn an accrual rate into days and a year-end balance.</small></a>
+                    <a href="/time-duration-calculator.html">Add & subtract time<small>Add durations together or shift a clock time.</small></a>
+                    <a href="/military-time-converter.html" aria-current="page">Military time<small>Convert 12-hour and 24-hour time, with the full chart.</small></a>
+                    <a href="/decimal-hours-chart.html">Minutes → decimal<small>The 0–59 minute payroll conversion chart.</small></a>
+                    <a href="/timesheet-templates.html">Blank templates<small>Weekly, biweekly and monthly sheets to print or export.</small></a>
+                </div>
+            </details>
+
+            <details class="menu nav-menu">
+                <summary class="nav-link">Guides <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+                <div class="menu-panel menu-panel-wide">
+                    <a href="/guides/">All guides<small>Every reference article in one place.</small></a>
+                    <a href="/guides/overtime-laws-by-state.html">Overtime laws by state<small>Federal rules plus the states that add daily or lower thresholds.</small></a>
+                    <a href="/guides/regular-rate-of-pay.html">The regular rate of pay<small>Why overtime is rarely just 1.5× your hourly wage.</small></a>
+                    <a href="/guides/timesheet-rounding-rules.html">Timesheet rounding & the 7-minute rule<small>When rounding punches is lawful and when it is not.</small></a>
+                    <a href="/guides/meal-and-rest-break-laws.html">Meal & rest break laws<small>Which breaks are paid, and which states require them.</small></a>
+                    <a href="/guides/pay-periods-explained.html">Pay periods explained<small>Weekly, biweekly, semi-monthly and the 27-paycheck year.</small></a>
+                    <a href="/guides/work-hours-in-a-year.html">Work hours in a year<small>Where 2,080 comes from, and the months that break it.</small></a>
+                    <a href="/guides/no-tax-on-overtime.html">The overtime tax deduction<small>How the qualified overtime deduction actually works.</small></a>
+                    <a href="/guides/how-to-fill-out-a-timesheet.html">How to fill out a timesheet<small>A correct sheet, step by step, with the common mistakes.</small></a>
+                    <a href="/guides/timesheet-glossary.html">Timesheet & payroll glossary<small>Sixty terms you will meet on a pay stub or timesheet.</small></a>
+                </div>
+            </details>
+        </nav>
+
+        <details class="menu nav-compact">
+            <summary class="btn btn-icon" aria-label="Open menu" title="Menu">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </summary>
+            <div class="menu-panel menu-panel-wide">
+                <p class="menu-heading">Calculators</p>
+                <a href="/">Weekly timesheet<small>A full week with breaks, overtime, saving and export.</small></a>
+                <a href="/time-card-calculator.html">Time card<small>One day, clocked in and out up to three times.</small></a>
+                <a href="/hours-calculator.html">Hours between times<small>Duration between two clock times, including overnight.</small></a>
+                <a href="/overtime-calculator.html">Overtime pay<small>Split hours into regular, overtime and double time.</small></a>
+                <a href="/hourly-to-salary-calculator.html">Hourly ↔ salary<small>Convert an hourly rate to annual pay and back.</small></a>
+                <a href="/pto-accrual-calculator.html">PTO accrual<small>Turn an accrual rate into days and a year-end balance.</small></a>
+                <a href="/time-duration-calculator.html">Add & subtract time<small>Add durations together or shift a clock time.</small></a>
+                <a href="/military-time-converter.html" aria-current="page">Military time<small>Convert 12-hour and 24-hour time, with the full chart.</small></a>
+                <a href="/decimal-hours-chart.html">Minutes → decimal<small>The 0–59 minute payroll conversion chart.</small></a>
+                <a href="/timesheet-templates.html">Blank templates<small>Weekly, biweekly and monthly sheets to print or export.</small></a>
+                <hr>
+                <p class="menu-heading">Guides</p>
+                <a href="/guides/">All guides<small>Every reference article in one place.</small></a>
+                <a href="/guides/overtime-laws-by-state.html">Overtime laws by state<small>Federal rules plus the states that add daily or lower thresholds.</small></a>
+                <a href="/guides/regular-rate-of-pay.html">The regular rate of pay<small>Why overtime is rarely just 1.5× your hourly wage.</small></a>
+                <a href="/guides/timesheet-rounding-rules.html">Timesheet rounding & the 7-minute rule<small>When rounding punches is lawful and when it is not.</small></a>
+                <a href="/guides/meal-and-rest-break-laws.html">Meal & rest break laws<small>Which breaks are paid, and which states require them.</small></a>
+                <a href="/guides/pay-periods-explained.html">Pay periods explained<small>Weekly, biweekly, semi-monthly and the 27-paycheck year.</small></a>
+                <a href="/guides/work-hours-in-a-year.html">Work hours in a year<small>Where 2,080 comes from, and the months that break it.</small></a>
+                <a href="/guides/no-tax-on-overtime.html">The overtime tax deduction<small>How the qualified overtime deduction actually works.</small></a>
+                <a href="/guides/how-to-fill-out-a-timesheet.html">How to fill out a timesheet<small>A correct sheet, step by step, with the common mistakes.</small></a>
+                <a href="/guides/timesheet-glossary.html">Timesheet & payroll glossary<small>Sixty terms you will meet on a pay stub or timesheet.</small></a>
+            </div>
+        </details>
+
+        <div class="header-actions">
+            <button class="btn btn-icon" type="button" data-theme-toggle title="Switch theme">
+                <span data-theme-icon aria-hidden="true">☀️</span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<main class="tool-main" id="main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="crumb-sep" aria-hidden="true">/</span><span aria-current="page">Military time</span></nav>
+    <div class="tool-header">
+        <h1>Military time converter</h1>
+        <p>Type a time in either format and get the other straight away — plus how to say it out loud. The full 24-hour chart is below.</p>
+    </div>
+
+    <div class="calc" data-calc="military">
+        <div class="calc-body">
+            <div class="calc-section">
+                <h2>Convert — type in either box</h2>
+                <div class="field-grid">
+                    <div class="field">
+                        <label for="militaryTime">Military / 24-hour</label>
+                        <input type="text" class="field-input" id="militaryTime" placeholder="1430" autocomplete="off" spellcheck="false" data-default="1430" value="1430">
+                        <span class="hint">1430, 14:30, 0700</span>
+                    </div>
+                    <div class="field">
+                        <label for="civilTime">12-hour</label>
+                        <input type="text" class="field-input" id="civilTime" placeholder="2:30 PM" autocomplete="off" spellcheck="false" data-default="2:30 PM" value="2:30 PM">
+                        <span class="hint">2:30 PM, 230p, 2.30pm</span>
+                    </div>
+                </div>
+                <p class="hint" id="calcNote" style="margin-top:0.75rem"></p>
+            </div>
+
+            <div class="calc-actions">
+                <button class="btn" type="button" data-reset>Reset</button>
+                <a class="btn btn-primary" href="/">Log a shift in 24-hour time →</a>
+            </div>
+        </div>
+
+        <dl class="result">
+        <div class="result-figure primary">
+            <dt>Military</dt>
+            <dd id="outMilitary"><span data-value>1430</span><small data-sub>24-hour / military</small></dd>
+        </div>
+        <div class="result-figure">
+            <dt>12-hour</dt>
+            <dd id="outCivil"><span data-value>2:30 PM</span><small data-sub>12-hour clock</small></dd>
+        </div>
+        <div class="result-figure">
+            <dt>Spoken</dt>
+            <dd id="outSpoken"><span data-value>14 30 hours</span><small data-sub>spoken aloud</small></dd>
+        </div>
+        </dl>
+    </div>
+</main>
+
+<section class="content-section">
+    <h2 id="rules">The three rules</h2>
+    <ol>
+        <li><strong>Morning hours keep their number</strong>, padded to four digits. 7:00 AM is 0700; 11:45 AM is 1145.</li>
+        <li><strong>Afternoon and evening hours add 12.</strong> 2:30 PM → 2 + 12 = 14 → 1430. Going the other way, subtract 12 from any hour above 12.</li>
+        <li><strong>Midnight is 0000 and noon is 1200.</strong> These are the two everyone gets wrong, because 12 AM and 12 PM break the pattern the other hours follow.</li>
+    </ol>
+    <p>There is no colon in strict military usage — <code>1430</code>, not <code>14:30</code> — and no AM or PM, because the whole point of a 24-hour clock is that it cannot be ambiguous. Most of the world outside the US simply calls this the 24-hour clock and writes it with a colon.</p>
+
+    <h2 id="chart">Military time chart</h2>
+    <p>Every hour on the hour. For the minutes in between, the minutes never change — only the hour does.</p>
+    <div class="table-wrap">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th scope="col">Military</th><th scope="col">12-hour</th>
+                    <th scope="col">Military</th><th scope="col">12-hour</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>0000</td><td>12:00 AM</td><td>1200</td><td>12:00 PM</td></tr>
+                <tr><td>0100</td><td>1:00 AM</td><td>1300</td><td>1:00 PM</td></tr>
+                <tr><td>0200</td><td>2:00 AM</td><td>1400</td><td>2:00 PM</td></tr>
+                <tr><td>0300</td><td>3:00 AM</td><td>1500</td><td>3:00 PM</td></tr>
+                <tr><td>0400</td><td>4:00 AM</td><td>1600</td><td>4:00 PM</td></tr>
+                <tr><td>0500</td><td>5:00 AM</td><td>1700</td><td>5:00 PM</td></tr>
+                <tr><td>0600</td><td>6:00 AM</td><td>1800</td><td>6:00 PM</td></tr>
+                <tr><td>0700</td><td>7:00 AM</td><td>1900</td><td>7:00 PM</td></tr>
+                <tr><td>0800</td><td>8:00 AM</td><td>2000</td><td>8:00 PM</td></tr>
+                <tr><td>0900</td><td>9:00 AM</td><td>2100</td><td>9:00 PM</td></tr>
+                <tr><td>1000</td><td>10:00 AM</td><td>2200</td><td>10:00 PM</td></tr>
+                <tr><td>1100</td><td>11:00 AM</td><td>2300</td><td>11:00 PM</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h2 id="saying">Saying it out loud</h2>
+    <p>Hours are read as a pair of two-digit numbers, and a whole hour ends in "hundred hours":</p>
+    <ul>
+        <li><code>0600</code> — "zero six hundred hours"</li>
+        <li><code>1200</code> — "twelve hundred hours"</li>
+        <li><code>1430</code> — "fourteen thirty hours"</li>
+        <li><code>0015</code> — "zero zero fifteen hours"</li>
+        <li><code>2359</code> — "twenty-three fifty-nine hours"</li>
+    </ul>
+    <p>Midnight is conventionally written <code>0000</code> at the start of a day and sometimes <code>2400</code> at the end of one. Because a shift ending at "2400 Tuesday" and one starting at "0000 Wednesday" are the same instant, careful schedules avoid both and use 2359 or 0001 instead.</p>
+
+    <h2 id="why">Why timesheets prefer it</h2>
+    <p>Ambiguity is expensive on a timesheet. "7:00 to 3:00" could be an eight-hour day shift or a twenty-hour marathon, and the reader has to guess. "0700 to 1500" cannot be misread. That is why hospitals, aviation, emergency services, logistics and most payroll systems standardise on it — and why the <a href="/">TimeWorked timesheet</a> stores every entry as 24-hour time even when you type "3pm".</p>
+    <div class="callout">
+        <p>If you are converting a stack of handwritten cards, watch for <strong>12:30 PM</strong>. It becomes 1230, not 0030 — the hour is already 12, so nothing is added. The same trap in reverse turns 0030 into 12:30 AM, half an hour after midnight.</p>
+    </div>
+
+    <h2 id="faq">Frequently asked questions</h2>
+
+    <div class="faq-item">
+        <h3>What is 1430 in regular time?</h3>
+        <p>2:30 PM. Subtract 12 from the hour: 14 − 12 = 2.</p>
+    </div>
+    <div class="faq-item">
+        <h3>What time is 1800 hours?</h3>
+        <p>6:00 PM. 18 − 12 = 6.</p>
+    </div>
+    <div class="faq-item">
+        <h3>Is midnight 0000 or 2400?</h3>
+        <p>Both notations exist for the same instant. 0000 marks the start of a day and 2400 the end of the previous one. Because they are easy to confuse, many schedules use 2359 or 0001 instead.</p>
+    </div>
+    <div class="faq-item">
+        <h3>What is 12:00 PM in military time?</h3>
+        <p>1200. Noon is the one afternoon hour where nothing is added, because the hour is already 12. Midnight, 12:00 AM, is 0000.</p>
+    </div>
+    <div class="faq-item">
+        <h3>Do you write military time with a colon?</h3>
+        <p>Strict military usage writes 1430 with no colon and no AM or PM. The civilian 24-hour clock used in most of the world writes the same time as 14:30.</p>
+    </div>
+    <div class="faq-item">
+        <h3>How do I convert PM times quickly?</h3>
+        <p>Add 12 to the hour and keep the minutes: 3:45 PM → 15:45 → 1545. For AM times just pad to four digits: 7:05 AM → 0705.</p>
+    </div>
+
+    <h2>Related tools and guides</h2>
+    <div class="features-grid">
+        <a class="feature-card" href="/decimal-hours-chart.html">
+            <h3>Minutes → decimal</h3>
+            <p>The 0–59 minute payroll conversion chart.</p>
+        </a>
+        <a class="feature-card" href="/time-duration-calculator.html">
+            <h3>Add & subtract time</h3>
+            <p>Add durations together or shift a clock time.</p>
+        </a>
+        <a class="feature-card" href="/hours-calculator.html">
+            <h3>Hours between times</h3>
+            <p>Duration between two clock times, including overnight.</p>
+        </a>
+        <a class="feature-card" href="/">
+            <h3>Weekly timesheet</h3>
+            <p>A full week with breaks, overtime, saving and export.</p>
+        </a>
+        <a class="feature-card" href="/guides/how-to-fill-out-a-timesheet.html">
+            <h3>How to fill out a timesheet</h3>
+            <p>A correct sheet, step by step, with the common mistakes.</p>
+        </a>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="footer-grid">
+        <div class="footer-col">
+            <h2>Calculators</h2>
+            <ul>
+            <li><a href="/">Weekly timesheet</a></li>
+            <li><a href="/time-card-calculator.html">Time card</a></li>
+            <li><a href="/hours-calculator.html">Hours between times</a></li>
+            <li><a href="/overtime-calculator.html">Overtime pay</a></li>
+            <li><a href="/hourly-to-salary-calculator.html">Hourly ↔ salary</a></li>
+            <li><a href="/pto-accrual-calculator.html">PTO accrual</a></li>
+            <li><a href="/time-duration-calculator.html">Add & subtract time</a></li>
+            <li><a href="/military-time-converter.html">Military time</a></li>
+            <li><a href="/decimal-hours-chart.html">Minutes → decimal</a></li>
+            <li><a href="/timesheet-templates.html">Blank templates</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h2>Guides</h2>
+            <ul>
+            <li><a href="/guides/">All guides</a></li>
+            <li><a href="/guides/overtime-laws-by-state.html">Overtime laws by state</a></li>
+            <li><a href="/guides/regular-rate-of-pay.html">The regular rate of pay</a></li>
+            <li><a href="/guides/timesheet-rounding-rules.html">Timesheet rounding & the 7-minute rule</a></li>
+            <li><a href="/guides/meal-and-rest-break-laws.html">Meal & rest break laws</a></li>
+            <li><a href="/guides/pay-periods-explained.html">Pay periods explained</a></li>
+            <li><a href="/guides/work-hours-in-a-year.html">Work hours in a year</a></li>
+            <li><a href="/guides/no-tax-on-overtime.html">The overtime tax deduction</a></li>
+            <li><a href="/guides/how-to-fill-out-a-timesheet.html">How to fill out a timesheet</a></li>
+            <li><a href="/guides/timesheet-glossary.html">Timesheet & payroll glossary</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h2>Site</h2>
+            <ul>
+                <li><a href="/privacy.html">Privacy</a></li>
+                <li><a href="/legal.html">Legal terms</a></li>
+                <li><a href="/contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+    <p class="footer-note">© <span data-year>2026</span> TimeWorked.net — free timesheet and work hours calculators.
+    Everything runs in your browser. Figures and guides are general information, not payroll, tax or legal advice.</p>
+</footer>
+
+<script src="/assets/js/core.js"></script>
+<script src="/assets/js/site.js"></script>
+<script src="/assets/js/calculators.js"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "TimeWorked",
+          "item": "https://timeworked.net/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Military time",
+          "item": "https://timeworked.net/military-time-converter.html"
+        }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "name": "Military Time Converter",
+      "url": "https://timeworked.net/military-time-converter.html",
+      "description": "Convert between military (24-hour) time and standard 12-hour time, with a full conversion chart and pronunciation.",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any browser",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is 1430 in regular time?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2:30 PM. Subtract 12 from the hour: 14 − 12 = 2."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What time is 1800 hours?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "6:00 PM. 18 − 12 = 6."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is midnight 0000 or 2400?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Both notations exist for the same instant. 0000 marks the start of a day and 2400 the end of the previous one. Because they are easy to confuse, many schedules use 2359 or 0001 instead."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is 12:00 PM in military time?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "1200. Noon is the one afternoon hour where nothing is added, because the hour is already 12. Midnight, 12:00 AM, is 0000."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you write military time with a colon?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Strict military usage writes 1430 with no colon and no AM or PM. The civilian 24-hour clock used in most of the world writes the same time as 14:30."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I convert PM times quickly?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Add 12 to the hour and keep the minutes: 3:45 PM → 15:45 → 1545. For AM times just pad to four digits: 7:05 AM → 0705."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Convert minutes to decimal hours and back. Full 0–59 minute conversion chart, tenths-of-an-hour table and a live converter for payroll and timesheets.">
+<meta name="keywords" content="minutes to decimal, decimal hours chart, time card conversion chart, minutes to hours converter, payroll time conversion, tenths of an hour chart">
+<meta name="author" content="TimeWorked">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0d0d12">
+<link rel="canonical" href="https://timeworked.net/decimal-hours-chart.html">
+
+<meta property="og:site_name" content="TimeWorked">
+<meta property="og:title" content="Minutes to Decimal Hours Chart & Converter | TimeWorked">
+<meta property="og:description" content="Convert minutes to decimal hours and back. Full 0–59 minute conversion chart, tenths-of-an-hour table and a live converter for payroll and timesheets.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://timeworked.net/decimal-hours-chart.html">
+<meta property="og:image" content="https://timeworked.net/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Minutes to Decimal Hours Chart & Converter | TimeWorked">
+<meta name="twitter:description" content="Convert minutes to decimal hours and back. Full 0–59 minute conversion chart, tenths-of-an-hour table and a live converter for payroll and timesheets.">
+<meta name="twitter:image" content="https://timeworked.net/assets/img/og-image.png">
+
+<title>Minutes to Decimal Hours Chart & Converter | TimeWorked</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"></noscript>
+
+<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/tools.css">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+
+<script>
+/* Apply the saved theme before first paint so the palette never flashes. */
+(function () {
+    try {
+        var saved = JSON.parse(localStorage.getItem('timeworked_theme'));
+        var theme = saved === 'light' || saved === 'dark' ? saved
+            : (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', theme === 'light' ? '#f6f7fb' : '#0d0d12');
+    } catch (e) { /* keep the dark default */ }
+}());
+</script>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZZ5JGWETNK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ZZ5JGWETNK');
+</script>
+</head>
+<body>
+<a class="skip-link" href="#calculator">Skip to the calculator</a>
+
+<header class="header">
+    <div class="header-content">
+        <a href="/" class="logo">
+            <span class="logo-icon" aria-hidden="true">⏱</span>
+            <span>TimeWorked</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Main">
+            <a href="/" class="nav-link">Timesheet</a>
+
+            <details class="menu nav-menu">
+                <summary class="nav-link is-section">Calculators <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+                <div class="menu-panel menu-panel-wide">
+                    <a href="/time-card-calculator.html">Time card<small>One day, clocked in and out up to three times.</small></a>
+                    <a href="/hours-calculator.html">Hours between times<small>Duration between two clock times, including overnight.</small></a>
+                    <a href="/overtime-calculator.html">Overtime pay<small>Split hours into regular, overtime and double time.</small></a>
+                    <a href="/hourly-to-salary-calculator.html">Hourly ↔ salary<small>Convert an hourly rate to annual pay and back.</small></a>
+                    <a href="/pto-accrual-calculator.html">PTO accrual<small>Turn an accrual rate into days and a year-end balance.</small></a>
+                    <a href="/time-duration-calculator.html">Add & subtract time<small>Add durations together or shift a clock time.</small></a>
+                    <a href="/military-time-converter.html">Military time<small>Convert 12-hour and 24-hour time, with the full chart.</small></a>
+                    <a href="/decimal-hours-chart.html" aria-current="page">Minutes → decimal<small>The 0–59 minute payroll conversion chart.</small></a>
+                    <a href="/timesheet-templates.html">Blank templates<small>Weekly, biweekly and monthly sheets to print or export.</small></a>
+                </div>
+            </details>
+
+            <details class="menu nav-menu">
+                <summary class="nav-link">Guides <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+                <div class="menu-panel menu-panel-wide">
+                    <a href="/guides/">All guides<small>Every reference article in one place.</small></a>
+                    <a href="/guides/overtime-laws-by-state.html">Overtime laws by state<small>Federal rules plus the states that add daily or lower thresholds.</small></a>
+                    <a href="/guides/regular-rate-of-pay.html">The regular rate of pay<small>Why overtime is rarely just 1.5× your hourly wage.</small></a>
+                    <a href="/guides/timesheet-rounding-rules.html">Timesheet rounding & the 7-minute rule<small>When rounding punches is lawful and when it is not.</small></a>
+                    <a href="/guides/meal-and-rest-break-laws.html">Meal & rest break laws<small>Which breaks are paid, and which states require them.</small></a>
+                    <a href="/guides/pay-periods-explained.html">Pay periods explained<small>Weekly, biweekly, semi-monthly and the 27-paycheck year.</small></a>
+                    <a href="/guides/work-hours-in-a-year.html">Work hours in a year<small>Where 2,080 comes from, and the months that break it.</small></a>
+                    <a href="/guides/no-tax-on-overtime.html">The overtime tax deduction<small>How the qualified overtime deduction actually works.</small></a>
+                    <a href="/guides/how-to-fill-out-a-timesheet.html">How to fill out a timesheet<small>A correct sheet, step by step, with the common mistakes.</small></a>
+                    <a href="/guides/timesheet-glossary.html">Timesheet & payroll glossary<small>Sixty terms you will meet on a pay stub or timesheet.</small></a>
+                </div>
+            </details>
+        </nav>
+
+        <details class="menu nav-compact">
+            <summary class="btn btn-icon" aria-label="Open menu" title="Menu">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </summary>
+            <div class="menu-panel menu-panel-wide">
+                <p class="menu-heading">Calculators</p>
+                <a href="/">Weekly timesheet<small>A full week with breaks, overtime, saving and export.</small></a>
+                <a href="/time-card-calculator.html">Time card<small>One day, clocked in and out up to three times.</small></a>
+                <a href="/hours-calculator.html">Hours between times<small>Duration between two clock times, including overnight.</small></a>
+                <a href="/overtime-calculator.html">Overtime pay<small>Split hours into regular, overtime and double time.</small></a>
+                <a href="/hourly-to-salary-calculator.html">Hourly ↔ salary<small>Convert an hourly rate to annual pay and back.</small></a>
+                <a href="/pto-accrual-calculator.html">PTO accrual<small>Turn an accrual rate into days and a year-end balance.</small></a>
+                <a href="/time-duration-calculator.html">Add & subtract time<small>Add durations together or shift a clock time.</small></a>
+                <a href="/military-time-converter.html">Military time<small>Convert 12-hour and 24-hour time, with the full chart.</small></a>
+                <a href="/decimal-hours-chart.html" aria-current="page">Minutes → decimal<small>The 0–59 minute payroll conversion chart.</small></a>
+                <a href="/timesheet-templates.html">Blank templates<small>Weekly, biweekly and monthly sheets to print or export.</small></a>
+                <hr>
+                <p class="menu-heading">Guides</p>
+                <a href="/guides/">All guides<small>Every reference article in one place.</small></a>
+                <a href="/guides/overtime-laws-by-state.html">Overtime laws by state<small>Federal rules plus the states that add daily or lower thresholds.</small></a>
+                <a href="/guides/regular-rate-of-pay.html">The regular rate of pay<small>Why overtime is rarely just 1.5× your hourly wage.</small></a>
+                <a href="/guides/timesheet-rounding-rules.html">Timesheet rounding & the 7-minute rule<small>When rounding punches is lawful and when it is not.</small></a>
+                <a href="/guides/meal-and-rest-break-laws.html">Meal & rest break laws<small>Which breaks are paid, and which states require them.</small></a>
+                <a href="/guides/pay-periods-explained.html">Pay periods explained<small>Weekly, biweekly, semi-monthly and the 27-paycheck year.</small></a>
+                <a href="/guides/work-hours-in-a-year.html">Work hours in a year<small>Where 2,080 comes from, and the months that break it.</small></a>
+                <a href="/guides/no-tax-on-overtime.html">The overtime tax deduction<small>How the qualified overtime deduction actually works.</small></a>
+                <a href="/guides/how-to-fill-out-a-timesheet.html">How to fill out a timesheet<small>A correct sheet, step by step, with the common mistakes.</small></a>
+                <a href="/guides/timesheet-glossary.html">Timesheet & payroll glossary<small>Sixty terms you will meet on a pay stub or timesheet.</small></a>
+            </div>
+        </details>
+
+        <div class="header-actions">
+            <button class="btn btn-icon" type="button" data-theme-toggle title="Switch theme">
+                <span data-theme-icon aria-hidden="true">☀️</span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<main class="tool-main" id="calculator">
+    <div class="tool-header">
+        <h1>Minutes to decimal hours</h1>
+        <p>Payroll wants 7.75, your watch says 7 hours 45 minutes. Convert either way below, or use the full 0–59 minute chart.</p>
+    </div>
+
+    <div class="calc" data-calc="decimal">
+        <div class="calc-body">
+            <div class="calc-section">
+                <h2>Convert — change any field</h2>
+                <div class="field-grid">
+                    <div class="field">
+                        <label for="inMinutes">Minutes</label>
+                        <input type="number" class="field-input" id="inMinutes" min="0" step="1" inputmode="numeric" value="90">
+                        <span class="hint">e.g. 90</span>
+                    </div>
+                    <div class="field">
+                        <label for="inDecimal">Decimal hours</label>
+                        <input type="text" class="field-input" id="inDecimal" inputmode="decimal" value="1.5">
+                        <span class="hint">e.g. 1.5</span>
+                    </div>
+                    <div class="field">
+                        <label for="inHM">Hours : minutes</label>
+                        <input type="text" class="field-input" id="inHM" value="01:30">
+                        <span class="hint">e.g. 01:30</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="calc-actions">
+                <a class="btn btn-primary" href="/time-card-calculator.html">Convert a whole shift →</a>
+            </div>
+        </div>
+
+        <dl class="result">
+        <div class="result-figure primary">
+            <dt>Decimal hours</dt>
+            <dd id="outDecimal"><span data-value>1.50</span><small data-sub>decimal hours</small></dd>
+        </div>
+        <div class="result-figure">
+            <dt>Hours &amp; minutes</dt>
+            <dd id="outHM"><span data-value>1h 30m</span><small data-sub>hours and minutes</small></dd>
+        </div>
+        <div class="result-figure">
+            <dt>Minutes</dt>
+            <dd id="outMinutes"><span data-value>90</span><small data-sub>total minutes</small></dd>
+        </div>
+        </dl>
+    </div>
+</main>
+
+<section class="content-section">
+    <h2>The conversion, in one line</h2>
+    <p class="mono"><strong>decimal hours = minutes ÷ 60</strong> &nbsp;&nbsp;·&nbsp;&nbsp; <strong>minutes = decimal hours × 60</strong></p>
+    <p>That is the whole rule. 45 minutes ÷ 60 = 0.75 hours; 0.4 hours × 60 = 24 minutes. Everything below is that same division, pre-computed so you do not have to reach for a calculator mid-timesheet.</p>
+
+    <h2>Minutes to decimal hours chart</h2>
+    <p>Every value from 0 to 59 minutes, rounded to two decimal places — the precision most payroll systems accept.</p>
+
+    <div class="table-wrap">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th scope="col">Min</th><th scope="col">Dec</th>
+                    <th scope="col">Min</th><th scope="col">Dec</th>
+                    <th scope="col">Min</th><th scope="col">Dec</th>
+                    <th scope="col">Min</th><th scope="col">Dec</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>0</td><td>0.00</td><td>15</td><td>0.25</td><td>30</td><td>0.50</td><td>45</td><td>0.75</td></tr>
+                <tr><td>1</td><td>0.02</td><td>16</td><td>0.27</td><td>31</td><td>0.52</td><td>46</td><td>0.77</td></tr>
+                <tr><td>2</td><td>0.03</td><td>17</td><td>0.28</td><td>32</td><td>0.53</td><td>47</td><td>0.78</td></tr>
+                <tr><td>3</td><td>0.05</td><td>18</td><td>0.30</td><td>33</td><td>0.55</td><td>48</td><td>0.80</td></tr>
+                <tr><td>4</td><td>0.07</td><td>19</td><td>0.32</td><td>34</td><td>0.57</td><td>49</td><td>0.82</td></tr>
+                <tr><td>5</td><td>0.08</td><td>20</td><td>0.33</td><td>35</td><td>0.58</td><td>50</td><td>0.83</td></tr>
+                <tr><td>6</td><td>0.10</td><td>21</td><td>0.35</td><td>36</td><td>0.60</td><td>51</td><td>0.85</td></tr>
+                <tr><td>7</td><td>0.12</td><td>22</td><td>0.37</td><td>37</td><td>0.62</td><td>52</td><td>0.87</td></tr>
+                <tr><td>8</td><td>0.13</td><td>23</td><td>0.38</td><td>38</td><td>0.63</td><td>53</td><td>0.88</td></tr>
+                <tr><td>9</td><td>0.15</td><td>24</td><td>0.40</td><td>39</td><td>0.65</td><td>54</td><td>0.90</td></tr>
+                <tr><td>10</td><td>0.17</td><td>25</td><td>0.42</td><td>40</td><td>0.67</td><td>55</td><td>0.92</td></tr>
+                <tr><td>11</td><td>0.18</td><td>26</td><td>0.43</td><td>41</td><td>0.68</td><td>56</td><td>0.93</td></tr>
+                <tr><td>12</td><td>0.20</td><td>27</td><td>0.45</td><td>42</td><td>0.70</td><td>57</td><td>0.95</td></tr>
+                <tr><td>13</td><td>0.22</td><td>28</td><td>0.47</td><td>43</td><td>0.72</td><td>58</td><td>0.97</td></tr>
+                <tr><td>14</td><td>0.23</td><td>29</td><td>0.48</td><td>44</td><td>0.73</td><td>59</td><td>0.98</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h2>The values worth memorising</h2>
+    <div class="table-wrap">
+        <table class="data-table">
+            <thead>
+                <tr><th scope="col">Minutes</th><th scope="col">Decimal</th><th scope="col">Fraction of an hour</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>6</td><td>0.10</td><td>one tenth</td></tr>
+                <tr><td>10</td><td>0.17</td><td>one sixth</td></tr>
+                <tr><td>15</td><td>0.25</td><td>quarter hour</td></tr>
+                <tr><td>20</td><td>0.33</td><td>one third</td></tr>
+                <tr><td>30</td><td>0.50</td><td>half hour</td></tr>
+                <tr><td>40</td><td>0.67</td><td>two thirds</td></tr>
+                <tr><td>45</td><td>0.75</td><td>three quarters</td></tr>
+                <tr><td>50</td><td>0.83</td><td>five sixths</td></tr>
+                <tr><td>60</td><td>1.00</td><td>a full hour</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h2>Why payroll wants decimals</h2>
+    <p>Pay is hours multiplied by a rate, and you cannot multiply <code>7:45</code> by <code>$18.50</code> without converting first. Decimal hours make the sum trivial: 7.75 × $18.50 = $143.38. That is why almost every payroll system, invoice template and spreadsheet asks for hours in decimal form.</p>
+    <p>It is also why the mistake below is so expensive. Writing 7 hours 45 minutes as <strong>7.45</strong> instead of <strong>7.75</strong> loses 18 minutes of pay every single time.</p>
+
+    <div class="callout">
+        <p><strong>7.45 ≠ 7h 45m.</strong> Minutes are sixtieths of an hour, not hundredths. 7.45 hours is 7 hours and 27 minutes. The only minute values where the decimal looks like the minutes are 0 and 60.</p>
+    </div>
+
+    <h2>Tenths of an hour</h2>
+    <p>Law firms, agencies and many payroll systems bill in tenths of an hour — six-minute blocks. Each tenth is exactly 0.1 hours, which makes the mapping unusually clean:</p>
+    <div class="table-wrap">
+        <table class="data-table">
+            <thead>
+                <tr><th scope="col">Tenth</th><th scope="col">0.1</th><th scope="col">0.2</th><th scope="col">0.3</th><th scope="col">0.4</th><th scope="col">0.5</th><th scope="col">0.6</th><th scope="col">0.7</th><th scope="col">0.8</th><th scope="col">0.9</th><th scope="col">1.0</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Minutes</td><td>6</td><td>12</td><td>18</td><td>24</td><td>30</td><td>36</td><td>42</td><td>48</td><td>54</td><td>60</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <p>If your employer rounds to tenths, the <a href="/time-card-calculator.html">time card calculator</a> and the <a href="/">weekly timesheet</a> both have a 6-minute rounding option that matches.</p>
+
+    <h2>Converting a full shift</h2>
+    <p>To convert a whole day, add up the minutes first and divide once at the end — dividing each shift separately and adding the decimals invites rounding drift. For 8h 20m plus 4h 15m: (500 + 255) ÷ 60 = 12.58 hours, not 8.33 + 4.25 rounded twice.</p>
+
+    <h2>Frequently asked questions</h2>
+
+    <div class="faq-item">
+        <h3>What is 45 minutes as a decimal?</h3>
+        <p>0.75 hours. 45 ÷ 60 = 0.75.</p>
+    </div>
+    <div class="faq-item">
+        <h3>What is 20 minutes in decimal hours?</h3>
+        <p>0.33 hours. 20 ÷ 60 = 0.3333, usually written as 0.33.</p>
+    </div>
+    <div class="faq-item">
+        <h3>What is 1.75 hours in hours and minutes?</h3>
+        <p>1 hour and 45 minutes. Multiply the decimal part by 60: 0.75 × 60 = 45.</p>
+    </div>
+    <div class="faq-item">
+        <h3>Why is 7 hours 45 minutes written as 7.75 and not 7.45?</h3>
+        <p>Because there are 60 minutes in an hour, not 100. 45 minutes is 45/60 = 0.75 of an hour. Writing 7.45 would mean 7 hours and 27 minutes.</p>
+    </div>
+    <div class="faq-item">
+        <h3>How do I convert decimal hours back to minutes?</h3>
+        <p>Multiply by 60. 3.4 hours × 60 = 204 minutes, which is 3 hours and 24 minutes.</p>
+    </div>
+    <div class="faq-item">
+        <h3>What is a tenth of an hour?</h3>
+        <p>Six minutes. Billing in tenths means rounding every entry to the nearest 6 minutes, so 0.1 is 6 minutes, 0.5 is 30 minutes and 1.0 is a full hour.</p>
+    </div>
+
+    <h2>Other calculators</h2>
+    <div class="features-grid">
+        <a class="feature-card" href="/">
+            <div class="feature-icon" aria-hidden="true">⏱</div>
+            <h3>Weekly timesheet calculator</h3>
+            <p>A full week at a time, with breaks, overtime, saving, export and printing.</p>
+        </a>
+        <a class="feature-card" href="/time-card-calculator.html">
+            <div class="feature-icon" aria-hidden="true">🕘</div>
+            <h3>Time card calculator</h3>
+            <p>One day, punched in and out up to three times, with a break deduction.</p>
+        </a>
+        <a class="feature-card" href="/hours-calculator.html">
+            <div class="feature-icon" aria-hidden="true">↔️</div>
+            <h3>Hours between two times</h3>
+            <p>How long is 9:15 to 17:40? Decimal hours, hours and minutes, total minutes.</p>
+        </a>
+        <a class="feature-card" href="/overtime-calculator.html">
+            <div class="feature-icon" aria-hidden="true">💵</div>
+            <h3>Overtime pay calculator</h3>
+            <p>Split hours into regular, overtime and double time and price each band.</p>
+        </a>
+        <a class="feature-card" href="/timesheet-templates.html">
+            <div class="feature-icon" aria-hidden="true">📄</div>
+            <h3>Blank timesheet templates</h3>
+            <p>Weekly, biweekly and monthly sheets to print or download as CSV.</p>
+        </a>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="footer-grid">
+        <div class="footer-col">
+            <h2>Calculators</h2>
+            <ul>
+            <li><a href="/">Weekly timesheet</a></li>
+            <li><a href="/time-card-calculator.html">Time card</a></li>
+            <li><a href="/hours-calculator.html">Hours between times</a></li>
+            <li><a href="/overtime-calculator.html">Overtime pay</a></li>
+            <li><a href="/hourly-to-salary-calculator.html">Hourly ↔ salary</a></li>
+            <li><a href="/pto-accrual-calculator.html">PTO accrual</a></li>
+            <li><a href="/time-duration-calculator.html">Add & subtract time</a></li>
+            <li><a href="/military-time-converter.html">Military time</a></li>
+            <li><a href="/decimal-hours-chart.html">Minutes → decimal</a></li>
+            <li><a href="/timesheet-templates.html">Blank templates</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h2>Guides</h2>
+            <ul>
+            <li><a href="/guides/">All guides</a></li>
+            <li><a href="/guides/overtime-laws-by-state.html">Overtime laws by state</a></li>
+            <li><a href="/guides/regular-rate-of-pay.html">The regular rate of pay</a></li>
+            <li><a href="/guides/timesheet-rounding-rules.html">Timesheet rounding & the 7-minute rule</a></li>
+            <li><a href="/guides/meal-and-rest-break-laws.html">Meal & rest break laws</a></li>
+            <li><a href="/guides/pay-periods-explained.html">Pay periods explained</a></li>
+            <li><a href="/guides/work-hours-in-a-year.html">Work hours in a year</a></li>
+            <li><a href="/guides/no-tax-on-overtime.html">The overtime tax deduction</a></li>
+            <li><a href="/guides/how-to-fill-out-a-timesheet.html">How to fill out a timesheet</a></li>
+            <li><a href="/guides/timesheet-glossary.html">Timesheet & payroll glossary</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h2>Site</h2>
+            <ul>
+                <li><a href="/privacy.html">Privacy</a></li>
+                <li><a href="/legal.html">Legal terms</a></li>
+                <li><a href="/contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+    <p class="footer-note">© <span data-year>2026</span> TimeWorked.net — free timesheet and work hours calculators.
+    Everything runs in your browser. Figures and guides are general information, not payroll, tax or legal advice.</p>
+</footer>
+
+<script src="/assets/js/core.js"></script>
+<script src="/assets/js/site.js"></script>
+<script src="/assets/js/calculators.js"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "TimeWorked",
+          "item": "https://timeworked.net/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Minutes to decimal hours",
+          "item": "https://timeworked.net/decimal-hours-chart.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is 45 minutes as a decimal?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "0.75 hours. 45 ÷ 60 = 0.75."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is 20 minutes in decimal hours?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "0.33 hours. 20 ÷ 60 = 0.3333, usually written as 0.33."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is 1.75 hours in hours and minutes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "1 hour and 45 minutes. Multiply the decimal part by 60: 0.75 × 60 = 45."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is 7 hours 45 minutes written as 7.75 and not 7.45?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because there are 60 minutes in an hour, not 100. 45 minutes is 45/60 = 0.75 of an hour. Writing 7.45 would mean 7 hours and 27 minutes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I convert decimal hours back to minutes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Multiply by 60. 3.4 hours × 60 = 204 minutes, which is 3 hours and 24 minutes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a tenth of an hour?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Six minutes. Billing in tenths means rounding every entry to the nearest 6 minutes, so 0.1 is 6 minutes, 0.5 is 30 minutes and 1.0 is a full hour."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>

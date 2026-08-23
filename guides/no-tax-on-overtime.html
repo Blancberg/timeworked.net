@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="The qualified overtime deduction explained: which portion of overtime qualifies, the $12,500 and $25,000 caps, and the income phase-outs.">
+<meta name="keywords" content="no tax on overtime, overtime tax deduction, qualified overtime compensation, overtime tax break, is overtime taxed, overtime deduction limit">
+<meta name="author" content="TimeWorked">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0d0d12">
+<link rel="canonical" href="https://timeworked.net/guides/no-tax-on-overtime.html">
+
+<meta property="og:site_name" content="TimeWorked">
+<meta property="og:title" content="No Tax on Overtime — How the Deduction Works">
+<meta property="og:description" content="The qualified overtime deduction explained: which portion of overtime qualifies, the $12,500 and $25,000 caps, and the income phase-outs.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://timeworked.net/guides/no-tax-on-overtime.html">
+<meta property="og:image" content="https://timeworked.net/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="No Tax on Overtime — How the Deduction Works">
+<meta name="twitter:description" content="The qualified overtime deduction explained: which portion of overtime qualifies, the $12,500 and $25,000 caps, and the income phase-outs.">
+<meta name="twitter:image" content="https://timeworked.net/assets/img/og-image.png">
+
+<title>No Tax on Overtime — How the Deduction Works</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"></noscript>
+
+<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/tools.css">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+
+<script>
+/* Apply the saved theme before first paint so the palette never flashes. */
+(function () {
+    try {
+        var saved = JSON.parse(localStorage.getItem('timeworked_theme'));
+        var theme = saved === 'light' || saved === 'dark' ? saved
+            : (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', theme === 'light' ? '#f6f7fb' : '#0d0d12');
+    } catch (e) { /* keep the dark default */ }
+}());
+</script>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZZ5JGWETNK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ZZ5JGWETNK');
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="header">
+    <div class="header-content">
+        <a href="/" class="logo">
+            <span class="logo-icon" aria-hidden="true">⏱</span>
+            <span>TimeWorked</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Main">
+            <a href="/" class="nav-link">Timesheet</a>
+
+            <details class="menu nav-menu">
+                <summary class="nav-link">Calculators <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+                <div class="menu-panel menu-panel-wide">
+                    <a href="/time-card-calculator.html">Time card<small>One day, clocked in and out up to three times.</small></a>
+                    <a href="/hours-calculator.html">Hours between times<small>Duration between two clock times, including overnight.</small></a>
+                    <a href="/overtime-calculator.html">Overtime pay<small>Split hours into regular, overtime and double time.</small></a>
+                    <a href="/hourly-to-salary-calculator.html">Hourly ↔ salary<small>Convert an hourly rate to annual pay and back.</small></a>
+                    <a href="/pto-accrual-calculator.html">PTO accrual<small>Turn an accrual rate into days and a year-end balance.</small></a>
+                    <a href="/time-duration-calculator.html">Add & subtract time<small>Add durations together or shift a clock time.</small></a>
+                    <a href="/military-time-converter.html">Military time<small>Convert 12-hour and 24-hour time, with the full chart.</small></a>
+                    <a href="/decimal-hours-chart.html">Minutes → decimal<small>The 0–59 minute payroll conversion chart.</small></a>
+                    <a href="/timesheet-templates.html">Blank templates<small>Weekly, biweekly and monthly sheets to print or export.</small></a>
+                </div>
+            </details>
+
+            <details class="menu nav-menu">
+                <summary class="nav-link is-section">Guides <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+                <div class="menu-panel menu-panel-wide">
+                    <a href="/guides/">All guides<small>Every reference article in one place.</small></a>
+                    <a href="/guides/overtime-laws-by-state.html">Overtime laws by state<small>Federal rules plus the states that add daily or lower thresholds.</small></a>
+                    <a href="/guides/regular-rate-of-pay.html">The regular rate of pay<small>Why overtime is rarely just 1.5× your hourly wage.</small></a>
+                    <a href="/guides/timesheet-rounding-rules.html">Timesheet rounding & the 7-minute rule<small>When rounding punches is lawful and when it is not.</small></a>
+                    <a href="/guides/meal-and-rest-break-laws.html">Meal & rest break laws<small>Which breaks are paid, and which states require them.</small></a>
+                    <a href="/guides/pay-periods-explained.html">Pay periods explained<small>Weekly, biweekly, semi-monthly and the 27-paycheck year.</small></a>
+                    <a href="/guides/work-hours-in-a-year.html">Work hours in a year<small>Where 2,080 comes from, and the months that break it.</small></a>
+                    <a href="/guides/no-tax-on-overtime.html" aria-current="page">The overtime tax deduction<small>How the qualified overtime deduction actually works.</small></a>
+                    <a href="/guides/how-to-fill-out-a-timesheet.html">How to fill out a timesheet<small>A correct sheet, step by step, with the common mistakes.</small></a>
+                    <a href="/guides/timesheet-glossary.html">Timesheet & payroll glossary<small>Sixty terms you will meet on a pay stub or timesheet.</small></a>
+                </div>
+            </details>
+        </nav>
+
+        <details class="menu nav-compact">
+            <summary class="btn btn-icon" aria-label="Open menu" title="Menu">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </summary>
+            <div class="menu-panel menu-panel-wide">
+                <p class="menu-heading">Calculators</p>
+                <a href="/">Weekly timesheet<small>A full week with breaks, overtime, saving and export.</small></a>
+                <a href="/time-card-calculator.html">Time card<small>One day, clocked in and out up to three times.</small></a>
+                <a href="/hours-calculator.html">Hours between times<small>Duration between two clock times, including overnight.</small></a>
+                <a href="/overtime-calculator.html">Overtime pay<small>Split hours into regular, overtime and double time.</small></a>
+                <a href="/hourly-to-salary-calculator.html">Hourly ↔ salary<small>Convert an hourly rate to annual pay and back.</small></a>
+                <a href="/pto-accrual-calculator.html">PTO accrual<small>Turn an accrual rate into days and a year-end balance.</small></a>
+                <a href="/time-duration-calculator.html">Add & subtract time<small>Add durations together or shift a clock time.</small></a>
+                <a href="/military-time-converter.html">Military time<small>Convert 12-hour and 24-hour time, with the full chart.</small></a>
+                <a href="/decimal-hours-chart.html">Minutes → decimal<small>The 0–59 minute payroll conversion chart.</small></a>
+                <a href="/timesheet-templates.html">Blank templates<small>Weekly, biweekly and monthly sheets to print or export.</small></a>
+                <hr>
+                <p class="menu-heading">Guides</p>
+                <a href="/guides/">All guides<small>Every reference article in one place.</small></a>
+                <a href="/guides/overtime-laws-by-state.html">Overtime laws by state<small>Federal rules plus the states that add daily or lower thresholds.</small></a>
+                <a href="/guides/regular-rate-of-pay.html">The regular rate of pay<small>Why overtime is rarely just 1.5× your hourly wage.</small></a>
+                <a href="/guides/timesheet-rounding-rules.html">Timesheet rounding & the 7-minute rule<small>When rounding punches is lawful and when it is not.</small></a>
+                <a href="/guides/meal-and-rest-break-laws.html">Meal & rest break laws<small>Which breaks are paid, and which states require them.</small></a>
+                <a href="/guides/pay-periods-explained.html">Pay periods explained<small>Weekly, biweekly, semi-monthly and the 27-paycheck year.</small></a>
+                <a href="/guides/work-hours-in-a-year.html">Work hours in a year<small>Where 2,080 comes from, and the months that break it.</small></a>
+                <a href="/guides/no-tax-on-overtime.html" aria-current="page">The overtime tax deduction<small>How the qualified overtime deduction actually works.</small></a>
+                <a href="/guides/how-to-fill-out-a-timesheet.html">How to fill out a timesheet<small>A correct sheet, step by step, with the common mistakes.</small></a>
+                <a href="/guides/timesheet-glossary.html">Timesheet & payroll glossary<small>Sixty terms you will meet on a pay stub or timesheet.</small></a>
+            </div>
+        </details>
+
+        <div class="header-actions">
+            <button class="btn btn-icon" type="button" data-theme-toggle title="Switch theme">
+                <span data-theme-icon aria-hidden="true">☀️</span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<main class="guide" id="main">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="crumb-sep" aria-hidden="true">/</span><a href="/guides/">Guides</a><span class="crumb-sep" aria-hidden="true">/</span><span aria-current="page">Overtime tax deduction</span></nav>
+    <h1>The overtime tax deduction</h1>
+    <p class="lede">"No tax on overtime" is a deduction on the premium half of FLSA overtime — not an exemption, and not a change to your paycheck. Here is what it is worth.</p>
+    <p class="guide-meta">Last reviewed August 2026 · TimeWorked · General information, not legal or tax advice</p>
+</main>
+
+<section class="content-section">
+    <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ol>
+            <li><a href="#what">What the deduction actually is</a></li>
+            <li><a href="#numbers">The numbers</a></li>
+            <li><a href="#qualifies">What counts as qualified overtime</a></li>
+            <li><a href="#example">A worked example</a></li>
+            <li><a href="#reporting">Reporting and withholding</a></li>
+            <li><a href="#records">Records you will need</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#sources">Sources</a></li>
+        </ol>
+    </nav>
+
+    <div class="callout">
+        <p><strong>General information, not tax advice.</strong> Guidance on this deduction is still developing and the details of what qualifies may be refined. Check the current IRS pages linked below, or speak to a tax professional, before relying on any figure here.</p>
+    </div>
+
+    <h2 id="what">What the deduction actually is</h2>
+    <p>The phrase "no tax on overtime" is doing a lot of work. What exists is a <strong>federal income tax deduction for qualified overtime compensation</strong> — not an exemption, not a change to how overtime is withheld, and not a break on payroll taxes.</p>
+    <p>Three consequences follow immediately, and they are the source of most of the disappointment:</p>
+    <ul>
+        <li><strong>Only the premium half qualifies.</strong> For time-and-a-half, the deductible portion is the extra half — the part that exceeds your regular rate — not the whole overtime payment. On $30/hour overtime built from a $20 base, $10 of each hour is potentially deductible, not $30.</li>
+        <li><strong>Social Security and Medicare still apply</strong> to the full amount. This is an income tax deduction only, so FICA is unaffected.</li>
+        <li><strong>It is capped and it phases out.</strong> High earners get less or none of it.</li>
+    </ul>
+
+    <h2 id="numbers">The numbers</h2>
+    <div class="table-wrap">
+        <table class="data-table">
+            <thead>
+                <tr><th scope="col">Item</th><th scope="col">Single</th><th scope="col">Married filing jointly</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Maximum annual deduction</td><td>$12,500</td><td>$25,000</td></tr>
+                <tr><td>Phase-out begins (modified AGI)</td><td>$150,000</td><td>$300,000</td></tr>
+                <tr><td>Available without itemising</td><td>Yes</td><td>Yes</td></tr>
+                <tr><td>Valid Social Security number required</td><td>Yes</td><td>Yes</td></tr>
+                <tr><td>Married filing separately</td><td colspan="2">Not eligible — a joint return is required</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <p>The deduction is available whether you take the standard deduction or itemise, which is unusual and genuinely valuable — most workers claiming it will still be taking the standard deduction.</p>
+
+    <h2 id="qualifies">What counts as qualified overtime</h2>
+    <p>The definition is narrower than "any extra pay for extra hours". Qualified overtime compensation is the premium portion <strong>required by the Fair Labor Standards Act</strong> and reported to you on a W-2, 1099 or similar statement.</p>
+    <div class="table-wrap">
+        <table class="data-table">
+            <thead>
+                <tr><th scope="col">Payment</th><th scope="col">Likely to qualify?</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>The half-time premium on hours over 40 in a workweek</td><td>Yes — this is the core case</td></tr>
+                <tr><td>Overtime required only by state law, such as California daily overtime</td><td>Doubtful — the statute keys to the FLSA requirement</td></tr>
+                <tr><td>Contractual overtime your employer pays voluntarily below 40 hours</td><td>No — not FLSA-required</td></tr>
+                <tr><td>Double time beyond the FLSA-required 1.5×</td><td>Only the FLSA-required portion</td></tr>
+                <tr><td>Shift differentials, weekend and holiday premiums</td><td>No — these are not overtime</td></tr>
+                <tr><td>Bonuses</td><td>No, though they may raise your <a href="/guides/regular-rate-of-pay.html">regular rate</a></td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h2 id="example">A worked example</h2>
+    <p>An employee earns $25.00 an hour and works 8 overtime hours a week for 45 weeks.</p>
+    <ol>
+        <li>Overtime rate: $25.00 × 1.5 = <strong>$37.50</strong> an hour.</li>
+        <li>Premium portion: $37.50 − $25.00 = <strong>$12.50</strong> an hour. This is the deductible part.</li>
+        <li>Annual premium: $12.50 × 8 hours × 45 weeks = <strong>$4,500</strong>.</li>
+        <li>That $4,500 is below the $12,500 cap, so it is fully deductible.</li>
+        <li>At a 22% marginal rate the tax saved is roughly <strong>$990</strong>.</li>
+    </ol>
+    <p>The total overtime pay in that example is $13,500 — but only $4,500 of it is deductible, and the saving is a fraction of that again. Useful, but not "overtime is tax free".</p>
+    <div class="callout">
+        <p>To hit the $12,500 cap on a $25 base rate you would need about 1,000 overtime hours in a year — roughly 20 extra hours every week. Most workers will deduct well under the maximum.</p>
+    </div>
+
+    <h2 id="reporting">Reporting and withholding</h2>
+    <ul>
+        <li><strong>Withholding does not change.</strong> Your employer keeps withholding on your gross pay as normal. The benefit arrives when you file, either as a larger refund or a smaller balance due.</li>
+        <li><strong>For 2025</strong>, employers were <em>not</em> required to break out qualified overtime separately on Forms W-2, 1099-NEC or 1099-MISC, so you may need to work the figure out from pay stubs.</li>
+        <li><strong>For 2026 onward</strong>, separate reporting of qualified overtime compensation is required, which should make claiming it straightforward.</li>
+        <li>The deduction is claimed on the schedule the IRS has published for these new deductions, filed with your return.</li>
+    </ul>
+
+    <h2 id="records">Keeping the records you will need</h2>
+    <p>If your employer did not report the figure separately, you have to reconstruct it. That means knowing, for each pay period, how many hours were paid at the overtime premium and what your regular rate was — which is exactly what a maintained timesheet gives you.</p>
+    <ol>
+        <li>Log your hours weekly in the <a href="/">timesheet calculator</a> with your real overtime threshold set.</li>
+        <li>Export a CSV at the end of each year and keep it with your tax records; the export has separate regular-hours and overtime-hours columns.</li>
+        <li>Reconcile the overtime hours against your pay stubs before filing.</li>
+        <li>Remember the deductible amount is the <em>premium</em> only — overtime hours × (overtime rate − regular rate).</li>
+    </ol>
+
+    <h2 id="faq">Frequently asked questions</h2>
+
+    <div class="faq-item">
+        <h3>Is overtime really tax free now?</h3>
+        <p>No. There is a federal income tax deduction for the premium portion of FLSA-required overtime, capped at $12,500 for a single filer and $25,000 for joint filers. Social Security and Medicare taxes still apply to the full amount, and state income tax rules are separate.</p>
+    </div>
+    <div class="faq-item">
+        <h3>How much overtime can I deduct?</h3>
+        <p>Up to $12,500 a year if you file single, or $25,000 if you file jointly. The deduction phases out once modified adjusted gross income exceeds $150,000, or $300,000 for joint filers.</p>
+    </div>
+    <div class="faq-item">
+        <h3>Is the whole overtime payment deductible or just part of it?</h3>
+        <p>Just the premium — the part that exceeds your regular rate. On time-and-a-half that is the extra half, so a $20 base rate paid $30 an hour for overtime yields $10 an hour of deductible compensation.</p>
+    </div>
+    <div class="faq-item">
+        <h3>Will my paycheck get bigger?</h3>
+        <p>Not directly. Withholding is unchanged, so the benefit shows up when you file your return as a larger refund or a smaller amount owed. You could adjust your W-4 to reflect it, but that is a separate decision.</p>
+    </div>
+    <div class="faq-item">
+        <h3>Does state overtime like California daily overtime qualify?</h3>
+        <p>It is doubtful. The definition keys to overtime required by the Fair Labor Standards Act, and daily overtime is a state requirement. Check current IRS guidance or ask a tax professional if a significant amount turns on it.</p>
+    </div>
+    <div class="faq-item">
+        <h3>How do I find my overtime total if my W-2 does not show it?</h3>
+        <p>For 2025 employers were not required to report it separately, so you may need to add it up from pay stubs. From 2026 onward separate reporting is required. Keeping your own timesheet export makes the reconciliation much easier.</p>
+    </div>
+    <div class="faq-item">
+        <h3>Does the deduction apply to self-employed people?</h3>
+        <p>The deduction is tied to FLSA-required overtime reported on a W-2, 1099 or similar statement. Self-employment income is not overtime, so it generally does not qualify.</p>
+    </div>
+
+    <h2 id="sources">Sources</h2>
+    <ul class="sources">
+        <li><a href="https://www.irs.gov/newsroom/what-to-know-about-the-no-tax-on-overtime-deduction" rel="nofollow noopener" target="_blank">IRS — What to know about the No Tax on Overtime deduction</a></li>
+        <li><a href="https://www.irs.gov/newsroom/questions-and-answers-about-the-new-deduction-for-qualified-overtime-compensation" rel="nofollow noopener" target="_blank">IRS — Questions and answers about the deduction for qualified overtime compensation</a></li>
+        <li><a href="https://www.irs.gov/newsroom/working-families-tax-cuts-individuals-and-workers" rel="nofollow noopener" target="_blank">IRS — Working Families Tax Cuts: individuals and workers</a></li>
+    </ul>
+
+    <h2>Keep reading</h2>
+    <div class="features-grid">
+        <a class="feature-card" href="/overtime-calculator.html">
+            <h3>Overtime pay</h3>
+            <p>Split hours into regular, overtime and double time.</p>
+        </a>
+        <a class="feature-card" href="/guides/regular-rate-of-pay.html">
+            <h3>The regular rate of pay</h3>
+            <p>Why overtime is rarely just 1.5× your hourly wage.</p>
+        </a>
+        <a class="feature-card" href="/guides/overtime-laws-by-state.html">
+            <h3>Overtime laws by state</h3>
+            <p>Federal rules plus the states that add daily or lower thresholds.</p>
+        </a>
+        <a class="feature-card" href="/">
+            <h3>Weekly timesheet</h3>
+            <p>A full week with breaks, overtime, saving and export.</p>
+        </a>
+        <a class="feature-card" href="/hourly-to-salary-calculator.html">
+            <h3>Hourly ↔ salary</h3>
+            <p>Convert an hourly rate to annual pay and back.</p>
+        </a>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="footer-grid">
+        <div class="footer-col">
+            <h2>Calculators</h2>
+            <ul>
+            <li><a href="/">Weekly timesheet</a></li>
+            <li><a href="/time-card-calculator.html">Time card</a></li>
+            <li><a href="/hours-calculator.html">Hours between times</a></li>
+            <li><a href="/overtime-calculator.html">Overtime pay</a></li>
+            <li><a href="/hourly-to-salary-calculator.html">Hourly ↔ salary</a></li>
+            <li><a href="/pto-accrual-calculator.html">PTO accrual</a></li>
+            <li><a href="/time-duration-calculator.html">Add & subtract time</a></li>
+            <li><a href="/military-time-converter.html">Military time</a></li>
+            <li><a href="/decimal-hours-chart.html">Minutes → decimal</a></li>
+            <li><a href="/timesheet-templates.html">Blank templates</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h2>Guides</h2>
+            <ul>
+            <li><a href="/guides/">All guides</a></li>
+            <li><a href="/guides/overtime-laws-by-state.html">Overtime laws by state</a></li>
+            <li><a href="/guides/regular-rate-of-pay.html">The regular rate of pay</a></li>
+            <li><a href="/guides/timesheet-rounding-rules.html">Timesheet rounding & the 7-minute rule</a></li>
+            <li><a href="/guides/meal-and-rest-break-laws.html">Meal & rest break laws</a></li>
+            <li><a href="/guides/pay-periods-explained.html">Pay periods explained</a></li>
+            <li><a href="/guides/work-hours-in-a-year.html">Work hours in a year</a></li>
+            <li><a href="/guides/no-tax-on-overtime.html">The overtime tax deduction</a></li>
+            <li><a href="/guides/how-to-fill-out-a-timesheet.html">How to fill out a timesheet</a></li>
+            <li><a href="/guides/timesheet-glossary.html">Timesheet & payroll glossary</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h2>Site</h2>
+            <ul>
+                <li><a href="/privacy.html">Privacy</a></li>
+                <li><a href="/legal.html">Legal terms</a></li>
+                <li><a href="/contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+    <p class="footer-note">© <span data-year>2026</span> TimeWorked.net — free timesheet and work hours calculators.
+    Everything runs in your browser. Figures and guides are general information, not payroll, tax or legal advice.</p>
+</footer>
+
+<script src="/assets/js/core.js"></script>
+<script src="/assets/js/site.js"></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "TimeWorked",
+          "item": "https://timeworked.net/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://timeworked.net/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Overtime tax deduction",
+          "item": "https://timeworked.net/guides/no-tax-on-overtime.html"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "The overtime tax deduction",
+      "description": "The qualified overtime deduction explained: what portion of overtime qualifies, the $12,500 and $25,000 caps, income phase-outs, and the records you need to claim it.",
+      "url": "https://timeworked.net/guides/no-tax-on-overtime.html",
+      "author": {
+        "@type": "Organization",
+        "name": "TimeWorked",
+        "url": "https://timeworked.net/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "TimeWorked",
+        "url": "https://timeworked.net/"
+      },
+      "inLanguage": "en",
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is overtime really tax free now?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. There is a federal income tax deduction for the premium portion of FLSA-required overtime, capped at $12,500 for a single filer and $25,000 for joint filers. Social Security and Medicare taxes still apply to the full amount, and state income tax rules are separate."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much overtime can I deduct?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Up to $12,500 a year if you file single, or $25,000 if you file jointly. The deduction phases out once modified adjusted gross income exceeds $150,000, or $300,000 for joint filers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the whole overtime payment deductible or just part of it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Just the premium — the part that exceeds your regular rate. On time-and-a-half that is the extra half, so a $20 base rate paid $30 an hour for overtime yields $10 an hour of deductible compensation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will my paycheck get bigger?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not directly. Withholding is unchanged, so the benefit shows up when you file your return as a larger refund or a smaller amount owed. You could adjust your W-4 to reflect it, but that is a separate decision."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does state overtime like California daily overtime qualify?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is doubtful. The definition keys to overtime required by the Fair Labor Standards Act, and daily overtime is a state requirement. Check current IRS guidance or ask a tax professional if a significant amount turns on it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I find my overtime total if my W-2 does not show it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For 2025 employers were not required to report it separately, so you may need to add it up from pay stubs. From 2026 onward separate reporting is required. Keeping your own timesheet export makes the reconciliation much easier."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the deduction apply to self-employed people?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The deduction is tied to FLSA-required overtime reported on a W-2, 1099 or similar statement. Self-employment income is not overtime, so it generally does not qualify."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>

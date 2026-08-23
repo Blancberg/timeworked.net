@@ -1,0 +1,23 @@
+{
+  "name": "TimeWorked — Timesheet Calculator",
+  "short_name": "TimeWorked",
+  "description": "Free timesheet calculator. Track work hours, breaks and overtime, calculate pay and export to CSV — entirely in your browser.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0d0d12",
+  "theme_color": "#0d0d12",
+  "orientation": "any",
+  "categories": ["business", "productivity", "utilities"],
+  "icons": [
+    { "src": "/assets/img/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/img/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/assets/img/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/assets/img/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ],
+  "shortcuts": [
+    { "name": "Time card calculator", "url": "/time-card-calculator.html" },
+    { "name": "Hours between two times", "url": "/hours-calculator.html" },
+    { "name": "Overtime pay calculator", "url": "/overtime-calculator.html" }
+  ]
+}
